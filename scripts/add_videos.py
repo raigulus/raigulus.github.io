@@ -393,7 +393,7 @@ def render_page(record: dict, records: list[dict]) -> str:
         <h1>{esc(record['title'])}</h1>
         <p>{esc(record['_summary'])}</p>
         <div class="watch video-facade" data-video-id="{vid}" data-video-title="{esc(record['title'])}">
-          <button class="video-facade-button" type="button" aria-label="Play {esc(record['title'])}">
+          <button class="video-facade-button" type="button" aria-label="Play video: {esc(record['title'])}">
             <img src="/assets/img/yt/{vid}-hqdefault.jpg" alt="{alt_text}" width="480" height="360" decoding="async" fetchpriority="high">
             <span class="video-facade-play" aria-hidden="true"></span>
             <span class="video-facade-label">Play video</span>
