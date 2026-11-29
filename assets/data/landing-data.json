@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-28T15:05:16Z",
+  "generated_at": "2026-11-29T12:05:14Z",
   "stats": {
-    "total_guides": 530,
+    "total_guides": 531,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "GTA 3 with DLSS 5 Mod PC Gameplay Part 3 – 40 Minutes in",
+      "url": "https://raigulus.github.io/division-2/videos/gta-3-with-dlss-5-mod-pc-gameplay-part-3-40-minute/",
+      "youtube_url": "https://www.youtube.com/watch?v=dZmO0ei3l9I",
+      "thumbnail": "/assets/img/yt/dZmO0ei3l9I-hqdefault.jpg",
+      "published_date": "2026-11-29",
+      "cluster": "Grand Theft Auto",
+      "summary": "Experience more of Liberty City in **GTA 3 with DLSS 5 Mod PC Gameplay Part 3**!  Continue the original 2001 Grand Theft Auto III journey with another 40-minute"
+    },
     {
       "title": "Fastest Way to Finish Spearfall Scout 1 | The Division 2",
       "url": "https://raigulus.github.io/division-2/videos/fastest-way-to-finish-spearfall-scout-1-the-divisi/",
@@ -28,20 +37,11 @@
       "published_date": "2026-11-27",
       "cluster": "Grand Theft Auto",
       "summary": "Experience the original 2001 Grand Theft Auto III on PC **GTA 3** and return to Liberty City. Part 2 is Here.  This 40-minute GTA 3 gameplay session features th"
-    },
-    {
-      "title": "SPEARFALL IS LIVE! New Legendary Difficulty & White Tusk",
-      "url": "https://raigulus.github.io/division-2/videos/spearfall-is-live-new-legendary-difficulty-white-t/",
-      "youtube_url": "https://www.youtube.com/watch?v=89ZEe9BSZ_k",
-      "thumbnail": "/assets/img/yt/89ZEe9BSZ_k-hqdefault.jpg",
-      "published_date": "2026-11-26",
-      "cluster": "live stream",
-      "summary": "Welcome back, Agents! 🧡  The Division 2 Year 8 Season 4: SPEARFALL is LIVE!  Na"
     }
   ],
   "loot": {
     "active": true,
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "rotation": "Weekly Escalation Rotation",
     "mission_count": 5,
     "vendor_count": 2,
@@ -49,8 +49,8 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-11-28 15:05 UTC"
+    "last_checked": "2026-11-29 12:05 UTC"
   },
-  "discord_members": 64,
-  "next_reset_utc": "2026-11-29T07:00:00Z"
+  "discord_members": 65,
+  "next_reset_utc": "2026-11-30T07:00:00Z"
 }

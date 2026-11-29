@@ -1,26 +1,26 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "rotation": "Weekly Escalation Rotation",
   "missions": [
     {
       "mission": "The Pentagon",
-      "loot": "Refactor"
+      "loot": "China Light Industries"
     },
     {
       "mission": "DARPA Research Labs",
-      "loot": "Eclipse Protocol"
+      "loot": "Shotgun"
     },
     {
       "mission": "District Union Arena",
-      "loot": "Sokolov Concern"
+      "loot": "Palisade Steelworks"
     },
     {
       "mission": "Roosevelt Island",
-      "loot": "Hotshot"
+      "loot": "Tipping Scales"
     },
     {
       "mission": "Space Administration HQ",
-      "loot": "Petrov Defense Group"
+      "loot": "Heartbreaker"
     }
   ],
   "vendor_caches": [
@@ -30,19 +30,19 @@
     },
     {
       "type": "Gear",
-      "item": "Masks"
+      "item": "Chest Pieces"
     }
   ],
-  "last_updated": "2026-11-28 09:02",
-  "last_checked": "2026-11-28 15:05 UTC",
-  "parsed_at": "2026-11-28T15:05:10.551829+00:00",
+  "last_updated": "2026-11-29 09:00",
+  "last_checked": "2026-11-29 12:05 UTC",
+  "parsed_at": "2026-11-29T12:05:09.298519+00:00",
   "status": "ok",
-  "fetched_at": "2026-11-28T15:05:10.551829+00:00",
+  "fetched_at": "2026-11-29T12:05:09.298519+00:00",
   "next_expected_update": "Around 07:00 UTC",
   "snapshot_note": "Current dated loot snapshot is available.",
   "vendor_highlights": [],
   "vendor_highlights_status": "pending",
-  "vendor_highlights_checked": "2026-11-28 15:05 UTC",
+  "vendor_highlights_checked": "2026-11-29 12:05 UTC",
   "vendor_highlights_date": "",
   "vendor_highlights_note": "Waiting for the first dated vendor highlight snapshot."
 }
