@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-30T15:05:18Z",
+  "generated_at": "2026-11-30T16:05:20Z",
   "stats": {
-    "total_guides": 531,
+    "total_guides": 532,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "Iron Horse: Gray Oneshot Made Easy #TheDivision2",
+      "url": "https://raigulus.github.io/division-2/videos/iron-horse-gray-oneshot-made-easy-thedivision2-noc/",
+      "youtube_url": "https://www.youtube.com/watch?v=MM0Ydj-Jb7o",
+      "thumbnail": "/assets/img/yt/MM0Ydj-Jb7o-hqdefault.jpg",
+      "published_date": "2026-11-30",
+      "cluster": "side activity",
+      "summary": "Me one-shotting Gray in 2000 BC 💀  Ravenous + D50 + Headshot Negotiator. Some things never change. 😂  The Division 2 | Iron Horse Raid  #TheDivision2 #IronHorse"
+    },
     {
       "title": "GTA 3 with DLSS 5 Mod PC Gameplay Part 3 – 40 Minutes in",
       "url": "https://raigulus.github.io/division-2/videos/gta-3-with-dlss-5-mod-pc-gameplay-part-3-40-minute/",
@@ -28,15 +37,6 @@
       "published_date": "2026-11-27",
       "cluster": "manhunt",
       "summary": "**The Division 2 Y8S4 Spearfall Scout 1 – Week 1 Manhunt Gameplay**  The new Year 8 Season 4 Spearfall Manhunt is here! In this video, I complete the Week 1 Sco"
-    },
-    {
-      "title": "GTA 3 with DLSS 5 Mod PC Gameplay Part 2 – 40 Minutes in",
-      "url": "https://raigulus.github.io/division-2/videos/gta-3-with-dlss-5-mod-pc-gameplay-part-2-40-minute/",
-      "youtube_url": "https://www.youtube.com/watch?v=FHZGVF6gaCE",
-      "thumbnail": "/assets/img/yt/FHZGVF6gaCE-hqdefault.jpg",
-      "published_date": "2026-11-27",
-      "cluster": "Grand Theft Auto",
-      "summary": "Experience the original 2001 Grand Theft Auto III on PC **GTA 3** and return to Liberty City. Part 2 is Here.  This 40-minute GTA 3 gameplay session features th"
     }
   ],
   "loot": {
@@ -49,8 +49,8 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-11-30 15:05 UTC"
+    "last_checked": "2026-11-30 16:05 UTC"
   },
-  "discord_members": 65,
+  "discord_members": 66,
   "next_reset_utc": "2026-12-01T07:00:00Z"
 }
