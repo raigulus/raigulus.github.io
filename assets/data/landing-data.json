@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-01T06:05:21Z",
+  "generated_at": "2026-12-01T07:05:20Z",
   "stats": {
-    "total_guides": 532,
+    "total_guides": 533,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "I Lost the Match, But I Won the Fight | The Division 2 PvP",
+      "url": "https://raigulus.github.io/division-2/videos/i-lost-the-match-but-i-won-the-fight-the-division/",
+      "youtube_url": "https://www.youtube.com/watch?v=2t3Id3Alr4o",
+      "thumbnail": "/assets/img/yt/2t3Id3Alr4o-hqdefault.jpg",
+      "published_date": "2026-11-30",
+      "cluster": "pvp/archive clip",
+      "summary": "I honestly don't think I deserved to lose this Division 2 Conflict PvP match.  A frustrating match with intense firefights, close engagements, and a result that"
+    },
     {
       "title": "Iron Horse: Gray Oneshot Made Easy #TheDivision2",
       "url": "https://raigulus.github.io/division-2/videos/iron-horse-gray-oneshot-made-easy-thedivision2-noc/",
@@ -28,15 +37,6 @@
       "published_date": "2026-11-29",
       "cluster": "Grand Theft Auto",
       "summary": "Experience more of Liberty City in **GTA 3 with DLSS 5 Mod PC Gameplay Part 3**!  Continue the original 2001 Grand Theft Auto III journey with another 40-minute"
-    },
-    {
-      "title": "Fastest Way to Finish Spearfall Scout 1 | The Division 2",
-      "url": "https://raigulus.github.io/division-2/videos/fastest-way-to-finish-spearfall-scout-1-the-divisi/",
-      "youtube_url": "https://www.youtube.com/watch?v=2pH3phCGsZ4",
-      "thumbnail": "/assets/img/yt/2pH3phCGsZ4-hqdefault.jpg",
-      "published_date": "2026-11-27",
-      "cluster": "manhunt",
-      "summary": "**The Division 2 Y8S4 Spearfall Scout 1 – Week 1 Manhunt Gameplay**  The new Year 8 Season 4 Spearfall Manhunt is here! In this video, I complete the Week 1 Sco"
     }
   ],
   "loot": {
@@ -44,8 +44,8 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-01 06:05 UTC"
+    "last_checked": "2026-12-01 07:05 UTC"
   },
   "discord_members": 66,
-  "next_reset_utc": "2026-12-01T07:00:00Z"
+  "next_reset_utc": "2026-12-02T07:00:00Z"
 }
