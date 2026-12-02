@@ -39,7 +39,7 @@ TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 
 SKIP_FILES = {"404.html"}
-SKIP_PREFIXES = (".git/", ".github/", ".omo/")
+SKIP_PREFIXES = (".git/", ".github/", ".omo/", "seo-reports/", "agents/")
 
 
 def body_text(content: str) -> str:

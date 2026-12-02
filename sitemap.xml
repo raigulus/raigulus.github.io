@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://raigulus.github.io/</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://raigulus.github.io/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://raigulus.github.io/about/</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://raigulus.github.io/guides/games-like-destiny-2-2026/</loc><lastmod>2026-09-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/discord/</loc><lastmod>2026-08-23</lastmod></url>
@@ -8,6 +8,7 @@
   <url><loc>https://raigulus.github.io/division-2/agent-briefing/</loc><lastmod>2026-08-19</lastmod></url>
 
   <url><loc>https://raigulus.github.io/division-2/builds/</loc><lastmod>2026-08-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://raigulus.github.io/division-2/builds/showcase/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://raigulus.github.io/division-2/loot/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/division-2/server-status/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/division-2/reset/</loc><lastmod>2026-09-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -49,7 +50,7 @@
   <url><loc>https://raigulus.github.io/division-2/escalation/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/division-2/prototype-gear/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/division-2/dark-zone-surge/</loc><lastmod>2026-10-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://raigulus.github.io/division-2/legendary/</loc><lastmod>2026-08-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://raigulus.github.io/division-2/legendary/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/division-2/manhunts/</loc><lastmod>2026-09-29</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/missions/</loc><lastmod>2026-09-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
@@ -240,7 +241,7 @@
   <url><loc>https://raigulus.github.io/lore/collectibles/td2-comms-theo-parnell/</loc><lastmod>2026-08-19</lastmod></url>
   <url><loc>https://raigulus.github.io/lore/collectibles/td2-comms-true-sons/</loc><lastmod>2026-08-19</lastmod></url>
   <url><loc>https://raigulus.github.io/lore/collectibles/td2-comms-vivian-conley/</loc><lastmod>2026-08-19</lastmod></url>
-  <url><loc>https://raigulus.github.io/division-2/player-count/</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://raigulus.github.io/division-2/player-count/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/i-lost-the-match-but-i-won-the-fight-the-division/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/iron-horse-gray-oneshot-made-easy-thedivision2-noc/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/gta-3-with-dlss-5-mod-pc-gameplay-part-3-40-minute/</loc><lastmod>2026-11-29</lastmod></url>
@@ -257,9 +258,9 @@
   <url><loc>https://raigulus.github.io/division-2/videos/gta-3-the-fuzz-ball-mission-walkthrough-dlss-5-mod/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/gta-3-mike-lips-last-lunch-joey-s-mission-dlss-5-m/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/gta-3-with-dlss-5-mod-pc-gameplay-40-minutes-in-li/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://raigulus.github.io/division-2/videos/</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://raigulus.github.io/guides/division-2-crossplay/</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://raigulus.github.io/guides/division-2-release-date/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://raigulus.github.io/division-2/videos/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://raigulus.github.io/guides/division-2-crossplay/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://raigulus.github.io/guides/division-2-release-date/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/gta-6-is-out-why-i-went-back-to-gta-3/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/the-division-2-crossplay-live-pc-playstation-xbox/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/can-we-survive-this-the-division-2-crossplay-sessi/</loc><lastmod>2026-11-17</lastmod></url>
@@ -277,7 +278,7 @@
   <url><loc>https://raigulus.github.io/division-2/videos/the-division-2-echoes-of-central-park-hopefully-co/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/the-division-2-hvt-carl-eagle-eye-higgins-mission/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/the-best-iron-will-alternative-chainkiller-t10-sol/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://raigulus.github.io/division-2/videos/farming-before-the-new-dlc-division-2-short-test-s/</loc><lastmod>2026-11-02</lastmod></url>
+  <url><loc>https://raigulus.github.io/division-2/videos/farming-before-the-new-dlc-division-2-short-test-s/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/is-this-the-best-way-to-use-chameleon-division-2-t/</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/sniper-vs-escalation-is-this-the-most-lethal-build/</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/worst-assault-rifle-in-division-2-chameleon-tier-1/</loc><lastmod>2026-10-28</lastmod></url>
@@ -307,7 +308,7 @@
   <url><loc>https://raigulus.github.io/division-2/videos/regulus-one-taps-in-georgetown-division-2-conflict/</loc><lastmod>2026-09-09</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/regulus-1-taps-in-their-base-division-2-conflict-i/</loc><lastmod>2026-09-07</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/blk-clan-insane-regulus-shots-conflict-skirmish/</loc><lastmod>2026-09-18</lastmod></url>
-  <url><loc>https://raigulus.github.io/division-2/videos/y8s3-scout-3-walkthrough-all-objectives/</loc><lastmod>2026-09-08</lastmod></url>
+  <url><loc>https://raigulus.github.io/division-2/videos/y8s3-scout-3-walkthrough-all-objectives/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/y8s3-scout-2-walkthrough-all-objectives/</loc><lastmod>2026-09-07</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/flawless-broken-rain-zero-death-squad-clear/</loc><lastmod>2026-09-06</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/the-division-2-matchmaking-is-fun-in-2026/</loc><lastmod>2026-08-30</lastmod></url>
@@ -501,10 +502,10 @@
   <url><loc>https://raigulus.github.io/division-2/exotics/shocker-punch/</loc><lastmod>2026-09-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://raigulus.github.io/division-2/exotics/centurions-scabbard/</loc><lastmod>2026-09-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://raigulus.github.io/division-2/exotics/nimble/</loc><lastmod>2026-09-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://raigulus.github.io/diablo-4/helltide-schedule/</loc><lastmod>2026-10-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://raigulus.github.io/diablo-4/world-boss-timer/</loc><lastmod>2026-10-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://raigulus.github.io/diablo-4/helltide-schedule/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://raigulus.github.io/diablo-4/world-boss-timer/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/destiny-2/lost-sector-exotics/</loc><lastmod>2026-09-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://raigulus.github.io/destiny-2/</loc><lastmod>2026-09-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://raigulus.github.io/destiny-2/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/diablo-4/world-bosses/ashava/</loc><lastmod>2026-10-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://raigulus.github.io/diablo-4/world-bosses/avarice/</loc><lastmod>2026-10-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://raigulus.github.io/diablo-4/world-bosses/wandering-death/</loc><lastmod>2026-10-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

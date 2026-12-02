@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /scripts/
 Disallow: /AGENTS.md
+# Client-side filters and search results: same content as the base page.
+Disallow: /*?q=
+Disallow: /*?tag=
 
 User-agent: OAI-SearchBot
 Allow: /

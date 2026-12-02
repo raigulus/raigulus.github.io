@@ -26,6 +26,7 @@ The canonical website is https://raigulus.github.io. The YouTube handle is @raig
 - [Grand Theft Auto Hub](https://raigulus.github.io/grand-theft-auto/): GTA 3 mission walkthroughs and DLSS 5 mod gameplay videos by Raigulus.
 - [Mission Walkthroughs](https://raigulus.github.io/division-2/missions/): Mission, invaded, heroic, and legendary walkthroughs.
 - [The Division 2 Builds and Build Tests](https://raigulus.github.io/division-2/builds/): Video-backed Bluescreen, Tipping Scales, Whiplash, Regulus, Rage Harvest, Toxic DZ, and Tier 10 tests.
+- [Community Build Showcase](https://raigulus.github.io/division-2/builds/showcase/): Community-submitted builds with direct links to load them in Build Maker.
 - [Loot Today and Targeted Loot Guide](https://raigulus.github.io/division-2/loot/): Division 2 loot today, targeted loot, loot map context, and farming videos.
 - [Server Status and Maintenance Tracker](https://raigulus.github.io/division-2/server-status/): Unofficial Division 2 server status, maintenance, Delta-03, official source links, and Raigulus guides.
 - [This Week in Division 2](https://raigulus.github.io/division-2/this-week/): Weekly reset archive with targeted loot rotation, vendor caches, manhunt week, and maintenance notes.
