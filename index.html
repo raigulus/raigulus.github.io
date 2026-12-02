@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://web3forms.com https://js.hcaptcha.com https://giscus.app; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' https: data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://api.web3forms.com https://api.web3forms.com https://giscus.app; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://giscus.app https://discord.com https://hcaptcha.com https://*.hcaptcha.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://web3forms.com https://js.hcaptcha.com https://giscus.app https://widget.gleamjs.io; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' https: data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://api.web3forms.com https://api.web3forms.com https://giscus.app; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://giscus.app https://discord.com https://hcaptcha.com https://*.hcaptcha.com https://gleam.io; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
   <meta name="theme-color" content="#0b0d11">
   <meta name="author" content="Raigulus">
   <title>Raigulus: The Division 2 Guides &amp; PvP Archive</title>
@@ -172,6 +172,21 @@
     .discord-btn:hover{background:var(--mission-ink,#d96f3c);transform:translateY(-1px)}
     .discord-btn:focus-visible{outline:2px solid var(--home-focus);outline-offset:3px}
 
+    /* GIVEAWAY */
+    .home-giveaway{max-width:var(--home-max);margin:72px auto 0;padding:0 var(--home-gutter)}
+    .giveaway-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,540px);align-items:start;gap:32px;padding:32px;border:1px solid var(--home-border-strong);border-radius:var(--home-radius);background:var(--home-s2)}
+    .giveaway-copy .section-label{color:var(--home-meta)}
+    .giveaway-copy .section-title{margin:0 0 16px}
+    .giveaway-lead{max-width:56ch;font-size:14px;line-height:1.6;color:var(--home-muted);margin:0 0 20px}
+    .giveaway-facts{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+    .giveaway-facts li{font-size:13px;line-height:1.5;color:var(--home-muted)}
+    .giveaway-facts strong{display:inline-block;min-width:78px;font-weight:600;color:var(--home-text)}
+    .giveaway-copy .btn-primary{width:auto;min-height:44px}
+    .giveaway-copy .btn-primary:focus-visible{outline:2px solid var(--home-focus);outline-offset:2px}
+    .giveaway-note{font-size:11px;line-height:1.5;color:var(--home-meta);margin:12px 0 0}
+    .giveaway-widget{min-width:0}
+    .giveaway-widget .e-widget-wrapper{max-width:540px;margin:0 auto}
+
     /* FOOTER */
     .site-footer{max-width:var(--home-max);margin:72px auto 0;padding:28px var(--home-gutter);border-top:1px solid var(--home-border);display:flex;align-items:center;justify-content:space-between;gap:24px}
     .footer-left{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12px;line-height:1.5;color:var(--home-meta)}
@@ -209,6 +224,8 @@
       .discord-inner{flex-direction:column;text-align:center;padding:24px var(--home-gutter)}
       .discord-btn{width:100%}
       .home-discord{padding:0 var(--home-gutter);margin:48px auto 0}
+      .giveaway-inner{grid-template-columns:1fr;padding:24px var(--home-gutter);gap:24px}
+      .giveaway-copy .btn-primary{width:100%}
       .site-footer{flex-direction:column;gap:16px;text-align:center;padding:24px var(--home-gutter);margin:48px auto 0}
       .footer-left,.footer-right{justify-content:center}
     }
@@ -244,6 +261,29 @@
         <label class="sr-only" for="home-search">Search the Raigulus archive</label>
         <input id="home-search" name="q" data-guide-search-input type="search" placeholder="Search the Raigulus archive" autocomplete="off" toolparamdescription="Keyword or tag to search for.">
       </form>
+    </section>
+
+    <section class="home-giveaway" id="giveaway">
+      <div class="giveaway-inner">
+        <div class="giveaway-copy">
+          <span class="section-label">Community / Giveaway</span>
+          <h2 class="section-title">Holiday Giveaway 2026</h2>
+          <p class="giveaway-lead">Four $10 Steam Digital Gift Cards are up for grabs. Free to enter, no purchase needed, and the winner draw runs live on stream on December 22.</p>
+          <ul class="giveaway-facts">
+            <li><strong>Prize</strong> 4 × $10 Steam Digital Gift Card</li>
+            <li><strong>Winners</strong> 4</li>
+            <li><strong>Deadline</strong> December 22, 2026, 23:59 (UTC+3)</li>
+            <li><strong>Draw</strong> Live on stream - watching is not required to win</li>
+            <li><strong>Entry</strong> 12 ways in, each adds one chance</li>
+          </ul>
+          <a class="btn-primary" href="https://gleam.io/FpMgz/raigulus-holiday-giveaway-2026" rel="nofollow">Open the giveaway ↗</a>
+          <p class="giveaway-note">Unofficial fan giveaway hosted on Gleam. No purchase necessary; void where prohibited.</p>
+        </div>
+        <div class="giveaway-widget">
+          <a class="e-widget e-dark" href="https://gleam.io/FpMgz/raigulus-holiday-giveaway-2026" rel="nofollow">Raigulus Holiday Giveaway 2026</a>
+          <script type="text/javascript" src="https://widget.gleamjs.io/e.js" async="true"></script>
+        </div>
+      </div>
     </section>
 
     <div class="home-quick">
