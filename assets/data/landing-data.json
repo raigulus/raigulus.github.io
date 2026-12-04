@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T00:05:16Z",
+  "generated_at": "2026-12-04T01:05:16Z",
   "stats": {
     "total_guides": 524,
     "exotics": 79,
@@ -44,7 +44,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-04 00:05 UTC"
+    "last_checked": "2026-12-04 01:05 UTC"
   },
   "discord_members": 69,
   "next_reset_utc": "2026-12-04T07:00:00Z"
