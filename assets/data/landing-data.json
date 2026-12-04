@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T06:05:14Z",
+  "generated_at": "2026-12-04T07:05:19Z",
   "stats": {
-    "total_guides": 524,
+    "total_guides": 526,
     "exotics": 79,
     "patches": 33
   },
@@ -12,6 +12,24 @@
   },
   "latest_videos": [
     {
+      "title": "GTA 3: Farewell ''Chunky'' Lee Chong – Joey's Mission |",
+      "url": "https://raigulus.github.io/division-2/videos/gta-3-farewell-chunky-lee-chong-joey-s-mission-dls/",
+      "youtube_url": "https://www.youtube.com/watch?v=_xM5J_kYIkM",
+      "thumbnail": "/assets/img/yt/_xM5J_kYIkM-hqdefault.jpg",
+      "published_date": "2026-12-03",
+      "cluster": "Grand Theft Auto",
+      "summary": "Complete Farewell \"Chunky\" Lee Chong , a mission from Joey Leone in the original Grand Theft Auto III.  This GTA 3 mission walkthrough features the 2001 PC vers"
+    },
+    {
+      "title": "GTA 3: Van Heist – Joey's Mission | DLSS 5",
+      "url": "https://raigulus.github.io/division-2/videos/gta-3-van-heist-joey-s-mission-dlss-5/",
+      "youtube_url": "https://www.youtube.com/watch?v=6W47l_FOSq4",
+      "thumbnail": "/assets/img/yt/6W47l_FOSq4-hqdefault.jpg",
+      "published_date": "2026-12-03",
+      "cluster": "Grand Theft Auto",
+      "summary": "Complete Van Heist , a mission from Joey Leone in the original Grand Theft Auto III.  This GTA 3 mission walkthrough features the 2001 PC version of Liberty Cit"
+    },
+    {
       "title": "Grinding Hardcore !giveaway",
       "url": "https://raigulus.github.io/division-2/videos/grinding-hardcore-giveaway/",
       "youtube_url": "https://www.youtube.com/watch?v=PK6lHeoweUQ",
@@ -19,24 +37,6 @@
       "published_date": "2026-12-02",
       "cluster": "side activity",
       "summary": "Welcome to the Hardcore grind! 🔥  Today we're farming currency, hunting valuable loot, and pushing our Hardcore character forward. Every run matters, every drop"
-    },
-    {
-      "title": "I Lost the Match, But I Won the Fight | The Division 2 PvP",
-      "url": "https://raigulus.github.io/division-2/videos/i-lost-the-match-but-i-won-the-fight-the-division/",
-      "youtube_url": "https://www.youtube.com/watch?v=2t3Id3Alr4o",
-      "thumbnail": "/assets/img/yt/2t3Id3Alr4o-hqdefault.jpg",
-      "published_date": "2026-11-30",
-      "cluster": "pvp/archive clip",
-      "summary": "I honestly don't think I deserved to lose this Division 2 Conflict PvP match.  A frustrating match with intense firefights, close engagements, and a result that"
-    },
-    {
-      "title": "Iron Horse: Gray Oneshot Made Easy #TheDivision2",
-      "url": "https://raigulus.github.io/division-2/videos/iron-horse-gray-oneshot-made-easy-thedivision2-noc/",
-      "youtube_url": "https://www.youtube.com/watch?v=MM0Ydj-Jb7o",
-      "thumbnail": "/assets/img/yt/MM0Ydj-Jb7o-hqdefault.jpg",
-      "published_date": "2026-11-30",
-      "cluster": "side activity",
-      "summary": "Me one-shotting Gray in 2000 BC 💀  Ravenous + D50 + Headshot Negotiator. Some things never change. 😂  The Division 2 | Iron Horse Raid  #TheDivision2 #IronHorse"
     }
   ],
   "loot": {
@@ -44,8 +44,8 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-04 06:05 UTC"
+    "last_checked": "2026-12-04 07:05 UTC"
   },
   "discord_members": 69,
-  "next_reset_utc": "2026-12-04T07:00:00Z"
+  "next_reset_utc": "2026-12-05T07:00:00Z"
 }
