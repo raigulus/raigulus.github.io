@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T22:05:15Z",
+  "generated_at": "2026-12-04T23:05:17Z",
   "stats": {
-    "total_guides": 526,
+    "total_guides": 527,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "GTA 3: The Thieves – Marty Chonks Phone Mission | DLSS 5",
+      "url": "https://raigulus.github.io/division-2/videos/gta-3-the-thieves-marty-chonks-phone-mission-dlss/",
+      "youtube_url": "https://www.youtube.com/watch?v=HFNihp8yZzw",
+      "thumbnail": "/assets/img/yt/HFNihp8yZzw-hqdefault.jpg",
+      "published_date": "2026-12-04",
+      "cluster": "Grand Theft Auto",
+      "summary": "Complete The Thieves, a classic phone mission involving Marty Chonks in Grand Theft Auto III.  This GTA 3 gameplay features the original 2001 PC version in Libe"
+    },
     {
       "title": "GTA 3: Farewell ''Chunky'' Lee Chong – Joey's Mission |",
       "url": "https://raigulus.github.io/division-2/videos/gta-3-farewell-chunky-lee-chong-joey-s-mission-dls/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-03",
       "cluster": "Grand Theft Auto",
       "summary": "Complete Van Heist , a mission from Joey Leone in the original Grand Theft Auto III.  This GTA 3 mission walkthrough features the 2001 PC version of Liberty Cit"
-    },
-    {
-      "title": "Grinding Hardcore !giveaway",
-      "url": "https://raigulus.github.io/division-2/videos/grinding-hardcore-giveaway/",
-      "youtube_url": "https://www.youtube.com/watch?v=PK6lHeoweUQ",
-      "thumbnail": "/assets/img/yt/PK6lHeoweUQ-hqdefault.jpg",
-      "published_date": "2026-12-02",
-      "cluster": "side activity",
-      "summary": "Welcome to the Hardcore grind! 🔥  Today we're farming currency, hunting valuable loot, and pushing our Hardcore character forward. Every run matters, every drop"
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-04 22:05 UTC"
+    "last_checked": "2026-12-04 23:05 UTC"
   },
   "discord_members": 69,
   "next_reset_utc": "2026-12-05T07:00:00Z"
