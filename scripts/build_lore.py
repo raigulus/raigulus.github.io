@@ -503,6 +503,14 @@ def render_section_index(section, entries):
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/lore/">Lore</a> / <span>{esc(label)}</span></nav>
   <section class="lore-index-hero category-hero"><p class="eyebrow">Lore category</p><h1>{esc(title)}</h1><p>{esc(description)}</p><div class="archive-stats"><span><strong>{len(entries)}</strong>structured {record_word}</span></div></section>
   <section class="lore-index-section"><div class="guide-search" data-guide-search><input type="search" data-guide-search-input placeholder="Search {esc(label.lower())}" aria-label="Search {esc(label.lower())}"><span data-guide-search-count></span></div><div class="lore-grid">{cards}</div></section>
+  <section class="lore-section">
+    <h2>How to use this section</h2>
+    <p>Each record below is source-linked and carries a verification status. Open a card for its claim ledger, related records, and full source list. Use the search box to filter this section by name or keyword; it currently holds {len(entries)} structured {record_word}. Records are fan-written research notes, not Ubisoft copy.</p>
+  </section>
+  <section class="lore-section">
+    <h2>See Also</h2>
+    <ul><li><a href="/lore/">Lore Archive</a></li><li><a href="/lore/reading-order/">Reading Order</a></li><li><a href="/lore/coverage/">Source Coverage</a></li><li><a href="/lore/methodology/">Methodology</a></li></ul>
+  </section>
 <section class="section">
   <div class="content">
     <h2>Comments</h2>
