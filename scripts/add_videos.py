@@ -19,9 +19,9 @@ import html
 import json
 import re
 import sys
-from urllib.parse import quote
 from datetime import datetime, timezone
 from pathlib import Path
+from textwrap import shorten
 
 from sync_site_header import search_overlay, site_header
 
@@ -80,15 +80,6 @@ HUB_LINKS = {
     ],
 }
 
-SECTION_TITLES = {
-    "escalation run": "Escalation Run Walkthrough",
-    "manhunt": "Manhunt Walkthrough",
-    "pvp/archive clip": "Match Breakdown",
-    "side activity": "Activity Walkthrough",
-    "Grand Theft Auto": "Grand Theft Auto",
-    "live stream": "Live Stream Archive",
-}
-
 
 def esc(value: str) -> str:
     return html.escape(str(value), quote=True)
@@ -107,32 +98,20 @@ def check_title(title: str, slug: str) -> None:
         )
 
 
-def default_summary(spec: dict) -> str:
-    """Editorial fallback when a spec has no usable summary."""
-    core = spec["mission"]
-    cluster = spec["cluster"]
-    if cluster == "pvp/archive clip":
-        return f"{core} - archived The Division 2 Conflict PvP clip from Raigulus."
-    if cluster == "escalation run":
-        return f"{core} - Division 2 Escalation run with route notes and loot checks from Raigulus."
-    if cluster == "manhunt":
-        return f"{core} - Division 2 manhunt walkthrough covering objectives and route flow from Raigulus."
-    if cluster == "raid/incursion":
-        return f"{core} - Division 2 raid and incursion clear archive from Raigulus."
-    if cluster == "side activity":
-        return f"{core} - Division 2 open world activity run from Raigulus."
-    if cluster == "Grand Theft Auto":
-        return f"{core} - Grand Theft Auto gameplay from Raigulus."[:160]
-    if cluster == "live stream":
-        return f"{core} - Raigulus live stream archive from The Division 2."[:160]
-    return f"{core} - The Division 2 gameplay archive from Raigulus."[:160]
-
-
 def resolve_summary(spec: dict) -> str:
     summary = (spec.get("summary") or "").strip()
-    if not summary or any(m in summary for m in LEGACY_SUMMARY_MARKERS):
-        return default_summary(spec)
-    return summary[:160]
+    if not summary or any(marker in summary.lower() for marker in LEGACY_SUMMARY_MARKERS):
+        activity = {
+            "pvp/archive clip": "Division 2 PvP",
+            "escalation run": "Division 2 Escalation",
+            "manhunt": "Division 2 Manhunt",
+            "raid/incursion": "Division 2 endgame",
+            "side activity": "Division 2 gameplay",
+            "Grand Theft Auto": "Grand Theft Auto gameplay",
+            "live stream": "Division 2 stream archive",
+        }.get(spec["cluster"], "Division 2 gameplay")
+        summary = f"{spec['mission']} · {activity}."
+    return shorten(summary, width=160, placeholder="…")
 
 
 def fmt_duration(seconds) -> str:
@@ -209,32 +188,22 @@ def other_versions(record: dict, records: list[dict]) -> str:
     return f'        <h2>Other Versions of This Mission</h2>\n        <ul class="link-list">{items}</ul>\n'
 
 
-def faq_items(record: dict) -> list[tuple[str, str]]:
-    diff = record.get("difficulty") or "the labeled difficulty"
-    if record.get("cluster") in ("Grand Theft Auto", "live stream"):
-        return []
-    return [
-        (
-            f"What does this {record['mission']} video cover?",
-            f"It covers the embedded Raigulus run for {record['mission']}, including route flow, objectives, combat pacing, and visible loot checks where possible.",
-        ),
-        (
-            "What difficulty or variant is shown?",
-            f"The page labels the run as {diff}. Check the embedded video for the exact pacing and encounter flow.",
-        ),
-        (
-            "Is this a no commentary guide?",
-            "The upload is labeled as gameplay. If commentary or archive context is present, the page describes it instead of forcing it into a no-commentary format.",
-        ),
-        (
-            "Does this video guarantee loot drops or collectibles?",
-            "No. The page only mentions loot checks or drops when they are visible in the video, and it does not claim all caches, all collectibles, or guaranteed rewards.",
-        ),
-        (
-            "Can I use this route solo?",
-            "Yes, it can be used as a solo route reference, but your build and difficulty setting still matter.",
-        ),
-    ]
+def render_chapters(chapters: list[dict], youtube_url: str) -> str:
+    links = []
+    for chapter in chapters:
+        start = chapter.get("start_time")
+        title = chapter.get("title")
+        if not title or not isinstance(start, (int, float)) or not 0 <= start < float("inf"):
+            continue
+        seconds = int(start)
+        hours, remainder = divmod(seconds, 3600)
+        minutes, seconds_part = divmod(remainder, 60)
+        stamp = f"{hours}:{minutes:02d}:{seconds_part:02d}" if hours else f"{minutes}:{seconds_part:02d}"
+        url = esc(f"{youtube_url}&t={seconds}s")
+        links.append(f'          <li><a href="{url}">{stamp} · {esc(title)}</a></li>')
+    if not links:
+        return ""
+    return '        <h2>Chapters</h2>\n        <ul class="link-list">\n' + "\n".join(links) + '\n        </ul>\n'
 
 
 def render_page(record: dict, records: list[dict]) -> str:
@@ -246,43 +215,18 @@ def render_page(record: dict, records: list[dict]) -> str:
     hub_name = "Grand Theft Auto" if gta else "The Division 2"
     footer_summary = (
         "Raigulus archives Grand Theft Auto III mission walkthroughs and Liberty City gameplay."
-        if gta else "Raigulus archives The Division 2 no commentary walkthroughs, mission and build guides, plus Conflict PvP, Dark Zone, Regulus, and gameplay clips."
+        if gta else "Division 2 runs, builds, and tools by Raigulus."
     )
     keywords = record["tags"]
     pl_id, pl_name = PLAYLISTS[record["_playlist"]]
     playlist_url = f"https://www.youtube.com/playlist?list={pl_id}" if pl_id else "https://www.youtube.com/@raigulus/videos"
-    if record.get("cluster") in ("Grand Theft Auto", "live stream"):
-        about_title = "About this stream" if record.get("cluster") == "live stream" else "About this video"
-        about_kind = "live stream archive" if record.get("cluster") == "live stream" else "video recording"
-        game_notes = f"""        <h2>{about_title}</h2>
-        <p>{esc(record['_summary'])}</p>
-        <p>Published {esc(record['published_date'])}. Watch the full {about_kind} on YouTube.</p>
-"""
-    else:
-        game_notes = f"""        <h2>Overview</h2>
-        <p>This Raigulus gameplay recording follows {esc(record['mission'])} through the opening route, objective order, encounter context, and loot checks visible in the run.</p>
-        <p>The embedded Raigulus video is the primary reference for the route, timing, build context, and results shown on this page.</p>
-        <h2>Walkthrough Notes</h2>
-        <ol>
-          <li>Use the embedded run for the opening route and first objective timing.</li>
-          <li>Follow the encounter sequence shown before committing to exposed objectives or interaction prompts.</li>
-          <li>Use the visible cover positions and line-of-sight breaks as reference when enemy waves stack around doors, balconies, or objective props.</li>
-          <li>Use the YouTube timeline to jump between the main objective, boss section, or final encounter.</li>
-        </ol>
-        <h2>Boss and Objective Notes</h2>
-        <p>Use the boss section of the embedded video for exact positioning and timing. The written page avoids naming boss mechanics that are not verified from the current run.</p>
-        <h2>Collectibles &amp; Secrets</h2>
-        <p>Loot checks are included where possible in the run. This page does not claim all SHD caches, collectibles, hidden rooms, or named drops unless the video title or description explicitly says so.</p>
-"""
     hub_links = HUB_LINKS[record["cluster"]]
-    section_title = SECTION_TITLES[record["cluster"]]
-    faq = faq_items(record)
-
-    faq_json = ",".join(
-        '{"@type":"Question","name":"%s","acceptedAnswer":{"@type":"Answer","text":"%s"}}'
-        % (esc(q).replace("'", "\\u0027"), esc(a).replace("'", "\\u0027"))
-        for q, a in faq
-    )
+    intro = record["_summary"]
+    notes = record.get("_guide_summary") or ""
+    if notes.startswith(intro.rstrip("…")):
+        intro, notes = notes, ""
+    notes_html = f'        <h2>Notes</h2>\n        <p>{esc(notes)}</p>\n' if notes else ""
+    chapters_html = render_chapters(record.get("_chapters") or [], record["youtube_url"])
     duration_seconds = int(record.get("_duration_seconds") or 0)
     duration_ld = f'"duration":"PT{duration_seconds}S",' if duration_seconds > 0 else ""
     video_ld = (
@@ -306,25 +250,10 @@ def render_page(record: dict, records: list[dict]) -> str:
         '{"@type":"ListItem","position":3,"name":"%s","item":"%s"}]}'
     ) % (hub_name, BASE_URL + hub_path, esc(record["title"]).replace("'", "\\u0027"), canonical)
 
-    alt_text = esc(f"Video thumbnail: {record['title']}. {record['_summary']}"[:200])
     hub_html = " ".join(f'<a href="{h}">{label}</a>' for h, label in hub_links)
-    pills = "\n".join(
-        f'<li><a class="tag-chip" href="{hub_path}?tag={quote(t, safe="")}" rel="nofollow">{esc(t)}</a></li>'
-        for t in keywords
-    )
-    faq_dl = "\n".join(f"<dt>{esc(q)}</dt><dd>{esc(a)}</dd>" for q, a in faq)
-    faq_ld = (
-        '{"@context":"https://schema.org","@type":"FAQPage","url":"%s","mainEntity":[%s]}'
-        % (canonical, faq_json)
-    )
-    is_gameplay = record.get("cluster") in ("Grand Theft Auto", "live stream")
     is_live = record.get("cluster") == "live stream"
-    summary_title = "Stream notes" if is_live else ("Video description" if is_gameplay else "Guide Summary")
-    facts_title = "Stream details" if is_live else ("Video details" if is_gameplay else "Guide Facts")
-    related_title = "More live streams" if is_live else ("More Grand Theft Auto videos" if is_gameplay else "Related Guides")
-    heading_suffix = "" if is_gameplay else f" - {section_title}"
-    faq_html = "" if is_gameplay else f'        <h2>FAQ</h2>\n        <dl class="faq-list">{faq_dl}</dl>\n'
-    faq_script = "" if is_gameplay else f'    <script type="application/ld+json">{faq_ld}</script>\n'
+    facts_title = "Stream details" if is_live else "Video details"
+    related_title = "More live streams" if is_live else ("More GTA III videos" if gta else "Related videos")
 
     return f'''<!doctype html>
 <html lang="en">
@@ -368,7 +297,7 @@ def render_page(record: dict, records: list[dict]) -> str:
   <script src="/assets/click-tracker.js" defer></script>
   <script type="application/ld+json">{video_ld}</script>
 <script type="application/ld+json">{breadcrumb_ld}</script>
-{faq_script}</head>
+</head>
 <body>
 {site_header()}
   <main>
@@ -377,18 +306,16 @@ def render_page(record: dict, records: list[dict]) -> str:
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub_path}">{hub_name}</a> / <span>{esc(record['title'])}</span></nav>
         <p class="eyebrow">{esc(record['cluster'])}</p>
         <h1>{esc(record['title'])}</h1>
-        <p>{esc(record['_summary'])}</p>
+        <p>{esc(intro)}</p>
         <div class="watch video-facade" data-video-id="{vid}" data-video-title="{esc(record['title'])}">
           <button class="video-facade-button" type="button" aria-label="Play video: {esc(record['title'])}">
-            <img src="/assets/img/yt/{vid}-hqdefault.jpg" alt="{alt_text}" width="480" height="360" decoding="async" fetchpriority="high">
+            <img src="/assets/img/yt/{vid}-hqdefault.jpg" alt="" width="480" height="360" decoding="async" fetchpriority="high">
             <span class="video-facade-play" aria-hidden="true"></span>
             <span class="video-facade-label">Play video</span>
           </button>
           <noscript><a class="video-facade-fallback" href="https://www.youtube.com/watch?v={vid}">Watch {esc(record['title'])} on YouTube</a></noscript>
         </div>
-        <h2>{summary_title}</h2>
-        <p>{esc(record['_guide_summary'])}</p>
-        <p>{hub_html}</p>
+{notes_html}{chapters_html}        <p>{hub_html}</p>
         <h2>{facts_title}</h2>
         <table class="facts">
           <tr><th>Mission</th><td>{esc(record['mission'])}</td></tr>
@@ -402,11 +329,6 @@ def render_page(record: dict, records: list[dict]) -> str:
         </table>
 
 {other_versions(record, records)}
-        <h2>{esc(record['mission'])}{heading_suffix}</h2>
-{game_notes}
-{faq_html}
-        <h2>Search Tags</h2>
-        <ul class="pill-list">{pills}</ul>
         <h2>{related_title}</h2>
         {related_cards(record, records)}
         <div class="feedback" data-feedback>
@@ -710,7 +632,8 @@ def main() -> int:
             # internal-only helpers (stripped before writing videos.json)
             "_slug": slug,
             "_summary": resolve_summary(spec),
-            "_guide_summary": spec["guide_summary"],
+            "_guide_summary": spec.get("guide_summary"),
+            "_chapters": spec.get("chapters") or [],
             "_playlist": "gta" if gta else spec["playlist"],
             "_duration_seconds": spec.get("duration_seconds") or 0,
         }

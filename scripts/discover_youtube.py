@@ -39,7 +39,15 @@ RESTREAM_BOILERPLATE = re.compile(
 
 def clean_summary(text):
     """Strip platform boilerplate that YouTube puts at the top of descriptions."""
-    return RESTREAM_BOILERPLATE.sub("", text or "").strip()
+    text = RESTREAM_BOILERPLATE.sub("", text or "").strip()
+    for paragraph in re.split(r"\n\s*\n", text):
+        lines = [
+            line.strip() for line in paragraph.splitlines()
+            if line.strip() and not line.lstrip().startswith(("#", "http://", "https://"))
+        ]
+        if lines:
+            return re.sub(r"\*\*([^*]+)\*\*", r"\1", " ".join(lines))
+    return ""
 
 
 def is_live_stream(title, description=""):
@@ -217,7 +225,7 @@ def main():
         game = detect_game(title, description)
         upload = str(meta.get("upload_date") or "")
         published = f"{upload[:4]}-{upload[4:6]}-{upload[6:]}" if len(upload) == 8 else item["published"]
-        desc = clean_summary((meta.get("description") or item["description"] or "").strip().replace("\n", " "))[:160]
+        desc = clean_summary(meta.get("description") or item["description"] or "")
         specs.append({
             "slug": slugify(title, item["video_id"]),
             "title": site_title(title),
@@ -230,8 +238,8 @@ def main():
             "published_date": published,
             "duration_seconds": int(meta.get("duration") or 0),
             "tags": tags_for(title, cluster),
-            "summary": desc or (f"{title} - Grand Theft Auto gameplay from Raigulus." if game == "gta" else f"{title} - The Division 2 gameplay archive from Raigulus."),
-            "guide_summary": (desc or f"{title} - auto-added from YouTube.")[:200],
+            "summary": desc,
+            "guide_summary": desc if len(desc) <= 360 else "",
             "playlist": playlist,
             "chapters": meta.get("chapters") or [],
         })

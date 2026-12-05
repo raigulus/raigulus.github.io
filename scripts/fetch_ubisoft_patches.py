@@ -2,8 +2,7 @@
 """Discover new Ubisoft Division 2 patch notes and add fan summary pages.
 
 Runs in GitHub Actions (no local scheduler). Uses only the standard library.
-Every generated page links back to the official Ubisoft article; text is a short
-unofficial summary built from headings and bullets, never a full repost.
+Every generated page links to the official Ubisoft article and lists its sections.
 """
 from __future__ import annotations
 
@@ -65,10 +64,8 @@ def extract(article_html: str) -> dict:
     if m:
         date = m.group(0)
     headings = [text(h) for h in re.findall(r"<h2[^>]*>(.*?)</h2>", article_html, re.S | re.I)]
-    bullets = [text(b) for b in re.findall(r"<li[^>]*>(.*?)</li>", article_html, re.S | re.I)]
     headings = [h for h in headings if h and len(h) < 90][:10]
-    bullets = [b for b in bullets if b and 25 < len(b) < 320 and "news-updates" not in b][:12]
-    return {"title": title, "description": desc, "date": date, "headings": headings, "bullets": bullets}
+    return {"title": title, "description": desc, "date": date, "headings": list(dict.fromkeys(headings))}
 
 
 def slug_for(article_slug: str, title: str) -> str:
@@ -92,28 +89,19 @@ def build_page(info: dict, source_url: str, slug: str, url: str) -> str:
     footer = t[t.index('  <footer class="site-footer">'):]
     title = info["title"] or "Division 2 Patch Notes"
     title = title if "Division 2" in title else f"Division 2 {title}"
-    desc = (info["description"] or f"Unofficial fan summary of {title}.")[:200]
+    desc = (info["description"] or f"Ubisoft’s patch notes for {title}.")[:200]
     for old in ("Division 2 Y8S4 Spearfall PTS Patch Notes [2026]", "Spearfall PTS Patch Notes"):
-        head = head.replace(old, title)
+        head = head.replace(old, esc(title))
     head = head.replace("https://raigulus.github.io/division-2/patches/y8s4-spearfall-pts/", url)
     head = head.replace(
         "Unofficial fan summary of the Y8S4 Spearfall Public Test Server notes, sourced from Ubisoft.",
-        desc,
+        esc(desc),
     )
     ld = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
     page_ld = {
         "@context": "https://schema.org", "@type": "WebPage", "name": title,
         "description": desc, "url": url,
         "isPartOf": {"@type": "WebSite", "name": "Raigulus", "url": BASE},
-    }
-    faq = {
-        "@context": "https://schema.org", "@type": "FAQPage", "url": url,
-        "mainEntity": [
-            {"@type": "Question", "name": "Are these the official patch notes?",
-             "acceptedAnswer": {"@type": "Answer", "text": "No. This is an unofficial fan summary. Full notes are linked to Ubisoft above."}},
-            {"@type": "Question", "name": "Where can I read every detail?",
-             "acceptedAnswer": {"@type": "Answer", "text": "Follow the official Ubisoft source link at the top of this page."}},
-        ],
     }
     crumb = {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -124,36 +112,27 @@ def build_page(info: dict, source_url: str, slug: str, url: str) -> str:
             {"@type": "ListItem", "position": 4, "name": title, "item": url},
         ],
     }
-    for obj in (page_ld, faq, crumb):
-        head = ld.sub(
-            lambda m, payload=json.dumps(obj, ensure_ascii=False, separators=(",", ":")): m.group(1) + payload + m.group(3),
-            head,
-            count=1,
-        )
+    structured = "\n".join(
+        '<script type="application/ld+json">'
+        + json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        + "</script>"
+        for obj in (page_ld, crumb)
+    )
+    head = ld.sub("", head).replace("</head>", structured + "\n</head>", 1)
     today = datetime.now(timezone.utc).date().isoformat()
-    sections = []
-    for h in info["headings"] or ["Official Notes Summary"]:
-        sections.append(f"<h2>{esc(h)}</h2>")
-        used = 0
-        for b in info["bullets"]:
-            if used >= 2:
-                break
-            if b.lower() in h.lower():
-                continue
-            sections.append(f"<p>{esc(b)}</p>")
-            used += 1
-        if used == 0:
-            sections.append("<p>Ubisoft's source link has the full wording for this bit.</p>")
+    sections = ""
+    if info["headings"]:
+        headings = "".join(f"<li>{esc(heading)}</li>" for heading in info["headings"])
+        sections = f"<h2>Sections in Ubisoft’s notes</h2><ul>{headings}</ul>"
     body = f'''  <main>
     <section class="section">
       <div class="content">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/division-2/">The Division 2</a> / <a href="/division-2/patches/">Patches</a> / <span>{esc(title)}</span></nav>
         <p class="eyebrow">The Division 2 / Official Patch Notes</p>
         <h1>{esc(title)}</h1>
-        <p>Here's our short take on Ubisoft's notes. The <a href="{esc(source_url)}">official article</a> has every number and mechanic; the wording here is ours.</p>
+        <p><a href="{esc(source_url)}">Read Ubisoft’s full patch notes</a>.</p>
         <p class="meta">Published: {esc(info["date"] or "date not listed")} &middot; Last updated: <time datetime="{today}">{today}</time></p>
-        <p class="meta">Fan-written notes, not Ubisoft copy. Source link at the top.</p>
-        {''.join(sections)}
+        {sections}
       </div>
     </section>
   </main>
@@ -169,7 +148,6 @@ def update_hub(title: str, slug: str, url: str, date: str) -> None:
   <div class="card-body">
     <p class="eyebrow">{esc(date or "Official notes")}</p>
     <h3><a href="/division-2/patches/{slug}/">{esc(title)}</a></h3>
-    <p>Our short take on Ubisoft's latest patch notes.</p>
     <p class="meta"><a href="/division-2/patches/{slug}/">Open guide</a></p>
   </div>
 </article>
@@ -210,7 +188,7 @@ def update_lists(url: str, date: str) -> None:
     p = ROOT / "llms.txt"
     s = p.read_text(encoding="utf-8")
     if url not in s:
-        line = f"- [Ubisoft Patch Notes]({url}): Short fan summary of Ubisoft's latest update.\n"
+        line = f"- [Ubisoft Patch Notes]({url}): Patch notes from Ubisoft.\n"
         s = s.replace("## YouTube Playlists", line + "\n## YouTube Playlists", 1)
         p.write_text(s, encoding="utf-8")
     p = ROOT / "assets" / "data" / "landing-data.json"
