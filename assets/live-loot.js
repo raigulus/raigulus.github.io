@@ -36,7 +36,7 @@
           status: data.status || "pending",
           last_checked: checked,
           last_updated: data.last_updated,
-          next_expected_update: data.next_expected_update || "Around 07:00 UTC",
+          next_expected_update: data.next_expected_update || "After 08:00 UTC, when the source publishes",
           snapshot_note: data.snapshot_note
         };
         snapshot.querySelectorAll("[data-loot-field]").forEach(function (field) {

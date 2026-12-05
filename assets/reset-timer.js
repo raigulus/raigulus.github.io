@@ -1,40 +1,41 @@
-(function() {
-      function pad(n) { return (n < 10 ? "0" : "") + n; }
-      function nextDaily(hourUTC) {
-        var now = new Date();
-        var t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), hourUTC, 0, 0));
-        if (t <= now) t.setUTCDate(t.getUTCDate() + 1);
-        return t;
-      }
-      function nextWeekly(dayUTC, hourUTC) {
-        var now = new Date();
-        var t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), hourUTC, 0, 0));
-        var d = (dayUTC - t.getUTCDay() + 7) % 7;
-        if (d === 0 && t <= now) d = 7;
-        t.setUTCDate(t.getUTCDate() + d);
-        return t;
-      }
-      var timers = [
-        { el: "cd-daily", when: function() { return nextDaily(8); } },
-        { el: "cd-chest", when: function() { return nextWeekly(1, 8); } },
-        { el: "cd-weekly", when: function() { return nextWeekly(2, 8); } },
-        { el: "cd-cassie", when: function() { return nextWeekly(3, 8); } }
-      ];
-      function fmt(ms) {
-        var s = Math.floor(ms / 1000);
-        var d = Math.floor(s / 86400); s -= d * 86400;
-        var h = Math.floor(s / 3600); s -= h * 3600;
-        var m = Math.floor(s / 60); s -= m * 60;
-        return d + "d " + pad(h) + ":" + pad(m) + ":" + pad(s);
-      }
-      function tick() {
-        var now = new Date();
-        for (var i = 0; i < timers.length; i++) {
-          var t = timers[i].when();
-          var el = document.getElementById(timers[i].el);
-          if (el) el.textContent = fmt(t - now) + " (" + t.toLocaleString() + " your time)";
-        }
-      }
-      tick();
-      setInterval(tick, 1000);
-    })();
+(function () {
+  const timers = document.querySelectorAll("[data-reset-hour]");
+  const localTime = new Intl.DateTimeFormat(undefined, {
+    weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short"
+  });
+
+  function nextReset(now, hour, weekday) {
+    const reset = new Date(now);
+    reset.setUTCHours(hour, 0, 0, 0);
+    if (weekday === undefined) {
+      if (reset <= now) reset.setUTCDate(reset.getUTCDate() + 1);
+    } else {
+      const days = (Number(weekday) - reset.getUTCDay() + 7) % 7;
+      reset.setUTCDate(reset.getUTCDate() + (days === 0 && reset <= now ? 7 : days));
+    }
+    return reset;
+  }
+
+  function countdown(ms) {
+    const total = Math.ceil(ms / 1000);
+    const days = Math.floor(total / 86400);
+    const units = [Math.floor(total / 3600) % 24, Math.floor(total / 60) % 60, total % 60];
+    return (days ? days + "d " : "") + units.map(function (unit) {
+      return String(unit).padStart(2, "0");
+    }).join(":");
+  }
+
+  function tick() {
+    const now = new Date();
+    for (const timer of timers) {
+      const reset = nextReset(now, Number(timer.dataset.resetHour), timer.dataset.resetWeekday);
+      const timestamp = reset.toISOString();
+      if (timer.dateTime !== timestamp) timer.dateTime = timestamp;
+      timer.textContent = countdown(reset - now) + " · " + localTime.format(reset);
+      timer.hidden = false;
+    }
+  }
+
+  tick();
+  setInterval(tick, 1000);
+}());

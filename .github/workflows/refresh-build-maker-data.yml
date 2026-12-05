@@ -28,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add assets/data/build-maker.json assets/data/build-maker-prev.json assets/data/build-maker-changelog.json
+          git add assets/data/build-maker.json assets/data/build-maker-prev.json assets/data/build-maker-changelog.json division-2/build-maker/index.html
           if git diff --cached --quiet; then
             echo "No build maker data changes."
             exit 0

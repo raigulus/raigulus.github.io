@@ -9,6 +9,7 @@ Re-run after a patch: python3 scripts/build-maker-data.py
 import csv
 import io
 import json
+import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -128,6 +129,22 @@ def apply_pvp_overrides(data, overrides):
     return data
 
 
+def update_snapshot_label():
+    meta = json.loads(OUT.read_text(encoding="utf-8"))["meta"]
+    snapshot_date = datetime.fromisoformat(meta["generated"]).date()
+    path = ROOT / "division-2" / "build-maker" / "index.html"
+    content = path.read_text(encoding="utf-8")
+    label = (
+        f'<time id="bm-snapshot-date" datetime="{snapshot_date.isoformat()}">'
+        f'{snapshot_date.strftime("%B")} {snapshot_date.day}, {snapshot_date.year}</time>'
+    )
+    updated, count = re.subn(r'<time id="bm-snapshot-date"[^>]*>[^<]*</time>', label, content, count=1)
+    if count != 1:
+        raise ValueError("Build Maker snapshot date markup is missing")
+    if updated != content:
+        path.write_text(updated, encoding="utf-8")
+
+
 def main():
     data = {}
     for f in FILES:
@@ -195,14 +212,19 @@ def main():
         new.pop("meta", None)
         if old == new:
             print("Data unchanged - file not updated (idempotent).")
+            update_snapshot_label()
             return
     # Back up the previous version (for the changelog diff)
     if OUT.exists():
         PREV.write_bytes(OUT.read_bytes())
         print(f"Previous version backed up: {PREV.name}")
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    update_snapshot_label()
     print(f"\nYazildi: {OUT} ({OUT.stat().st_size / 1024:.0f} KB)")
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--stamp-only"]:
+        update_snapshot_label()
+    else:
+        main()

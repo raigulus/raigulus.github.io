@@ -18,7 +18,7 @@ import os
 import re
 import urllib.request
 from html import escape
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -238,14 +238,12 @@ def update_home_video_sections(videos: list[dict]) -> None:
     index.write_text(content, encoding="utf-8")
 
 
-def next_reset_utc() -> str:
-    now = datetime.now(timezone.utc)
-    reset_hour = 7
-    if now.hour >= reset_hour:
-        from datetime import timedelta
-        next_day = now + timedelta(days=1)
-        return next_day.strftime("%Y-%m-%dT07:00:00Z")
-    return now.strftime(f"%Y-%m-%dT{reset_hour:02d}:00:00Z")
+def next_reset_utc(now: datetime | None = None) -> str:
+    now = now or datetime.now(timezone.utc)
+    reset = now.replace(hour=8, minute=0, second=0, microsecond=0)
+    if now >= reset:
+        reset += timedelta(days=1)
+    return reset.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def main() -> None:

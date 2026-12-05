@@ -9,7 +9,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
@@ -40,8 +40,9 @@ def source_credit_label(source_url, fallback="ProtoTrack.gg"):
         return fallback
     return host[4:] if host.startswith("www.") else host
 SECONDARY_VENDOR_SNAPSHOT_URL = os.environ.get("DIVISION2_VENDOR_SNAPSHOT_URL", "").strip()
-DAILY_SNAPSHOT_RESET_HOUR_UTC = 7
-DAILY_SNAPSHOT_GRACE_MINUTES = 20
+DAILY_SNAPSHOT_RESET_HOUR_UTC = 8
+DAILY_SNAPSHOT_GRACE_MINUTES = 60
+NEXT_UPDATE_LABEL = 'After 08:00 UTC, when the source publishes'
 VENDOR_REFRESH_INTERVAL_HOURS = 12
 DIVISION2_STATUS_SOURCE_LABEL = "Official Ubisoft service status"
 DIVISION2_STATUS_SOURCE_URL = "https://ubistatic-a.akamaihd.net/0115/tctd2/status.html"
@@ -297,45 +298,27 @@ def parse_snapshot_date(value):
         return None
 
 
-def expected_snapshot_update_time(checked_at):
-    return checked_at.replace(
-        hour=DAILY_SNAPSHOT_RESET_HOUR_UTC,
-        minute=DAILY_SNAPSHOT_GRACE_MINUTES,
-        second=0,
-        microsecond=0,
-    )
-
-
 def apply_target_loot_freshness(data, checked_at):
-    if data.get("status") == "error":
-        data.setdefault("snapshot_note", "Automated source check failed; showing the latest saved snapshot.")
-        return data
-
-    reset_time = expected_snapshot_update_time(checked_at)
-    data["next_expected_update"] = "Around 07:00 UTC"
+    reset = checked_at.replace(hour=DAILY_SNAPSHOT_RESET_HOUR_UTC, minute=0, second=0, microsecond=0)
+    active_date = (reset if checked_at >= reset else reset - timedelta(days=1)).date()
+    data["next_expected_update"] = NEXT_UPDATE_LABEL
     snapshot_date = parse_snapshot_date(data.get("date"))
-    today = checked_at.date()
 
-    if not snapshot_date:
+    if data.get("error") or data.get("status") == "error":
+        data["status"] = "stale" if data.get("missions") else "error"
+        data["snapshot_note"] = "Source check failed. The table shows the last available snapshot."
+    elif not snapshot_date or snapshot_date > active_date:
         data["status"] = "pending"
-        data["snapshot_note"] = "Waiting for the first dated daily loot snapshot."
-        return data
-
-    if snapshot_date < today:
-        if checked_at < reset_time:
-            data["status"] = "pending"
-            data["snapshot_note"] = (
-                "Daily reset window has not arrived yet; showing the latest available snapshot."
-            )
-        else:
-            data["status"] = "stale"
-            data["snapshot_note"] = (
-                "Checked after the expected daily reset window, but the source still returned an older snapshot."
-            )
-        return data
-
-    data["status"] = "ok"
-    data["snapshot_note"] = "Current dated loot snapshot is available."
+        data["snapshot_note"] = "Waiting for a dated snapshot for the current loot rotation."
+    elif snapshot_date == active_date:
+        data["status"] = "ok"
+        data["snapshot_note"] = "This snapshot matches the current daily loot rotation."
+    elif checked_at >= reset and checked_at < reset + timedelta(minutes=DAILY_SNAPSHOT_GRACE_MINUTES):
+        data["status"] = "pending"
+        data["snapshot_note"] = "The game has reset. The table shows the previous snapshot until the source publishes the new rotation."
+    else:
+        data["status"] = "stale"
+        data["snapshot_note"] = "The source has yet to publish the current rotation. The table shows the last available snapshot."
     return data
 
 
@@ -363,7 +346,11 @@ def fetch_primary(existing):
         return data, "Primary source URL is not configured"
     try:
         text = fetch_text(PRIMARY_SOURCE_URL)
-        data = parse_primary_source_text(text)
+        data = sanitize_public_data(parse_primary_source_text(text))
+        previous_date = parse_snapshot_date(existing.get("date"))
+        incoming_date = parse_snapshot_date(data.get("date"))
+        if not data["missions"] or (previous_date and incoming_date < previous_date):
+            raise ValueError("Source returned empty or older mission data")
         return data, None
     except Exception as error:
         data = dict(existing) if existing else {}
@@ -371,7 +358,7 @@ def fetch_primary(existing):
         data.setdefault("vendor_caches", [])
         sanitize_public_data(data)
         data["status"] = "stale" if data.get("missions") else "error"
-        return data, f"{type(error).__name__}: {error}"
+        return data, "Primary loot source check failed (" + type(error).__name__ + ")"
 
 
 def fetch_vendor_highlights(existing, checked_at):
@@ -650,7 +637,7 @@ def render_live_html(data, marker, heading, intro, mission_heading, cache_headin
           <tr><th>Status</th><td data-loot-field="status">{esc(data.get('status') or 'pending')}</td></tr>
           <tr><th>Last checked</th><td data-loot-field="last_checked">{esc(last_updated)}</td></tr>
           <tr{source_hidden}><th>Source snapshot updated</th><td data-loot-field="last_updated">{esc(data.get('last_updated'))}</td></tr>
-          <tr><th>Expected update window</th><td data-loot-field="next_expected_update">{esc(data.get('next_expected_update') or 'Around 07:00 UTC')}</td></tr>
+          <tr><th>Expected update window</th><td data-loot-field="next_expected_update">{esc(data.get('next_expected_update') or NEXT_UPDATE_LABEL)}</td></tr>
           <tr{note_hidden}><th>Update note</th><td data-loot-field="snapshot_note">{esc(data.get('snapshot_note'))}</td></tr>
           <tr><th>Snapshot</th><td>Automated daily loot check</td></tr>
         </table>
@@ -1157,6 +1144,7 @@ def detect_snapshot_anomalies(previous, current):
 
 def main():
     parser = argparse.ArgumentParser(description="Fetch public The Division 2 Escalation source data for Raigulus.")
+    parser.add_argument("--loot-only", action="store_true", help="Refresh loot pages without status checks or notifications.")
     parser.add_argument("--submit-indexnow", action="store_true", help="Submit updated Escalation URLs to IndexNow.")
     parser.add_argument(
         "--indexnow-url",
@@ -1188,6 +1176,8 @@ def main():
 
     if not PRIMARY_SOURCE_URL:
         print("Primary Escalation source URL is not configured; skipping Escalation source fetch.")
+        if args.loot_only:
+            return 1
     else:
         existing = read_existing(input_path, site_dir)
         data, error = fetch_primary(existing)
@@ -1220,6 +1210,8 @@ def main():
             print(f"Updated {updated_pages} guide hub live blocks")
         if data.get("status") == "error":
             exit_code = 1
+        if args.loot_only:
+            return exit_code
         if args.post_discord and data:
             post_loot_today_discord(site_dir, data)
         if args.post_latest_videos:

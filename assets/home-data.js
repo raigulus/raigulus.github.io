@@ -25,7 +25,7 @@ fetch("/assets/data/landing-data.json", { cache: "no-store" })
       var nextCheck = Date.parse(data.next_reset_utc);
       if (Number.isFinite(nextCheck) && nextCheck > Date.now()) {
         var time = new Intl.DateTimeFormat("en", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
-        setText("loot-next", "Next loot check around " + time.format(nextCheck) + " UTC");
+        setText("loot-next", "Daily game reset at " + time.format(nextCheck) + " UTC");
       }
     }
 
