@@ -598,7 +598,125 @@ def fetch_division2_status(existing):
         return data, f"{type(error).__name__}: {error}"
 
 
-def render_live_html(data, marker, heading, intro, mission_heading, cache_heading):
+LOOT_STATUS_LABELS = {
+    "ok": "Current rotation",
+    "pending": "Waiting for current loot",
+    "stale": "Previous rotation",
+    "error": "Source unavailable",
+}
+LOOT_SLOT_ICONS = {
+    "mask": "mask", "chest": "vest", "chest piece": "vest", "backpack": "backpack",
+    "glove": "gloves", "gloves": "gloves", "holster": "holster",
+    "kneepad": "kneepads", "kneepads": "kneepads",
+}
+
+
+def mission_key(name):
+    return " ".join(name.lower().replace("&", " and ").split())
+
+
+def loot_mission_media(site_dir):
+    records = site_dir / "assets" / "data" / "videos.json"
+    if not records.is_file():
+        return {}
+    media = {}
+    ranked = {}
+    kinds = {"mission": "Walkthrough", "legendary mission": "Legendary walkthrough", "invaded mission": "Invaded walkthrough"}
+    priorities = {kind: index for index, kind in enumerate(kinds)}
+    for record in sorted(json.loads(records.read_text(encoding="utf-8")), key=lambda r: r.get("published_date") or "", reverse=True):
+        mission = record.get("mission")
+        kind = record.get("cluster")
+        url = record.get("url") or ""
+        if not mission or kind not in kinds or not url.startswith(BASE_URL + "/division-2/videos/"):
+            continue
+        path = url.removeprefix(BASE_URL)
+        if not (site_dir / path.strip("/") / "index.html").is_file():
+            continue
+        key = mission_key(mission)
+        rank = priorities[kind]
+        if key in ranked and ranked[key] <= rank:
+            continue
+        ranked[key] = rank
+        video_id = urllib.parse.parse_qs(urllib.parse.urlsplit(record.get("youtube_url") or "").query).get("v", [""])[0]
+        image = f"/assets/img/yt/{video_id}-mqdefault.jpg"
+        if not (site_dir / image.lstrip("/")).is_file():
+            image = ""
+        media[key] = {"url": path, "image": image, "label": kinds[kind]}
+    campaign = media.get("warlords of new york")
+    if campaign:
+        media["wall street"] = {**campaign, "label": "Campaign recording"}
+    return media
+
+
+def render_loot_cards(missions, media, esc):
+    cards = []
+    for item in missions:
+        mission = item.get("mission") or "Mission"
+        loot = item.get("loot") or "Pending"
+        guide = media.get(mission_key(mission), {})
+        image = guide.get("image")
+        picture = f'<img src="{esc(image)}" alt="" width="320" height="180" decoding="async">' if image else ""
+        icon = LOOT_SLOT_ICONS.get(loot.lower(), "backpack")
+        link = (
+            f'<a class="loot-card-link" href="{esc(guide["url"])}" aria-label="{esc(guide["label"] + " for " + mission)}">'
+            f'{esc(guide["label"])} <span aria-hidden="true">→</span></a>' if guide else ""
+        )
+        cards.append(f"""          <li class="loot-mission-card">
+            <div class="loot-card-art" aria-hidden="true">{picture}</div>
+            <div class="loot-card-content">
+              <h3>{esc(mission)}</h3>
+              <p class="loot-card-target"><img src="/assets/img/build-maker/empty-{icon}.png" alt="" width="22" height="22">{esc(loot)}</p>
+              {link}
+            </div>
+          </li>""")
+    return "\n".join(cards) or '<li class="loot-board-empty">Waiting for the first source check.</li>'
+
+
+def render_loot_board(data, media, esc, cache_rows, highlights_block, last_checked):
+    raw_status = data.get("status") or "pending"
+    status = LOOT_STATUS_LABELS.get(raw_status, "Waiting for current loot")
+    date = data.get("date") or "Date pending"
+    note = data.get("snapshot_note") or ""
+    if not note:
+        note = "The rotation updates when the loot source publishes it."
+    cards = render_loot_cards(data.get("missions") or [], media, esc)
+    config = json.dumps({"missions": media, "slots": LOOT_SLOT_ICONS, "statuses": LOOT_STATUS_LABELS}).replace("<", "\\u003c")
+    return f"""<!-- loot-live-start -->
+        <section class="live-loot-hub loot-board" data-live-loot-hub data-loot-card-view data-live-loot-checked="{esc(last_checked)}" aria-labelledby="loot-today">
+          <div class="loot-board-header">
+            <h2 id="loot-today">Escalation targeted loot</h2>
+            <div class="loot-board-clock">
+              <a href="/division-2/reset/">Daily reset · 08:00 UTC</a>
+              <time data-reset-hour="8" hidden></time>
+            </div>
+          </div>
+          <div class="loot-board-state" data-loot-status="{esc(raw_status)}" role="status">
+            <strong data-loot-field="freshness">{esc(status)}</strong>
+            <span data-loot-field="date">{esc(date)}</span>
+          </div>
+          <p class="loot-board-notice" data-loot-field="snapshot_note"{' hidden' if raw_status == 'ok' else ''}>{esc(note)}</p>
+          <ul class="loot-mission-grid" data-loot-mission-cards aria-label="Targeted loot by mission">
+{cards}
+          </ul>
+          <h2>Requisition Vendor caches</h2>
+          <table class="facts"><tbody data-loot-caches>{cache_rows}</tbody></table>
+{highlights_block}
+          <details class="loot-board-details">
+            <summary>Source and update times</summary>
+            <p>Source: <a href="{esc(LOOT_DATA_SOURCE_URL)}" rel="nofollow noopener">{esc(LOOT_DATA_SOURCE_LABEL)}</a>.</p>
+            <table class="facts">
+              <tr><th>Mission rotation</th><td data-loot-field="rotation">{esc(data.get('rotation') or 'Weekly mission rotation')}</td></tr>
+              <tr><th>Last checked</th><td data-loot-field="last_checked">{esc(last_checked)}</td></tr>
+              <tr{' hidden' if not data.get('last_updated') else ''}><th>Source snapshot updated</th><td data-loot-field="last_updated">{esc(data.get('last_updated'))}</td></tr>
+              <tr><th>Update window</th><td data-loot-field="next_expected_update">{esc(data.get('next_expected_update') or NEXT_UPDATE_LABEL)}</td></tr>
+            </table>
+          </details>
+          <script type="application/json" data-loot-board-config>{config}</script>
+        </section>
+<!-- loot-live-end -->"""
+
+
+def render_live_html(data, marker, heading, intro, mission_heading, cache_heading, mission_media=None):
     def esc(value):
         return html.escape(str(value or ""), quote=True)
 
@@ -626,6 +744,8 @@ def render_live_html(data, marker, heading, intro, mission_heading, cache_headin
           <p>Short, dated vendor highlights. Full vendor inventories are not reproduced here.</p>
           <table class="facts"><tbody>{highlight_rows}</tbody></table>
         </div>"""
+    if marker == "loot":
+        return render_loot_board(data, mission_media or {}, esc, cache_rows, highlights_block, last_updated)
     source_hidden = "" if data.get("last_updated") else " hidden"
     note_hidden = "" if data.get("snapshot_note") else " hidden"
     return f"""<!-- {marker}-live-start -->
@@ -732,6 +852,7 @@ def update_pages(site_dir, data):
                 "Daily loot snapshot for players checking Division 2 loot today, targeted loot, loot map context, and farming routes.",
                 "Current Targeted Loot Snapshot",
                 "Current Escalation Requisition Vendor Caches",
+                loot_mission_media(site_dir),
             ),
         ),
         (
