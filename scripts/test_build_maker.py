@@ -121,7 +121,7 @@ function fetch(url) {
     return pending({ json: function () { return Promise.resolve({}); } }, 1);
   if (!__resolveFetch) return never();
   if (url.indexOf("build-maker.json") >= 0 && url.indexOf("changelog") < 0)
-    return pending({ json: function () { return Promise.resolve(__DATA__); } }, 1);
+    return pending({ ok: true, json: function () { return Promise.resolve(__DATA__); } }, 1);
   return pending({ json: function () { return Promise.resolve({ meta: {}, sections: [] }); } }, 1);
 }
 __JS__

@@ -307,9 +307,12 @@ def apply_target_loot_freshness(data, checked_at):
     if data.get("error") or data.get("status") == "error":
         data["status"] = "stale" if data.get("missions") else "error"
         data["snapshot_note"] = "Source check failed. The table shows the last available snapshot."
-    elif not snapshot_date or snapshot_date > active_date:
+    elif not snapshot_date:
         data["status"] = "pending"
         data["snapshot_note"] = "Waiting for a dated snapshot for the current loot rotation."
+    elif snapshot_date > active_date:
+        data["status"] = "pending"
+        data["snapshot_note"] = "This is an upcoming rotation. The current rotation ends at the daily game reset."
     elif snapshot_date == active_date:
         data["status"] = "ok"
         data["snapshot_note"] = "This snapshot matches the current daily loot rotation."

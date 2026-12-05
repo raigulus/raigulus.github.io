@@ -17,7 +17,8 @@ fetch("/assets/data/landing-data.json", { cache: "no-store" })
     setText("exotics-count", String(data.stats.exotics));
     setText("total-guides", String(data.stats.total_guides));
 
-    if (data.loot.active) {
+    var activeRotation = new Date(Date.now() - 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    if (data.loot.active && data.loot.date === activeRotation) {
       setText("loot-status", "Loot today: " + data.loot.mission_count + " missions · " + data.loot.vendor_count + " vendor");
       var lootStatus = document.querySelector('[data-dynamic="loot-status"]');
       if (lootStatus) lootStatus.classList.add("is-live");

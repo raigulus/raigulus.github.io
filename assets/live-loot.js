@@ -28,22 +28,30 @@
     fetchJson("/assets/data/escalation-target-loot.json").then(function (data) {
       const checked = data.last_checked || data.last_updated || data.fetched_at;
       if (!checked || !Array.isArray(data.missions)) return;
+      const activeRotation = new Date(Date.now() - 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      let status = data.status || "pending";
+      let note = data.snapshot_note;
+      if (status === "ok" && data.date && data.date < activeRotation) {
+        status = "pending";
+        note = "The game has reset. The table shows the last available rotation.";
+      }
       snapshots.forEach(function (snapshot) {
-        if (snapshot.dataset.liveLootChecked === checked) return;
+        const previousCheck = snapshot.dataset.liveLootChecked;
         const values = {
           date: data.date || "Current target loot date",
           rotation: data.rotation || "Weekly mission rotation",
-          status: data.status || "pending",
+          status: status,
           last_checked: checked,
           last_updated: data.last_updated,
           next_expected_update: data.next_expected_update || "After 08:00 UTC, when the source publishes",
-          snapshot_note: data.snapshot_note
+          snapshot_note: note
         };
         snapshot.querySelectorAll("[data-loot-field]").forEach(function (field) {
           const value = values[field.dataset.lootField];
           field.textContent = value || "";
           field.closest("tr").hidden = !value;
         });
+        if (previousCheck === checked) return;
         updateRows(snapshot.querySelector("[data-loot-missions]"), data.missions, "mission", "loot", {
           mission: "Snapshot", loot: "Waiting for the first automated source check."
         });
