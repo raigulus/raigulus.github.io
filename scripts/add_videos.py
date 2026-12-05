@@ -4,7 +4,7 @@
 Reads a spec file (JSON list) with editorial fields per video plus optional
 yt-dlp metadata files, then updates:
   - assets/data/videos.json
-  - division-2/videos/<slug>/index.html (new page per video)
+  - <game>/videos/<slug>/index.html (new page per video)
   - division-2/index.html (card grid + both JSON-LD ItemLists + guide count)
   - index.html (ItemList JSON-LD + Latest Optimized Guides grid)
   - sitemap.txt, sitemap.xml, feed.xml
@@ -45,8 +45,8 @@ PLAYLISTS = {
         "The Division 2 Side Activities &amp; Open World Runs",
     ),
     "gta": (
-        "",
-        "Grand Theft Auto",
+        "PLUYVGpbG32qk",
+        "GTA 3 Mission by Mission",
     ),
     "live": (
         "",
@@ -56,7 +56,7 @@ PLAYLISTS = {
 
 HUB_LINKS = {
     "escalation run": [
-        ("/division-2/escalation/", "Escalation loot and Tier 10 hub"),
+        ("/division-2/escalation/", "Escalation loot and Tier 4 guide"),
         ("/division-2/loot/", "Loot today and farming hub"),
         ("/division-2/prototype-gear/", "Prototype gear and vendor hub"),
     ],
@@ -71,7 +71,7 @@ HUB_LINKS = {
         ("/division-2/loot/", "Loot today and farming hub"),
     ],
     "Grand Theft Auto": [
-        ("/division-2/videos/", "All Raigulus gameplay videos"),
+        ("/grand-theft-auto/", "GTA III mission walkthroughs"),
     ],
     "live stream": [
         ("/division-2/videos/", "All Raigulus gameplay videos"),
@@ -156,12 +156,11 @@ def related_cards(record: dict, records: list[dict], exclude_self=True) -> str:
     cluster = record["cluster"]
     pool = [
         r for r in records
-        if r.get("cluster") == cluster and (not exclude_self or r.get("url") != record.get("url"))
+        if is_gta(r) == is_gta(record) and (not exclude_self or r.get("url") != record.get("url"))
     ]
-    if len(pool) < 3:
-        extra = [r for r in records if r.get("url") not in {p.get("url") for p in pool}]
-        pool += extra[: 3 - len(pool)]
-    pool = sorted(pool, key=lambda r: r.get("published_date", ""), reverse=True)[:3]
+    pool = sorted(
+        pool, key=lambda r: (r.get("cluster") == cluster, r.get("published_date", "")), reverse=True
+    )[:3]
     cards = []
     for rel in pool:
         vid = rel.get("youtube_url", "").split("v=")[-1]
@@ -240,6 +239,14 @@ def render_page(record: dict, records: list[dict]) -> str:
     vid = record["youtube_url"].split("v=")[-1]
     slug_url = record["url"]
     canonical = slug_url
+    gta = is_gta(record)
+    hub_nav = '<a href="/grand-theft-auto/">GTA III</a>' if gta else ""
+    hub_path = "/grand-theft-auto/" if gta else "/division-2/"
+    hub_name = "Grand Theft Auto" if gta else "The Division 2"
+    footer_summary = (
+        "Raigulus archives Grand Theft Auto III mission walkthroughs and Liberty City gameplay."
+        if gta else "Raigulus archives The Division 2 no commentary walkthroughs, mission and build guides, plus Conflict PvP, Dark Zone, Regulus, and gameplay clips."
+    )
     keywords = record["tags"]
     pl_id, pl_name = PLAYLISTS[record["_playlist"]]
     playlist_url = f"https://www.youtube.com/playlist?list={pl_id}" if pl_id else "https://www.youtube.com/@raigulus/videos"
@@ -248,7 +255,7 @@ def render_page(record: dict, records: list[dict]) -> str:
         about_kind = "live stream archive" if record.get("cluster") == "live stream" else "video recording"
         game_notes = f"""        <h2>{about_title}</h2>
         <p>{esc(record['_summary'])}</p>
-        <p>Published {esc(record['published_date'])}. This is a {about_kind}, not a written guide; watch the full video on YouTube below.</p>
+        <p>Published {esc(record['published_date'])}. Watch the full {about_kind} on YouTube.</p>
 """
     else:
         game_notes = f"""        <h2>Overview</h2>
@@ -294,15 +301,14 @@ def render_page(record: dict, records: list[dict]) -> str:
     breadcrumb_ld = (
         '{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":'
         '[{"@type":"ListItem","position":1,"name":"Home","item":"https://raigulus.github.io/"},'
-        '{"@type":"ListItem","position":2,"name":"The Division 2","item":"https://raigulus.github.io/division-2/"},'
+        '{"@type":"ListItem","position":2,"name":"%s","item":"%s"},'
         '{"@type":"ListItem","position":3,"name":"%s","item":"%s"}]}'
-    ) % (esc(record["title"]).replace("'", "\\u0027"), canonical)
+    ) % (hub_name, BASE_URL + hub_path, esc(record["title"]).replace("'", "\\u0027"), canonical)
 
     alt_text = esc(f"Video thumbnail: {record['title']}. {record['_summary']}"[:200])
     hub_html = " ".join(f'<a href="{h}">{label}</a>' for h, label in hub_links)
     pills = "\n".join(
-        '<li><a class="tag-chip" href="/division-2/?tag=%s" rel="nofollow">%s</a></li>'
-        % (esc(t).replace(" ", "%20"), esc(t))
+        f'<li><a class="tag-chip" href="{hub_path}?tag={quote(t, safe="")}" rel="nofollow">{esc(t)}</a></li>'
         for t in keywords
     )
     faq_dl = "\n".join(f"<dt>{esc(q)}</dt><dd>{esc(a)}</dd>" for q, a in faq)
@@ -389,7 +395,7 @@ def render_page(record: dict, records: list[dict]) -> str:
   <main>
     <section class="section">
       <div class="content">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/division-2/">The Division 2</a> / <a href="/division-2/?q={esc(quote(record['mission'], safe=''))}">{esc(record['mission'])}</a> / <span>{esc(record['title'])}</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub_path}">{hub_name}</a> / <span>{esc(record['title'])}</span></nav>
         <p class="eyebrow">{esc(record['cluster'])}</p>
         <h1>{esc(record['title'])}</h1>
         <p>{esc(record['_summary'])}</p>
@@ -439,7 +445,7 @@ def render_page(record: dict, records: list[dict]) -> str:
     </section>
   </main>
   <footer class="site-footer">
-    <p>Raigulus archives The Division 2 no commentary walkthroughs, mission and build guides, plus Conflict PvP, Dark Zone, Regulus, and gameplay clips.</p>
+    <p>{footer_summary}</p>
     <p><a href="https://www.youtube.com/@raigulus">YouTube @raigulus</a> <span>/</span> <a href="https://www.instagram.com/raigulus/">Instagram @raigulus</a> <span>/</span> <a href="https://www.facebook.com/raigulus/">Facebook</a> <span>/</span> <a href="/discord/">Discord</a> <span>/</span> <a href="/feedback/">Feedback</a> <span>/</span> <a href="/privacy/">Privacy</a> <span>/</span> <a href="/cookies/">Cookies</a> <span>/</span> <a href="/terms/">Terms</a> <span>/</span> <a href="#" data-consent-open>Cookie settings</a></p>
   </footer>
 <div class="site-search-overlay" id="site-search-overlay" role="dialog" aria-modal="true" aria-label="Search the Raigulus archive" hidden>
@@ -482,19 +488,20 @@ def update_itemlists(content: str, new_records: list[dict]) -> tuple[str, int]:
         if '"itemListElement"' not in body:
             return match.group(0)
         data = json.loads(body)
-        elements = data.get("itemListElement")
-        if not elements or not isinstance(elements, list):
+        container = data.get("mainEntity", {}) if data.get("@type") == "CollectionPage" else data
+        elements = container.get("itemListElement")
+        if not isinstance(elements, list):
             return match.group(0)
-        if elements and elements[0].get("url") == new_records[0]["url"]:
-            return match.group(0)  # already applied
+        urls = {item.get("url") for item in elements}
         new_items = [
-            {"@type": "ListItem", "position": i + 1, "url": r["url"], "name": r["title"]}
-            for i, r in enumerate(new_records)
+            {"@type": "ListItem", "url": r["url"], "name": r["title"]}
+            for r in new_records if r["url"] not in urls
         ]
-        offset = len(new_items)
-        for item in elements:
-            item["position"] = item.get("position", 0) + offset
-        data["itemListElement"] = new_items + elements
+        if not new_items:
+            return match.group(0)
+        container["itemListElement"] = [
+            {**item, "position": i} for i, item in enumerate([*new_items, *elements], 1)
+        ]
         inserted += 1
         return match.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + match.group(3)
 
@@ -542,6 +549,7 @@ def update_hub_page(records_new: list[dict], all_records: list[dict]) -> None:
     path = ROOT / "division-2" / "index.html"
     content = path.read_text(encoding="utf-8")
 
+    records_new = [r for r in records_new if not is_gta(r)]
     # 1. Cards: insert before the first search card in the main grid.
     anchor = '<div class="grid"><article class="video-card" data-c="special" data-search-card'
     idx = content.find(anchor)
@@ -552,6 +560,7 @@ def update_hub_page(records_new: list[dict], all_records: list[dict]) -> None:
         raw.replace(BASE_URL, "").rstrip("/") + "/"
         for raw in re.findall(r'href="([^"]*?/division-2/videos/[^"#]*)"', content)
     }
+    linked.update(r["url"].removeprefix(BASE_URL) for r in records_new)
     missing = []
     for rec in all_records:
         if is_gta(rec):
@@ -565,8 +574,7 @@ def update_hub_page(records_new: list[dict], all_records: list[dict]) -> None:
         missing.append(rec)
     missing.sort(key=lambda r: r["published_date"], reverse=True)
 
-    cards = [hub_card(rec) for rec in reversed(records_new) if not is_gta(rec)]
-    cards += [hub_card(rec) for rec in missing if not is_gta(rec)]
+    cards = [hub_card(rec) for rec in [*records_new, *missing]]
     if missing:
         print(f"HUB backfill: {len(missing)} video card(s) added")
     content = content[:idx] + "<div class=\"grid\">" + "".join(cards) + content[idx + len("<div class=\"grid\">"):]
@@ -575,52 +583,47 @@ def update_hub_page(records_new: list[dict], all_records: list[dict]) -> None:
     content, _ = update_itemlists(content, records_new)
 
     # 3. Guide count.
-    total = sum(1 for r in all_records if r.get("game", "division-2") == "division-2")
+    total = sum(1 for r in all_records if not is_gta(r))
     content = re.sub(r">\d+ guides<", f">{total} guides<", content)
 
     path.write_text(content, encoding="utf-8")
 
 
-def update_gta_hub_page(records_new: list[dict], all_records: list[dict]) -> None:
-    """Keep the standalone Grand Theft Auto hub in sync with new GTA uploads."""
+def update_gta_hub_page(all_records: list[dict]) -> None:
+    """Render the GTA archive and its structured data from published videos."""
     path = ROOT / "grand-theft-auto" / "index.html"
-    if not path.exists():
-        return
     content = path.read_text(encoding="utf-8")
-
-    anchor = '<div class="grid"><article class="video-card"'
-    idx = content.find(anchor)
-    if idx == -1:
-        raise SystemExit("GTA hub card anchor not found")
-
-    linked = {
-        raw.replace(BASE_URL, "").rstrip("/") + "/"
-        for raw in re.findall(r'href="([^"]*?/division-2/videos/[^"#]*)"', content)
-    }
-    missing = []
-    for rec in all_records:
+    ordered = {}
+    for rec in sorted(all_records, key=lambda r: r["published_date"], reverse=True):
         if not is_gta(rec):
             continue
-        url = rec["url"].replace(BASE_URL, "")
-        if url in linked:
-            continue
-        page = ROOT / "division-2" / "videos" / url.rstrip("/").split("/")[-1] / "index.html"
-        if page.exists():
-            missing.append(rec)
-    missing.sort(key=lambda r: r["published_date"], reverse=True)
+        url = rec["url"]
+        if (ROOT / url.removeprefix(BASE_URL).strip("/") / "index.html").is_file():
+            ordered.setdefault(url, rec)
 
-    cards = [hub_card(rec) for rec in reversed(records_new)]
-    cards += [hub_card(rec) for rec in missing]
-    if cards:
-        content = content[:idx] + '<div class="grid">' + "".join(cards) + content[idx + len('<div class="grid">'):]
-        content, _ = update_itemlists(content, list(reversed(records_new)))
+    start = "<!-- gta-video-grid-start -->"
+    end = "<!-- gta-video-grid-end -->"
+    before, remainder = content.split(start, 1)
+    _, after = remainder.split(end, 1)
+    cards = "".join(hub_card(rec) for rec in ordered.values())
+    content = f'{before}{start}\n        <div class="grid">{cards}</div>\n        {end}{after}'
+    items = [
+        {"@type": "ListItem", "position": i, "url": url, "name": rec["title"]}
+        for i, (url, rec) in enumerate(ordered.items(), 1)
+    ]
 
-    content = re.sub(
-        r">\d+ guides<",
-        f">{len(re.findall('data-search-card', content))} guides<",
-        content,
-        count=1,
-    )
+    def replace_list(match):
+        data = json.loads(match.group(2))
+        if data.get("@type") == "CollectionPage":
+            data["mainEntity"] = {"@type": "ItemList", "itemListElement": items}
+        elif data.get("@type") == "ItemList":
+            data["itemListElement"] = items
+        else:
+            return match.group(0)
+        return match.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + match.group(3)
+
+    content = LD_RE.sub(replace_list, content)
+    content = re.sub(r'(data-guide-search-count[^>]*>)\d+ guides', rf'\g<1>{len(ordered)} guides', content)
     path.write_text(content, encoding="utf-8")
 
 
@@ -629,28 +632,6 @@ def update_root_page(records_new: list[dict]) -> None:
     content = path.read_text(encoding="utf-8")
     content, _ = update_itemlists(content, records_new)
 
-    # Latest Optimized Guides grid: insert before first existing card there.
-    marker = '<h2>Latest Optimized Guides</h2>'
-    m_idx = content.find(marker)
-    if m_idx != -1:
-        grid_idx = content.find('<div class="grid">', m_idx)
-        if grid_idx != -1:
-            rec = records_new[0]
-            vid = rec["youtube_url"].split("v=")[-1]
-            card = f'''<div class="grid"><article class="video-card" data-c="special">
-  <a class="thumb" href="{rec['url']}">
-    <span class="thumb-ph">{esc(rec['mission'][:28])}</span>
-    <img src="/assets/img/yt/{vid}-hqdefault.jpg" alt="{esc(rec['title'])} thumbnail" loading="lazy">
-  </a>
-  <div class="card-body">
-    <p class="eyebrow">{esc(rec['cluster'])}</p>
-    <h2><a href="{rec['url']}">{esc(rec['title'])}</a></h2>
-    <p>{esc(rec['_summary'])}</p>
-    <p class="meta"><time datetime="{rec['published_date']}">{rec['published_date']}</time> <span>/</span> {esc(rec['mission'])}</p>
-  </div>
-</article>
-'''
-            content = content[:grid_idx] + card + content[grid_idx + len('<div class="grid">'):]
     path.write_text(content, encoding="utf-8")
 
 
@@ -730,12 +711,15 @@ def main() -> int:
     json_path = ROOT / "assets" / "data" / "videos.json"
     records = load_json(json_path)
     existing_urls = {r["url"] for r in records}
+    existing_uploads = {r["youtube_url"] for r in records if r.get("youtube_url")}
 
     new_records = []
     for spec in specs:
         slug = spec["slug"].strip("/")
-        url = f"{BASE_URL}/division-2/videos/{slug}/"
-        if url in existing_urls:
+        gta = is_gta(spec)
+        folder = "grand-theft-auto" if gta else "division-2"
+        url = f"{BASE_URL}/{folder}/videos/{slug}/"
+        if url in existing_urls or spec["youtube_url"] in existing_uploads:
             print(f"SKIP (already present): {slug}")
             continue
         tags = list(dict.fromkeys([t.strip().lower() for t in spec["tags"]] + ["raigulus"]))
@@ -745,23 +729,25 @@ def main() -> int:
             "url": url,
             "youtube_url": spec["youtube_url"],
             "mission": spec["mission"],
-            "cluster": spec["cluster"],
+            "cluster": "Grand Theft Auto" if gta else spec["cluster"],
             "difficulty": spec.get("difficulty", ""),
             "target": spec.get("target", ""),
             "published_date": spec["published_date"],
             "duration": str(spec.get("duration_seconds") or ""),
             "has_exact_chapters": bool(spec.get("chapters")),
             "page_last_checked": TODAY,
-            "game": spec.get("game") or "division-2",
+            "game": "gta" if gta else "division-2",
             "tags": tags,
             # internal-only helpers (stripped before writing videos.json)
             "_slug": slug,
             "_summary": resolve_summary(spec),
             "_guide_summary": spec["guide_summary"],
-            "_playlist": spec["playlist"],
+            "_playlist": "gta" if gta else spec["playlist"],
             "_duration_seconds": spec.get("duration_seconds") or 0,
         }
         new_records.append(record)
+        existing_urls.add(url)
+        existing_uploads.add(record["youtube_url"])
 
     if not new_records:
         print("Nothing to add.")
@@ -771,7 +757,7 @@ def main() -> int:
 
     # 1. Pages.
     for rec in new_records:
-        page_dir = ROOT / "division-2" / "videos" / rec["_slug"]
+        page_dir = ROOT / rec["url"].removeprefix(BASE_URL).strip("/")
         page_dir.mkdir(parents=True, exist_ok=True)
         page = render_page(rec, records + [r for r in new_records if r is not rec])
         (page_dir / "index.html").write_text(page, encoding="utf-8")
@@ -788,10 +774,13 @@ def main() -> int:
 
     # 3. Hub, root, sitemaps, feed.
     update_hub_page(list(reversed(new_records)), records)
-    update_gta_hub_page([r for r in new_records if is_gta(r)], records)
+    if any(is_gta(r) for r in new_records):
+        update_gta_hub_page(records)
     update_root_page(list(reversed(new_records)))
     update_sitemaps(list(reversed(new_records)))
-    update_feed(list(reversed(new_records)))
+    division_uploads = [r for r in reversed(new_records) if not is_gta(r)]
+    if division_uploads:
+        update_feed(division_uploads)
     print(f"DONE  {len(new_records)} video(s) added")
     return 0
 

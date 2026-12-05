@@ -629,35 +629,35 @@ def render_live_html(data, marker, heading, intro, mission_heading, cache_headin
         f"<tr><th>{esc(item.get('vendor', 'Vendor'))}</th><td>{esc(item.get('item', 'Pending'))}{(' - ' + esc(item.get('note'))) if item.get('note') else ''}</td></tr>"
         for item in highlights
     )
-    highlights_block = ""
-    if highlight_rows:
-        highlights_block = f'''\n        <h2>Vendor Watch</h2>\n        <p>Short, dated vendor highlights. Full vendor inventories are not reproduced here.</p>\n        <table class="facts">{highlight_rows}</table>'''
-    source_updated_row = ""
-    if data.get("last_updated"):
-        source_updated_row = f"<tr><th>Source snapshot updated</th><td>{esc(data.get('last_updated'))}</td></tr>"
-    note_row = ""
-    if data.get("snapshot_note"):
-        note_row = f"<tr><th>Update note</th><td>{esc(data.get('snapshot_note'))}</td></tr>"
+    highlight_hidden = "" if highlight_rows else " hidden"
+    highlights_block = f"""
+        <div data-loot-highlights{highlight_hidden}>
+          <h2>Vendor Watch</h2>
+          <p>Short, dated vendor highlights. Full vendor inventories are not reproduced here.</p>
+          <table class="facts"><tbody>{highlight_rows}</tbody></table>
+        </div>"""
+    source_hidden = "" if data.get("last_updated") else " hidden"
+    note_hidden = "" if data.get("snapshot_note") else " hidden"
     return f"""<!-- {marker}-live-start -->
         <section class="live-loot-hub" data-live-loot-hub data-live-loot-checked="{esc(last_updated)}">
         <h2>{esc(heading)}</h2>
         <p><strong>Loot data source:</strong> <a href="{esc(LOOT_DATA_SOURCE_URL)}" rel="nofollow noopener">{esc(LOOT_DATA_SOURCE_LABEL)}</a></p>
         <p>{esc(intro)}</p>
         <table class="facts">
-          <tr><th>Date</th><td>{esc(date_label)}</td></tr>
-          <tr><th>Mission rotation</th><td>{esc(data.get('rotation') or 'Weekly mission rotation')}</td></tr>
+          <tr><th>Date</th><td data-loot-field="date">{esc(date_label)}</td></tr>
+          <tr><th>Mission rotation</th><td data-loot-field="rotation">{esc(data.get('rotation') or 'Weekly mission rotation')}</td></tr>
           <tr><th>Target loot cadence</th><td>Daily</td></tr>
-          <tr><th>Status</th><td>{esc(data.get('status') or 'pending')}</td></tr>
-          <tr><th>Last checked</th><td>{esc(last_updated)}</td></tr>
-          {source_updated_row}
-          <tr><th>Expected update window</th><td>{esc(data.get('next_expected_update') or 'Around 07:00 UTC')}</td></tr>
-          {note_row}
+          <tr><th>Status</th><td data-loot-field="status">{esc(data.get('status') or 'pending')}</td></tr>
+          <tr><th>Last checked</th><td data-loot-field="last_checked">{esc(last_updated)}</td></tr>
+          <tr{source_hidden}><th>Source snapshot updated</th><td data-loot-field="last_updated">{esc(data.get('last_updated'))}</td></tr>
+          <tr><th>Expected update window</th><td data-loot-field="next_expected_update">{esc(data.get('next_expected_update') or 'Around 07:00 UTC')}</td></tr>
+          <tr{note_hidden}><th>Update note</th><td data-loot-field="snapshot_note">{esc(data.get('snapshot_note'))}</td></tr>
           <tr><th>Snapshot</th><td>Automated daily loot check</td></tr>
         </table>
         <h2>{esc(mission_heading)}</h2>
-        <table class="facts">{mission_rows}</table>
+        <table class="facts"><tbody data-loot-missions>{mission_rows}</tbody></table>
         <h2>{esc(cache_heading)}</h2>
-        <table class="facts">{cache_rows}</table>
+        <table class="facts"><tbody data-loot-caches>{cache_rows}</tbody></table>
         {highlights_block}
         </section>
 <!-- {marker}-live-end -->"""
@@ -714,7 +714,7 @@ def update_page_block(site_dir, relative_page, marker, html_block):
     pattern = re.compile(rf"<!-- {re.escape(marker)}-live-start -->.*?<!-- {re.escape(marker)}-live-end -->", re.S)
     if not pattern.search(content):
         return False
-    page.write_text(pattern.sub(html_block, content), encoding="utf-8")
+    page.write_text(pattern.sub(lambda _match: html_block, content), encoding="utf-8")
     return True
 
 

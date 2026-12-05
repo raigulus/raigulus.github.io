@@ -61,26 +61,31 @@
         <p><strong>Loot data source:</strong> <a href="https://prototrack.gg" rel="nofollow noopener">prototrack.gg</a></p>
         <p>Current cache and loot snapshot for Prototype Gear, Escalation vendor checks, and gear cache planning.</p>
         <table class="facts">
-          <tr><th>Date</th><td>2026-12-04</td></tr>
-          <tr><th>Mission rotation</th><td>Weekly Escalation Rotation</td></tr>
+          <tr><th>Date</th><td data-loot-field="date">2026-12-04</td></tr>
+          <tr><th>Mission rotation</th><td data-loot-field="rotation">Weekly Escalation Rotation</td></tr>
           <tr><th>Target loot cadence</th><td>Daily</td></tr>
-          <tr><th>Status</th><td>pending</td></tr>
-          <tr><th>Last checked</th><td>2026-12-05 07:05 UTC</td></tr>
-          <tr><th>Source snapshot updated</th><td>2026-12-04 09:00</td></tr>
-          <tr><th>Expected update window</th><td>Around 07:00 UTC</td></tr>
-          <tr><th>Update note</th><td>Daily reset window has not arrived yet; showing the latest available snapshot.</td></tr>
+          <tr><th>Status</th><td data-loot-field="status">pending</td></tr>
+          <tr><th>Last checked</th><td data-loot-field="last_checked">2026-12-05 07:05 UTC</td></tr>
+          <tr><th>Source snapshot updated</th><td data-loot-field="last_updated">2026-12-04 09:00</td></tr>
+          <tr><th>Expected update window</th><td data-loot-field="next_expected_update">Around 07:00 UTC</td></tr>
+          <tr><th>Update note</th><td data-loot-field="snapshot_note">Daily reset window has not arrived yet; showing the latest available snapshot.</td></tr>
           <tr><th>Snapshot</th><td>Automated daily loot check</td></tr>
         </table>
         <h2>Current Escalation Mission Loot</h2>
-        <table class="facts"><tr><th>Wall Street</th><td>Airaldi Holdings</td></tr>
+        <table class="facts"><tbody data-loot-missions><tr><th>Wall Street</th><td>Airaldi Holdings</td></tr>
 <tr><th>Roosevelt Island</th><td>Petrov Defense Group</td></tr>
 <tr><th>DCD Headquarters</th><td>Ember Engine</td></tr>
 <tr><th>Air &amp; Space Museum</th><td>Shiny Monkey Gear</td></tr>
-<tr><th>District Union Arena</th><td>Strikers Battlegear</td></tr></table>
+<tr><th>District Union Arena</th><td>Strikers Battlegear</td></tr></tbody></table>
         <h2>Prototype Gear and Vendor Caches</h2>
-        <table class="facts"><tr><th>Weapons</th><td>Assault Rifles</td></tr>
-<tr><th>Gear</th><td>Backpacks</td></tr></table>
+        <table class="facts"><tbody data-loot-caches><tr><th>Weapons</th><td>Assault Rifles</td></tr>
+<tr><th>Gear</th><td>Backpacks</td></tr></tbody></table>
         
+        <div data-loot-highlights hidden>
+          <h2>Vendor Watch</h2>
+          <p>Short, dated vendor highlights. Full vendor inventories are not reproduced here.</p>
+          <table class="facts"><tbody></tbody></table>
+        </div>
         </section>
 <!-- prototype-gear-live-end -->
         <h2>Cache Planning Notes</h2>

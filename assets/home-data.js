@@ -1,1 +1,34 @@
-fetch("/assets/data/landing-data.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var dot=document.getElementById("home-status-dot");dot&&!d.server.operational&&dot.classList.add("down");for(var versions=document.querySelectorAll('[data-dynamic="version"]'),i=0;i<versions.length;i++)versions[i].textContent=d.latest_patch.version||"Y8S3";var guideCount=document.querySelector('[data-dynamic="guide-count"]');guideCount&&(guideCount.textContent=String(d.stats.patches).padStart(2,"0"));var exoticsCount=document.querySelector('[data-dynamic="exotics-count"]');exoticsCount&&(exoticsCount.textContent=String(d.stats.exotics));var totalGuides=document.querySelector('[data-dynamic="total-guides"]');totalGuides&&(totalGuides.textContent=String(d.stats.total_guides));var lootStatus=document.querySelector('[data-dynamic="loot-status"]');lootStatus&&d.loot.active&&(lootStatus.textContent="Loot today: "+d.loot.mission_count+" missions · "+d.loot.vendor_count+" vendor",lootStatus.classList.add("is-live"));var lootNext=document.querySelector('[data-dynamic="loot-next"]');if(lootNext&&d.loot.active){var resetTime=new Date(d.next_reset_utc).getTime();function updateCountdown(){var now=Date.now(),diff=resetTime-now;if(diff<=0)lootNext.textContent="Reset now!";else{var h=Math.floor(diff/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);lootNext.textContent="Next reset in "+h+"h "+m+"m "+s+"s"}}updateCountdown(),setInterval(updateCountdown,1e3)}var discordMembers=document.querySelector('[data-dynamic="discord-members"]');if(discordMembers&&d.discord_members>0&&(discordMembers.textContent=d.discord_members.toLocaleString()+" members online"),d.latest_videos&&d.latest_videos.length>0){var grid=document.getElementById("latest-videos-grid");if(grid){var months=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],cards=d.latest_videos.map(function(v){var dt=new Date(v.published_date+"T00:00:00Z"),dateStr=dt.getUTCDate()+" "+months[dt.getUTCMonth()]+" "+dt.getUTCFullYear(),tag=v.cluster?v.cluster.charAt(0).toUpperCase()+v.cluster.slice(1):"Guide";return'<a class="latest-card" href="'+v.url+'"><div class="latest-card-img"><img src="'+v.thumbnail+'" alt="'+v.title+'" loading="lazy"><span class="latest-card-tag">'+tag+'</span></div><div class="latest-card-body"><p class="latest-card-date">'+dateStr+'</p><h3 class="latest-card-title">'+v.title+'</h3><p class="latest-card-desc">'+v.summary+"</p></div></a>"});grid.innerHTML=cards.join("")}}}).catch(function(){});
+fetch("/assets/data/landing-data.json", { cache: "no-store" })
+  .then(function (response) {
+    if (!response.ok) throw new Error("Landing data unavailable");
+    return response.json();
+  })
+  .then(function (data) {
+    function setText(field, value) {
+      document.querySelectorAll('[data-dynamic="' + field + '"]').forEach(function (element) {
+        element.textContent = value;
+      });
+    }
+
+    var dot = document.getElementById("home-status-dot");
+    if (dot && !data.server.operational) dot.classList.add("down");
+    setText("version", data.latest_patch.version || "Y8S4");
+    setText("guide-count", String(data.stats.patches).padStart(2, "0"));
+    setText("exotics-count", String(data.stats.exotics));
+    setText("total-guides", String(data.stats.total_guides));
+
+    if (data.loot.active) {
+      setText("loot-status", "Loot today: " + data.loot.mission_count + " missions · " + data.loot.vendor_count + " vendor");
+      var lootStatus = document.querySelector('[data-dynamic="loot-status"]');
+      if (lootStatus) lootStatus.classList.add("is-live");
+
+      var nextCheck = Date.parse(data.next_reset_utc);
+      if (Number.isFinite(nextCheck) && nextCheck > Date.now()) {
+        var time = new Intl.DateTimeFormat("en", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
+        setText("loot-next", "Next loot check around " + time.format(nextCheck) + " UTC");
+      }
+    }
+
+    if (data.discord_members > 0) setText("discord-members", data.discord_members.toLocaleString() + " members");
+  })
+  .catch(function () {});

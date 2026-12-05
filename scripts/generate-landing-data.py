@@ -17,6 +17,7 @@ import json
 import os
 import re
 import urllib.request
+from html import escape
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -184,12 +185,57 @@ def dedupe_latest_videos(videos: list[dict], count: int = 3) -> list[dict]:
     return result
 
 
-def latest_videos(count: int = 3) -> list[dict]:
-    videos_file = DATA / "videos.json"
-    if not videos_file.exists():
-        return []
-    videos = json.loads(videos_file.read_text(encoding="utf-8"))
-    return dedupe_latest_videos(videos, count)
+def update_home_video_sections(videos: list[dict]) -> None:
+    """Keep the rendered homepage cards current, including for readers without JavaScript."""
+    from add_videos import BASE_URL, is_gta
+
+    index = ROOT / "index.html"
+    content = index.read_text(encoding="utf-8")
+    featured_guides = {"escalation run", "manhunt"}
+    for group, gta in (("division-2", False), ("gta", True)):
+        candidates = [
+            v for v in videos
+            if is_gta(v) == gta
+            and v.get("url", "").startswith(BASE_URL + "/")
+            and (gta or v.get("cluster") in featured_guides)
+        ]
+        cards = []
+        for video in dedupe_latest_videos(candidates):
+            url = escape(video["url"].removeprefix(BASE_URL))
+            title = escape(video["title"])
+            tag = "GTA III" if gta else escape(video["cluster"].capitalize() or "Guide")
+            date = datetime.strptime(video["published_date"], "%Y-%m-%d")
+            summary = escape(video["summary"].strip())
+            thumbnail = escape(video["thumbnail"])
+            image = ""
+            if thumbnail:
+                medium = thumbnail.replace("-hqdefault.jpg", "-mqdefault.jpg")
+                responsive = ""
+                if (ROOT / medium.lstrip("/")).exists():
+                    responsive = (
+                        f' srcset="{medium} 320w, {thumbnail} 480w"'
+                        ' sizes="(max-width:640px) 92vw, (max-width:1100px) 46vw, 390px"'
+                    )
+                image = f'<img src="{thumbnail}"{responsive} alt="" loading="lazy" decoding="async">'
+            cards.append(f"""        <a class="latest-card" href="{url}">
+          <div class="latest-card-img">
+            {image}
+            <span class="latest-card-tag">{tag}</span>
+          </div>
+          <div class="latest-card-body">
+            <time class="latest-card-date" datetime="{date.date().isoformat()}">{date.strftime('%d %b %Y').upper()}</time>
+            <h3 class="latest-card-title">{title}</h3>
+            <p class="latest-card-desc">{summary}</p>
+          </div>
+        </a>""")
+        start = f"<!-- home-latest-{group}-start -->"
+        end = f"<!-- home-latest-{group}-end -->"
+        before, remainder = content.split(start, 1)
+        _, after = remainder.split(end, 1)
+        grid = '<div class="latest-grid">\n' + "\n".join(cards) + "\n      </div>"
+        content = f"{before}{start}\n      {grid}\n      {end}{after}"
+
+    index.write_text(content, encoding="utf-8")
 
 
 def next_reset_utc() -> str:
@@ -204,6 +250,8 @@ def next_reset_utc() -> str:
 
 def main() -> None:
     now = datetime.now(timezone.utc)
+    videos_file = DATA / "videos.json"
+    videos = json.loads(videos_file.read_text(encoding="utf-8")) if videos_file.exists() else []
 
     landing = {
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -213,7 +261,7 @@ def main() -> None:
             "patches": count_patches(),
         },
         "latest_patch": latest_patch(),
-        "latest_videos": latest_videos(3),
+        "latest_videos": dedupe_latest_videos(videos),
         "loot": loot_summary(),
         "server": server_status(),
         "discord_members": discord_member_count(),
@@ -229,4 +277,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if sys.argv[1:] == ["--videos-only"]:
+        update_home_video_sections(json.loads((DATA / "videos.json").read_text(encoding="utf-8")))
+    else:
+        main()
