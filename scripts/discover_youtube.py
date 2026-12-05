@@ -50,13 +50,18 @@ def clean_summary(text):
     return ""
 
 
-def is_live_stream(title, description=""):
+def is_live_stream(title, description="", metadata=None):
     """Detect recorded live streams; ignore videos that merely say a game event is live."""
+    metadata = metadata or {}
+    if metadata.get("is_live") or metadata.get("was_live") or metadata.get("live_status") in {"is_live", "was_live", "post_live", "is_upcoming"}:
+        return True
+    if metadata.get("live_status") == "not_live":
+        return False
     t = (title or "").lower()
     d = (description or "").lower()
-    if re.search(r"\blive\b", t):
-        return True
-    return any(k in d for k in ("livestream on 30+", "live stream |", "live stream –", "🔴 live"))
+    return bool(re.match(r"^(?:🔴\s*)?live\b|^the division 2\s*(?:[:|–-]\s*)?(?:🔴\s*)?live\b", t)) or any(
+        k in d for k in ("livestream on 30+", "live stream |", "live stream –", "🔴 live")
+    )
 
 
 def detect_game(title, description=""):
@@ -71,12 +76,12 @@ def detect_game(title, description=""):
     return "division-2"
 
 
-def classify(title, description=""):
+def classify(title, description="", metadata=None):
     t = title.lower()
+    if is_live_stream(title, description, metadata):
+        return ("live stream", "live")
     if detect_game(title, description) == "gta":
         return ("Grand Theft Auto", "gta")
-    if is_live_stream(title, description):
-        return ("live stream", "live")
     if "scout" in t or "manhunt" in t:
         return ("manhunt", "manhunt")
     if any(k in t for k in PVP_KEYWORDS):
@@ -213,6 +218,9 @@ def main():
     specs = []
     for item in fresh:
         meta = fetch_meta(item["video_id"])
+        if meta and meta.get("live_status") in {"is_live", "is_upcoming", "post_live"}:
+            print("Live or still processing; waiting for the archived replay.")
+            continue
         if not meta:
             # yt-dlp is bot-gated from datacenter IPs; fall back to RSS fields
             # so discovery never silently drops uploads.
@@ -221,7 +229,7 @@ def main():
                     "tags": [], "description": item["description"], "upload_date": ""}
         title = meta.get("title") or item["title"]
         description = meta.get("description") or item["description"] or ""
-        cluster, playlist = classify(title, description)
+        cluster, playlist = classify(title, description, meta)
         game = detect_game(title, description)
         upload = str(meta.get("upload_date") or "")
         published = f"{upload[:4]}-{upload[4:6]}-{upload[6:]}" if len(upload) == 8 else item["published"]

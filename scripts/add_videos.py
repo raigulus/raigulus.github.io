@@ -76,7 +76,7 @@ HUB_LINKS = {
         ("/grand-theft-auto/", "GTA III mission walkthroughs"),
     ],
     "live stream": [
-        ("/division-2/videos/", "All Raigulus gameplay videos"),
+        ("/live-stream/", "Live streams and replays"),
     ],
 }
 
@@ -211,8 +211,9 @@ def render_page(record: dict, records: list[dict]) -> str:
     slug_url = record["url"]
     canonical = slug_url
     gta = is_gta(record)
-    hub_path = "/grand-theft-auto/" if gta else "/division-2/"
-    hub_name = "Grand Theft Auto" if gta else "The Division 2"
+    is_live = record.get("cluster") == "live stream"
+    hub_path = "/live-stream/" if is_live else ("/grand-theft-auto/" if gta else "/division-2/")
+    hub_name = "Live streams" if is_live else ("Grand Theft Auto" if gta else "The Division 2")
     footer_summary = (
         "Raigulus archives Grand Theft Auto III mission walkthroughs and Liberty City gameplay."
         if gta else "Division 2 runs, builds, and tools by Raigulus."
@@ -251,7 +252,6 @@ def render_page(record: dict, records: list[dict]) -> str:
     ) % (hub_name, BASE_URL + hub_path, esc(record["title"]).replace("'", "\\u0027"), canonical)
 
     hub_html = " ".join(f'<a href="{h}">{label}</a>' for h, label in hub_links)
-    is_live = record.get("cluster") == "live stream"
     facts_title = "Stream details" if is_live else "Video details"
     related_title = "More live streams" if is_live else ("More GTA III videos" if gta else "Related videos")
 
@@ -364,7 +364,9 @@ LD_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re
 
 def is_gta(rec: dict) -> bool:
     """Grand Theft Auto uploads live in their own hub, not the Division 2 one."""
-    return rec.get("cluster") == "Grand Theft Auto" or (rec.get("game") or "").lower() == "gta"
+    return rec.get("cluster") != "live stream" and (
+        rec.get("cluster") == "Grand Theft Auto" or (rec.get("game") or "").lower() == "gta"
+    )
 
 
 def update_itemlists(content: str, new_records: list[dict]) -> tuple[str, int]:
@@ -440,7 +442,7 @@ def update_hub_page(records_new: list[dict], all_records: list[dict]) -> None:
     path = ROOT / "division-2" / "index.html"
     content = path.read_text(encoding="utf-8")
 
-    records_new = [r for r in records_new if not is_gta(r)]
+    records_new = [r for r in records_new if not is_gta(r) and r.get("cluster") != "live stream"]
     # 1. Cards: insert before the first search card in the main grid.
     anchor = '<div class="grid"><article class="video-card" data-c="special" data-search-card'
     idx = content.find(anchor)
@@ -454,7 +456,7 @@ def update_hub_page(records_new: list[dict], all_records: list[dict]) -> None:
     linked.update(r["url"].removeprefix(BASE_URL) for r in records_new)
     missing = []
     for rec in all_records:
-        if is_gta(rec):
+        if is_gta(rec) or rec.get("cluster") == "live stream":
             continue
         url = rec["url"].replace(BASE_URL, "")
         if url in linked:
@@ -474,7 +476,7 @@ def update_hub_page(records_new: list[dict], all_records: list[dict]) -> None:
     content, _ = update_itemlists(content, records_new)
 
     # 3. Guide count.
-    total = sum(1 for r in all_records if not is_gta(r))
+    total = sum(1 for r in all_records if not is_gta(r) and r.get("cluster") != "live stream")
     content = re.sub(r">\d+ guides<", f">{total} guides<", content)
 
     path.write_text(content, encoding="utf-8")
@@ -608,7 +610,8 @@ def main() -> int:
     for spec in specs:
         slug = spec["slug"].strip("/")
         gta = is_gta(spec)
-        folder = "grand-theft-auto" if gta else "division-2"
+        live = spec.get("cluster") == "live stream"
+        folder = "live-stream" if live else ("grand-theft-auto" if gta else "division-2")
         url = f"{BASE_URL}/{folder}/videos/{slug}/"
         if url in existing_urls or spec["youtube_url"] in existing_uploads:
             print(f"SKIP (already present): {slug}")
@@ -670,7 +673,7 @@ def main() -> int:
         update_gta_hub_page(records)
     update_root_page(list(reversed(new_records)))
     update_sitemaps(list(reversed(new_records)))
-    division_uploads = [r for r in reversed(new_records) if not is_gta(r)]
+    division_uploads = [r for r in reversed(new_records) if not is_gta(r) and r.get("cluster") != "live stream"]
     if division_uploads:
         update_feed(division_uploads)
     print(f"DONE  {len(new_records)} video(s) added")

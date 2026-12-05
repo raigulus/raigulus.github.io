@@ -1,0 +1,49 @@
+name: Publish live stream status
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: YouTube video ID or offline
+        required: true
+        type: string
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: raigulus-live-status
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save and publish the stream status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIVE_VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from datetime import datetime, timezone
+          from pathlib import Path
+          value = os.environ["LIVE_VIDEO_ID"]
+          if value != "offline" and not re.fullmatch(r"[A-Za-z0-9_-]{11}", value):
+              raise SystemExit("Invalid video ID")
+          status = {"video_id": None if value == "offline" else value,
+                    "updated_at": datetime.now(timezone.utc).isoformat()}
+          Path("assets/data/live-stream-status.json").write_text(json.dumps(status) + "\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/live-stream-status.json
+          git commit -m "Update YouTube live status"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              git pull --rebase origin main
+            fi
+          done
+          exit 1

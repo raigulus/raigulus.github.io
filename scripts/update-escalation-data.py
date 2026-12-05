@@ -991,6 +991,8 @@ def post_latest_videos_discord(site_dir):
     cutoff = now.timestamp() - (lookback_hours * 3600)
     recent_videos = []
     for v in videos:
+        if v.get("cluster") == "live stream":
+            continue
         pub_date = v.get("published_date", "")
         if not pub_date:
             continue

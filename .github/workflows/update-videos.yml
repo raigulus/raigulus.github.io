@@ -40,7 +40,9 @@ jobs:
         run: python3 scripts/sync_youtube_thumbnails.py
 
       - name: Refresh the homepage video sections
-        run: python3 scripts/generate-landing-data.py --videos-only
+        run: |
+          python3 scripts/generate-landing-data.py --videos-only
+          python3 scripts/build_live_stream_page.py
 
       - name: Verify thumbnail references (strict)
         run: python3 scripts/sync_youtube_thumbnails.py --verify-only
@@ -49,7 +51,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add assets/data/videos.json assets/img/yt/ division-2/videos/ division-2/index.html grand-theft-auto/ index.html sitemap.txt sitemap.xml feed.xml
+          git add assets/data/videos.json assets/img/yt/ division-2/videos/ division-2/index.html grand-theft-auto/ live-stream/ index.html sitemap.txt sitemap.xml feed.xml
           if git diff --cached --quiet; then
             echo "No new videos."
             exit 0
