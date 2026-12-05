@@ -10,6 +10,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from sync_site_header import search_overlay, site_header
+
 from validate_lore import (
     ROOT,
     load_editorial,
@@ -205,46 +207,6 @@ def head(title, description, canonical, schema_type="Article", published=None, m
 </head>'''
 
 
-def header():
-    return '''<header class="site-header">
-  <a class="brand" href="/">Raigulus</a>
-  <nav>
-    <a href="/division-2/">Division 2</a>
-    <a href="/division-2/builds/">Builds</a>
-    <a href="/division-2/build-maker/">Build Maker</a>
-    <a href="/division-2/loot/">Loot</a>
-    <a href="/division-2/server-status/">Server Status</a>
-    <a href="/division-2/patches/">Patches</a>
-    <a href="/division-2/missions/">Missions</a>
-    <a href="/division-2/escalation/">Escalation</a>
-    <a href="/division-2/dark-zone-surge/">Dark Zone</a>
-    <a href="/division-2/manhunts/">Manhunts</a>
-    <a href="/division-2/patches/#bosses">Bosses</a>
-    <a href="/division-2/incursions-raids/">Incursions &amp; Raids</a>
-    <a href="/division-2/pvp/">PvP</a>
-    <a href="/lore/">Lore</a>
-    <a href="/about/">About</a>
-    <a href="/discord/">Discord</a>
-    <a href="https://www.youtube.com/@raigulus">YouTube</a>
-</nav>
-    <button type="button" class="header-search-btn" data-search-open aria-label="Search the Raigulus archive" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="6"></circle><path d="M13.5 13.5 18 18"></path></svg><span class="header-search-btn-text">Search</span></button>
-  </header>'''
-
-
-def search_overlay():
-    return '''<div class="site-search-overlay" id="site-search-overlay" role="dialog" aria-modal="true" aria-label="Search the Raigulus archive" hidden>
-  <div class="site-search-panel">
-    <div class="site-search-head">
-      <input id="site-search-overlay-input" type="search" placeholder="Search guides, timers, lore, videos..." aria-label="Search query" autocomplete="off">
-      <button type="button" class="site-search-close" data-search-close aria-label="Close search">&times;</button>
-    </div>
-    <p class="meta" id="site-search-overlay-status"></p>
-    <div id="site-search-overlay-results" class="site-search-results"></div>
-    <p class="meta site-search-footnote">Press <kbd>/</kbd> to open, <kbd>Esc</kbd> to close.</p>
-  </div>
-</div>'''
-
-
 def analytics_block():
     return """\
   <script src="/assets/analytics-consent.js" defer></script>
@@ -356,7 +318,7 @@ def render_entry(entry, entries_by_id, sources_by_id):
     label = lore_suffix(entry, page_title)
     content = f'''{head(page_title, entry['summary'], canonical, modified=verification.get('last_reviewed'), suffix=label)}
 <body>
-{header()}
+{site_header()}
 <main class="lore-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/lore/">Lore</a> / <a href="/lore/{esc(entry['section'])}/">{esc(section_label(entry['section']))}</a> / <span>{esc(heading)}</span></nav>
   <article class="lore-article">
@@ -449,7 +411,7 @@ def render_index(entries):
     )
     return f'''{head(title, description, BASE_URL + '/lore/', 'CollectionPage')}
 <body>
-{header()}
+{site_header()}
 <main>
   <section class="lore-index-hero">
     <p class="eyebrow">The Division 2 lore / Evidence-led archive</p>
@@ -499,7 +461,7 @@ def render_section_index(section, entries):
     record_word = "record" if len(entries) == 1 else "records"
     return f'''{head(title, description, BASE_URL + f'/lore/{section}/', 'CollectionPage')}
 <body>
-{header()}
+{site_header()}
 <main class="lore-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/lore/">Lore</a> / <span>{esc(label)}</span></nav>
   <section class="lore-index-hero category-hero"><p class="eyebrow">Lore category</p><h1>{esc(title)}</h1><p>{esc(description)}</p><div class="archive-stats"><span><strong>{len(entries)}</strong>structured {record_word}</span></div></section>
@@ -543,7 +505,7 @@ def render_editorial_page(page):
     canonical = BASE_URL + f'/lore/{page["slug"]}/'
     return f'''{head(page['title'], page['description'], canonical, suffix=" | Division Lore | Raigulus")}
 <body>
-{header()}
+{site_header()}
 <main class="lore-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/lore/">Lore</a> / <span>{esc(page['title'])}</span></nav>
   <article class="lore-article">
@@ -601,7 +563,7 @@ def render_coverage(entries, inventories):
     description = "Transparent coverage counts and acknowledged evidence gaps for the Raigulus Division Lore Archive."
     return f'''{head('Lore Coverage', description, BASE_URL + '/lore/coverage/', 'CollectionPage', suffix=' | Division 2 Lore | Raigulus')}
 <body>
-{header()}
+{site_header()}
 <main class="lore-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/lore/">Lore</a> / <span>Coverage</span></nav>
   <article class="lore-article">
@@ -645,7 +607,7 @@ def render_review_queue(entries, inventories):
     description = "Records and coverage areas awaiting human review or stronger evidence."
     return f'''{head('Lore Review Queue', description, BASE_URL + '/lore/review-queue/', 'CollectionPage', suffix=' | Division 2 Lore | Raigulus')}
 <body>
-{header()}
+{site_header()}
 <main class="lore-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/lore/">Lore</a> / <span>Review queue</span></nav>
   <article class="lore-article">
@@ -694,7 +656,7 @@ def render_timeline(entries, sources_by_id):
     description = "Follow The Division 2 story timeline through the Washington campaign, Year One Episodes and Warlords of New York, with source-linked wider Division context."
     return f'''{head(title, description, BASE_URL + '/lore/timeline/', 'CollectionPage')}
 <body>
-{header()}
+{site_header()}
 <main class="lore-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/lore/">Lore</a> / <span>Timeline</span></nav>
   <article class="lore-article">
@@ -767,7 +729,7 @@ def render_reading_order(reading_order, entries_by_id, sources_by_id):
     list_items = reading_order_list_items(reading_order, entries_by_id)
     return f'''{head(reading_order['title'], reading_order['description'], canonical, 'ItemList', item_list=list_items)}
 <body>
-{header()}
+{site_header()}
 <main class="lore-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/lore/">Lore</a> / <span>Reading order</span></nav>
   <article class="lore-article">
@@ -804,7 +766,7 @@ def render_sources(sources):
     description = "Source registry for the Raigulus Division Lore Archive: every publisher, source type, scope and access date behind a published lore claim."
     return f'''{head('Lore Source Registry', description, BASE_URL + '/lore/sources/', 'CollectionPage', suffix=' | Division 2 Lore | Raigulus')}
 <body>
-{header()}
+{site_header()}
 <main class="lore-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/lore/">Lore</a> / <span>Sources</span></nav>
   <article class="lore-article">

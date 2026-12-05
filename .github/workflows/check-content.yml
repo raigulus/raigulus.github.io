@@ -21,6 +21,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check shared site navigation
+        run: python3 scripts/sync_site_header.py --check
+
       # Fails on Turkish text, local filesystem paths, real email addresses,
       # country/region markers and secret-looking tokens in tracked files.
       # See the allowlist inside the script for legitimate exceptions

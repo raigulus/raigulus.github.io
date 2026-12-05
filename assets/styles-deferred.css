@@ -221,7 +221,7 @@ body.has-search-open{overflow:hidden}
 .site-search-empty{margin:10px 2px;color:var(--text-sub)}
 .site-search-footnote{margin:12px 2px 0;font-size:11px}
 .site-search-footnote kbd{padding:1px 5px;border:1px solid var(--border2);border-radius:4px;font-family:var(--archive-mono);font-size:10px}
-@media(max-width:640px){.header-search-btn-text{display:none}.header-search-btn{padding:6px 9px;margin-left:8px}.site-search-overlay{padding:6vh 10px 16px}}
+@media(max-width:640px){.site-search-overlay{padding:6vh 10px 16px}}
 .bm-actions-note{margin:10px 0 0;font-size:.8rem;line-height:1.5;color:var(--text-sub)}
 .theme-cycle:hover,.theme-cycle:focus-visible{border-color:var(--accent-outline);color:var(--text)}
 .bm-library{margin-top:14px;padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}

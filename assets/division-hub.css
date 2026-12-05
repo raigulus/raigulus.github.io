@@ -230,23 +230,6 @@
 }
 
 @media (max-width: 720px) {
-  .division-hub-page .site-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "brand search" "nav nav";
-    align-items: center;
-    gap: 10px 14px;
-  }
-  .division-hub-page .site-header .brand { grid-area: brand; }
-  .division-hub-page .site-header .header-search-btn { grid-area: search; }
-  .division-hub-page .site-header nav {
-    grid-area: nav;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    overflow: visible;
-    width: 100%;
-    mask-image: none;
-  }
   .division-hub-intro { grid-template-columns: 1fr; gap: 20px; margin-top: 4px; }
   .division-hub-copy h1 { font-size: clamp(42px, 9.5vw, 66px); }
   .division-hub-copy .division-hub-lead { margin: 15px 0 17px; }

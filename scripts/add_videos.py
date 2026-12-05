@@ -23,6 +23,8 @@ from urllib.parse import quote
 from datetime import datetime, timezone
 from pathlib import Path
 
+from sync_site_header import search_overlay, site_header
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://raigulus.github.io"
 TODAY = datetime.now(timezone.utc).date().isoformat()
@@ -240,7 +242,6 @@ def render_page(record: dict, records: list[dict]) -> str:
     slug_url = record["url"]
     canonical = slug_url
     gta = is_gta(record)
-    hub_nav = '<a href="/grand-theft-auto/">GTA III</a>' if gta else ""
     hub_path = "/grand-theft-auto/" if gta else "/division-2/"
     hub_name = "Grand Theft Auto" if gta else "The Division 2"
     footer_summary = (
@@ -369,29 +370,7 @@ def render_page(record: dict, records: list[dict]) -> str:
 <script type="application/ld+json">{breadcrumb_ld}</script>
 {faq_script}</head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="/">Raigulus</a>
-    <nav>
-      <a href="/division-2/">Division 2</a>
-      <a href="/division-2/builds/">Builds</a>
-      <a href="/division-2/build-maker/">Build Maker</a>
-      <a href="/division-2/loot/">Loot</a>
-      <a href="/division-2/server-status/">Server Status</a>
-      <a href="/division-2/patches/">Patches</a>
-      <a href="/division-2/missions/">Missions</a>
-      <a href="/division-2/escalation/">Escalation</a>
-      <a href="/division-2/dark-zone-surge/">Dark Zone</a>
-      <a href="/division-2/manhunts/">Manhunts</a>
-      <a href="/division-2/patches/#bosses">Bosses</a>
-      <a href="/division-2/incursions-raids/">Incursions &amp; Raids</a>
-      <a href="/division-2/pvp/">PvP</a>
-      <a href="/lore/">Lore</a>
-      <a href="/about/">About</a>
-      <a href="/discord/">Discord</a>
-      <a href="https://www.youtube.com/@raigulus">YouTube</a>
-    </nav>
-    <button type="button" class="header-search-btn" data-search-open aria-label="Search the Raigulus archive" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="6"></circle><path d="M13.5 13.5 18 18"></path></svg><span class="header-search-btn-text">Search</span></button>
-  </header>
+{site_header()}
   <main>
     <section class="section">
       <div class="content">
@@ -448,17 +427,7 @@ def render_page(record: dict, records: list[dict]) -> str:
     <p>{footer_summary}</p>
     <p><a href="https://www.youtube.com/@raigulus">YouTube @raigulus</a> <span>/</span> <a href="https://www.instagram.com/raigulus/">Instagram @raigulus</a> <span>/</span> <a href="https://www.facebook.com/raigulus/">Facebook</a> <span>/</span> <a href="/discord/">Discord</a> <span>/</span> <a href="/feedback/">Feedback</a> <span>/</span> <a href="/privacy/">Privacy</a> <span>/</span> <a href="/cookies/">Cookies</a> <span>/</span> <a href="/terms/">Terms</a> <span>/</span> <a href="#" data-consent-open>Cookie settings</a></p>
   </footer>
-<div class="site-search-overlay" id="site-search-overlay" role="dialog" aria-modal="true" aria-label="Search the Raigulus archive" hidden>
-  <div class="site-search-panel">
-    <div class="site-search-head">
-      <input id="site-search-overlay-input" type="search" placeholder="Search guides, timers, lore, videos..." aria-label="Search query" autocomplete="off">
-      <button type="button" class="site-search-close" data-search-close aria-label="Close search">&times;</button>
-    </div>
-    <p class="meta" id="site-search-overlay-status"></p>
-    <div id="site-search-overlay-results" class="site-search-results"></div>
-    <p class="meta site-search-footnote">Press <kbd>/</kbd> to open, <kbd>Esc</kbd> to close.</p>
-  </div>
-</div>
+{search_overlay()}
 </body>
 </html>
 '''
