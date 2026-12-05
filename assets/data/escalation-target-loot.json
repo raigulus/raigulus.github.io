@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "rotation": "Weekly Escalation Rotation",
   "missions": [
     {
       "mission": "Wall Street",
-      "loot": "Airaldi Holdings"
+      "loot": "Kneepad"
     },
     {
       "mission": "Roosevelt Island",
-      "loot": "Petrov Defense Group"
+      "loot": "Virtuoso"
     },
     {
       "mission": "DCD Headquarters",
-      "loot": "Ember Engine"
+      "loot": "Petrov Defense Group"
     },
     {
       "mission": "Air & Space Museum",
-      "loot": "Shiny Monkey Gear"
+      "loot": "Holster"
     },
     {
       "mission": "District Union Arena",
-      "loot": "Strikers Battlegear"
+      "loot": "Zwiadowka Sp. z o.o"
     }
   ],
   "vendor_caches": [
@@ -30,19 +30,19 @@
     },
     {
       "type": "Gear",
-      "item": "Backpacks"
+      "item": "Holsters"
     }
   ],
-  "last_updated": "2026-12-04 09:00",
-  "last_checked": "2026-12-05 08:00 UTC",
-  "parsed_at": "2026-12-05T08:00:23.926306+00:00",
-  "status": "pending",
-  "fetched_at": "2026-12-05T08:00:23.926306+00:00",
+  "last_updated": "2026-12-05 09:00",
+  "last_checked": "2026-12-05 08:05 UTC",
+  "parsed_at": "2026-12-05T08:05:14.337189+00:00",
+  "status": "ok",
+  "fetched_at": "2026-12-05T08:05:14.337189+00:00",
   "next_expected_update": "After 08:00 UTC, when the source publishes",
-  "snapshot_note": "The game has reset. The table shows the previous snapshot until the source publishes the new rotation.",
+  "snapshot_note": "This snapshot matches the current daily loot rotation.",
   "vendor_highlights": [],
   "vendor_highlights_status": "pending",
-  "vendor_highlights_checked": "2026-12-05 08:00 UTC",
+  "vendor_highlights_checked": "2026-12-05 08:05 UTC",
   "vendor_highlights_date": "",
   "vendor_highlights_note": "Waiting for the first dated vendor highlight snapshot."
 }
