@@ -24,6 +24,7 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/barlow-condensed-700-latin.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/barlow-condensed-500-latin.woff2">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-400-latin.woff2">
+  <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/styles-critical.css">
   <link rel="stylesheet" href="/assets/styles-deferred.css" media="print" data-defer-css>
   <noscript><link rel="stylesheet" href="/assets/styles-deferred.css"></noscript>
@@ -38,14 +39,14 @@
   <script src="/assets/site.js" defer></script>
   <style>
     .fb-form p{margin:0 0 18px}
-    .fb-form label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--veil-rgb) / .55);margin-bottom:8px}
+    .fb-form label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-sub);margin-bottom:8px}
     .fb-form input[type=url],.fb-form input[type=text],.fb-form input[type=email],.fb-form select,.fb-form textarea{display:block;width:100%;max-width:560px;box-sizing:border-box;padding:12px 14px;background:rgb(var(--veil-rgb) / .04);border:1px solid rgb(var(--veil-rgb) / .14);border-radius:4px;color:var(--text);font-size:14px;font-family:Inter,'Inter Fallback',system-ui,sans-serif;outline:none;transition:border-color .15s}
     .fb-form input::placeholder,.fb-form textarea::placeholder{color:var(--muted)}
 .fb-form input:focus-visible,.fb-form select:focus-visible,.fb-form textarea:focus-visible:focus-visible{outline:2px solid var(--archive-orange,#c95725);outline-offset:2px}
-    .fb-form input:focus,.fb-form select:focus,.fb-form textarea:focus{border-color:rgba(245,90,0,.55);background:rgb(var(--veil-rgb) / .06)}
+    .fb-form input:focus,.fb-form select:focus,.fb-form textarea:focus{border-color:var(--accent-outline);background:rgb(var(--veil-rgb) / .06)}
     .fb-form select option{background:var(--surface);color:var(--text)}
     .fb-form textarea{resize:vertical;min-height:120px}
-    .fb-form button[type=submit]{display:inline-flex;align-items:center;padding:12px 28px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;border:none;cursor:pointer;background:#f55a00;color:#0b0d11;transition:opacity .15s}
+    .fb-form button[type=submit]{display:inline-flex;align-items:center;padding:12px 28px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;border:none;cursor:pointer;background:var(--action-bg);color:var(--action-ink);transition:opacity .15s}
     .fb-form button[type=submit]:hover{opacity:.88}
     .fb-form-note{max-width:560px;margin:0 0 18px;font-size:13px;line-height:1.6;color:var(--muted)}
     .fb-form-note a{color:inherit;text-decoration:underline}

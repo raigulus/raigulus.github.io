@@ -11,43 +11,43 @@
  * --------------------------------------------------------------------------- */
 :root {
   /* ---- Backgrounds (solid, opaque) ---------------------------------- */
-  --rg-bg-base: #0b0d11;        /* page background (matches theme-color) */
-  --rg-bg-surface: #12161b;     /* cards, panels, toolbar rows */
-  --rg-bg-elevated: #1a1f26;    /* menus, popovers, dialogs */
-  --rg-bg-inset: #080a0c;       /* wells, code/share text areas */
-  --rg-bg-hover: #202833;       /* hover fill on solid surfaces */
-  --rg-bg-active: #28323e;      /* pressed / selected fill */
-  --rg-bg-disabled: #171c22;    /* disabled fill (pair with muted text) */
+  --rg-bg-base: var(--page-bg);
+  --rg-bg-surface: var(--surface);
+  --rg-bg-elevated: var(--surface2);
+  --rg-bg-inset: var(--page-bg);
+  --rg-bg-hover: color-mix(in srgb,var(--surface2) 92%,var(--text));
+  --rg-bg-active: color-mix(in srgb,var(--surface2) 86%,var(--text));
+  --rg-bg-disabled: var(--surface2);
 
   /* ---- Text (WCAG AA or better on --rg-bg-surface) ------------------ */
-  --rg-text-primary: #f0f2f5;    /* headings and stats (~14:1) */
-  --rg-text-secondary: #c3cad3;  /* body copy (~9:1) */
-  --rg-text-muted: #9aa3ae;      /* helper text, labels (~7:1) */
-  --rg-text-faint: #7a838e;      /* hints, placeholders (~4.8:1) */
-  --rg-text-on-accent: #17100a;  /* text on --rg-accent (~6.7:1) */
-  --rg-text-disabled: #626b75;   /* disabled only, never for essentials */
+  --rg-text-primary: var(--text);
+  --rg-text-secondary: var(--text-sub);
+  --rg-text-muted: var(--muted);
+  --rg-text-faint: var(--text-dim-card);
+  --rg-text-on-accent: var(--action-ink);
+  --rg-text-disabled: var(--text-dim);
 
   /* ---- Borders (solid, used for separation instead of shadows) ------ */
-  --rg-border: #232b34;
-  --rg-border-strong: #333e4a;
-  --rg-border-subtle: #1c232c;
-  --rg-border-accent: #8a4a22;
+  --rg-border: var(--border);
+  --rg-border-strong: var(--border2);
+  --rg-border-subtle: var(--border);
+  --rg-border-accent: var(--accent-outline);
 
   /* ---- Division 2 accent (#E87527) ----------------------------------- */
-  --rg-accent: #e87527;          /* primary actions, active states */
-  --rg-accent-hover: #f08b45;    /* hover (still AA on dark ink) */
-  --rg-accent-active: #c95e1d;   /* pressed */
-  --rg-accent-ink: #e87527;      /* accent-colored text on dark (~6:1) */
-  --rg-accent-soft: #2b1e12;     /* solid tinted chip/select fill */
-  --rg-accent-soft-hover: #382713;
+  --rg-accent: var(--action-bg);
+  --rg-accent-hover: var(--action-hover);
+  --rg-accent-active: var(--action-hover);
+  --rg-accent-ink: var(--mission-hi);
+  --rg-accent-soft: color-mix(in srgb,var(--accent) 14%,var(--surface));
+  --rg-accent-soft-hover: color-mix(in srgb,var(--accent) 20%,var(--surface));
 
   /* ---- Semantic (solid tints, AA on --rg-bg-surface) ---------------- */
-  --rg-success: #2f9e6e;
-  --rg-success-soft: #12261c;
-  --rg-warning: #d9a441;
-  --rg-warning-soft: #2a2210;
-  --rg-danger: #e05b4b;
-  --rg-danger-soft: #2b1815;
+  --rg-success: var(--status-ok-ink);
+  --rg-success-soft: color-mix(in srgb,var(--rg-success) 14%,var(--surface));
+  --rg-warning: var(--status-warn-ink);
+  --rg-warning-soft: color-mix(in srgb,var(--rg-warning) 14%,var(--surface));
+  --rg-danger: var(--status-bad-ink);
+  --rg-danger-soft: color-mix(in srgb,var(--rg-danger) 14%,var(--surface));
   --rg-info: #5b93d6;
   --rg-info-soft: #14222f;
 

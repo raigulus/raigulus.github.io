@@ -24,6 +24,7 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/barlow-condensed-700-latin.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/barlow-condensed-500-latin.woff2">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-400-latin.woff2">
+  <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/styles-critical.css">
   <link rel="stylesheet" href="/assets/styles-deferred.css" media="print" data-defer-css>
   <noscript><link rel="stylesheet" href="/assets/styles-deferred.css"></noscript>
@@ -72,7 +73,7 @@
             <div class="card-body">
               <p class="eyebrow">Helltide</p>
               <h2 data-timer-field="status">Loading...</h2>
-              <div data-timer-field="countdown" style="font-family: 'Barlow Condensed','Barlow Condensed Fallback',Inter,'Inter Fallback',system-ui,sans-serif; font-size: 2rem; font-weight: 700; color: #a8410d; margin: 16px 0;">--:--:--</div>
+              <div data-timer-field="countdown" style="font-family: 'Barlow Condensed','Barlow Condensed Fallback',Inter,'Inter Fallback',system-ui,sans-serif; font-size: 2rem; font-weight: 700; color: var(--status-warn-ink); margin: 16px 0;">--:--:--</div>
               <p data-timer-field="info">Spawns every hour, lasts 55 minutes</p>
               <p class="meta"><span data-timer-field="next">Next: Loading...</span></p>
             </div>
@@ -85,7 +86,7 @@
             <div class="card-body">
               <p class="eyebrow">World Boss</p>
               <h2 data-timer-field="status">Loading...</h2>
-              <div data-timer-field="countdown" style="font-family: 'Barlow Condensed','Barlow Condensed Fallback',Inter,'Inter Fallback',system-ui,sans-serif; font-size: 2rem; font-weight: 700; color: #b81d40; margin: 16px 0;">--:--:--</div>
+              <div data-timer-field="countdown" style="font-family: 'Barlow Condensed','Barlow Condensed Fallback',Inter,'Inter Fallback',system-ui,sans-serif; font-size: 2rem; font-weight: 700; color: var(--status-bad-ink); margin: 16px 0;">--:--:--</div>
               <p data-timer-field="info">Spawns every 3.5 hours, lasts 15 minutes</p>
               <p class="meta"><span data-timer-field="next">Next: Loading...</span></p>
             </div>
@@ -97,7 +98,7 @@
             <div class="card-body">
               <p class="eyebrow">Legion Event</p>
               <h2 data-timer-field="status">Loading...</h2>
-              <div data-timer-field="countdown" style="font-family: 'Barlow Condensed','Barlow Condensed Fallback',Inter,'Inter Fallback',system-ui,sans-serif; font-size: 2rem; font-weight: 700; color: #1a7a34; margin: 16px 0;">--:--:--</div>
+              <div data-timer-field="countdown" style="font-family: 'Barlow Condensed','Barlow Condensed Fallback',Inter,'Inter Fallback',system-ui,sans-serif; font-size: 2rem; font-weight: 700; color: var(--status-ok-ink); margin: 16px 0;">--:--:--</div>
               <p data-timer-field="info">Spawns every 25 minutes, lasts 4 minutes</p>
               <p class="meta"><span data-timer-field="next">Next: Loading...</span></p>
             </div>

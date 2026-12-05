@@ -27,6 +27,7 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/barlow-condensed-700-latin.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/barlow-condensed-500-latin.woff2">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-400-latin.woff2">
+  <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/styles-critical.css">
   <link rel="stylesheet" href="/assets/styles-deferred.css" media="print" data-defer-css>
   <noscript><link rel="stylesheet" href="/assets/styles-deferred.css"></noscript>
@@ -54,9 +55,9 @@
       --home-text:var(--text);
       --home-muted:var(--text-sub);
       --home-meta:var(--text-dim);
-      --home-accent:var(--mission);
-      --home-accent-ink:#101115;
-      --home-focus:var(--archive-orange,#c95725);
+      --home-accent:var(--action-bg);
+      --home-accent-ink:var(--action-ink);
+      --home-focus:var(--accent-outline);
     }
     .site-header{position:static;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:var(--home-max);margin:0 auto;padding:28px var(--home-gutter) 0;border-bottom:none;background:transparent;height:auto}
     .brand{color:var(--home-text);letter-spacing:.18em}
@@ -68,8 +69,8 @@
     .header-nav-btn:hover{border-color:var(--home-muted);background:var(--home-s2)}
 
     /* STATUS DOT */
-    .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--archive-sage,#7f8f78);box-shadow:none;animation:pulse-dot 2.4s ease-in-out infinite;vertical-align:middle}
-    .status-dot.down{background:var(--archive-orange-deep,#a6401a);box-shadow:none}
+    .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--status-ok-ink);box-shadow:none;animation:pulse-dot 2.4s ease-in-out infinite;vertical-align:middle}
+    .status-dot.down{background:var(--status-bad-ink);box-shadow:none}
     @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.55}}
     @media (prefers-reduced-motion:reduce){.status-dot{animation:none}}
 
@@ -95,20 +96,20 @@
     .home-hero-actions{display:flex;align-items:center;gap:12px;margin:0 0 28px;flex-wrap:wrap}
     .btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px 20px;border-radius:var(--home-radius-sm);font-family:var(--font-body);font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
     .btn-primary{background:var(--home-accent);color:var(--home-accent-ink);border:1px solid var(--home-accent)}
-    .btn-primary:hover{background:var(--mission-ink,#d96f3c);border-color:var(--mission-ink,#d96f3c)}
+    .btn-primary:hover{background:var(--action-hover);border-color:var(--action-hover)}
     .btn-secondary{border:1px solid var(--home-border-strong);color:var(--home-text);background:var(--home-s1)}
     .btn-secondary:hover{border-color:var(--home-muted);background:var(--home-s2)}
     .btn-primary:focus-visible,.btn-secondary:focus-visible{outline:2px solid var(--home-focus);outline-offset:2px}
     .home-hero-feedback{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--home-muted)}
     .home-hero .inline-hit{color:var(--home-text);text-decoration:underline;text-decoration-color:var(--home-border-strong);text-underline-offset:3px}
-    .home-hero .inline-hit:hover{color:var(--mission-ink,#d96f3c);text-decoration-color:currentColor}
+    .home-hero .inline-hit:hover{color:var(--accent-outline);text-decoration-color:currentColor}
     .home-search{position:relative;max-width:480px;width:100%}
     .home-search-icon{position:absolute;inset-inline-start:15px;top:50%;width:17px;height:17px;margin-top:-8.5px;color:var(--home-muted);pointer-events:none}
     .home-search input[type="search"]{padding-inline-start:42px}
     .home-search input{width:100%;min-height:48px;padding:12px 16px;background:var(--home-s1);border:1px solid var(--home-border-strong);border-radius:var(--home-radius-sm);color:var(--home-text);font-size:15px;font-family:var(--font-body);line-height:1.4;outline:none;transition:border-color .15s ease,background-color .15s ease}
     .home-search input::placeholder{color:var(--home-meta)}
     .home-search input:hover{border-color:var(--home-muted)}
-    .home-search input:focus{border-color:var(--mission-ink,#d96f3c);background:var(--home-s2)}
+    .home-search input:focus{border-color:var(--accent-outline);background:var(--home-s2)}
     /* Inline <style> loads after styles.css, so the shared :focus-visible rule
        there is shadowed for this input. Repeat the ring locally. */
     .home-search input:focus-visible{outline:2px solid var(--home-focus);outline-offset:2px}
@@ -186,8 +187,8 @@
     .discord-text p:first-child{font-family:'Barlow Condensed','Barlow Condensed Fallback',Inter,'Inter Fallback',system-ui,sans-serif;font-size:28px;font-weight:700;line-height:1.1;letter-spacing:-.01em;color:var(--home-text)}
     .discord-text p:nth-child(2){font-size:14px;line-height:1.5;color:var(--home-muted);max-width:56ch}
     .discord-text p:last-child{font-size:12px;color:var(--home-meta)}
-    .discord-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;background:var(--mission);color:#0b0d11;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid transparent;border-radius:var(--home-radius-sm);text-decoration:none;white-space:nowrap;flex-shrink:0;cursor:pointer;transition:background-color .15s ease,transform .15s ease}
-    .discord-btn:hover{background:var(--mission-ink,#d96f3c);transform:translateY(-1px)}
+    .discord-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;background:var(--action-bg);color:var(--action-ink);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid transparent;border-radius:var(--home-radius-sm);text-decoration:none;white-space:nowrap;flex-shrink:0;cursor:pointer;transition:background-color .15s ease,transform .15s ease}
+    .discord-btn:hover{background:var(--action-hover);transform:translateY(-1px)}
     .discord-btn:focus-visible{outline:2px solid var(--home-focus);outline-offset:3px}
 
     /* GIVEAWAY */

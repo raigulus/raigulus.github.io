@@ -51,17 +51,23 @@
   gap: 8px;
   min-height: 44px;
   padding: 9px 16px;
-  border: 1px solid var(--mission-hi);
+  border: 1px solid var(--action-bg);
   border-radius: 6px;
-  background: var(--mission-hi);
-  color: var(--bg);
+  background: var(--action-bg);
+  color: var(--action-ink);
   font-size: 13px;
   font-weight: 700;
   text-align: center;
   text-decoration: none;
 }
 
-.division-hub-actions .division-hub-button-secondary {
+.division-hub-actions .division-hub-button:hover {
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+}
+
+.division-hub-actions .division-hub-button-secondary,
+.division-hub-actions .division-hub-button-secondary:hover {
   border-color: var(--hub-border);
   background: var(--hub-surface);
   color: var(--text);

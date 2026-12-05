@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD_JS = os.path.join(ROOT, "assets", "build-maker.js")
 BUILD_HTML = os.path.join(ROOT, "division-2", "build-maker", "index.html")
 STYLES = os.path.join(ROOT, "assets", "styles.css")
-SITE_JS = os.path.join(ROOT, "assets", "site.js")
+THEME_JS = os.path.join(ROOT, "assets", "theme.js")
 DATA_FILE = os.path.join(ROOT, "assets", "data", "build-maker.json")
 TMP = os.path.join(os.environ.get("TEMP", "."), "build_maker_test")
 
@@ -473,71 +473,7 @@ class TestClarityTag(Base):
 
 
 class TestThemeControl(unittest.TestCase):
-    """site.js also carries the search dialog, which needs far more DOM, so the
-    theme block is lifted out verbatim and run on its own."""
-
-    SITE = read(SITE_JS)
-
-    @staticmethod
-    def _theme_block(site):
-        """Extract the theme IIFE robustly for both pretty and minified builds.
-
-        Minified site.js drops the literary marker the previous extraction
-        relied on (``// Accent theme.``). Locate the IIFE via its storage key
-        and backtrack to the opening parenthesis; then brace-match to the
-        closing brace, skipping string literals. Return the IIFE range plus
-        its leading bang and trailing semicolon/comma.
-        """
-        idx = site.find("raigulus-theme")
-        if idx < 0:
-            return ""
-        starts = [site.rfind("(function", 0, idx), site.rfind("!function", 0, idx)]
-        starts = [s for s in starts if s >= 0]
-        if not starts:
-            return ""
-        start = max(starts)
-        if start > 0 and site[start - 1] == "!" and site[start] == "(":
-            start -= 1
-        n = len(site)
-        depth = 0
-        seen_open = False
-        quote = None
-        esc = False
-        i = start
-        while i < n:
-            ch = site[i]
-            if quote is not None:
-                if esc:
-                    esc = False
-                elif ch == "\\":
-                    esc = True
-                elif ch == quote:
-                    quote = None
-                i += 1
-                continue
-            if ch in ("'", '"', "`"):
-                quote = ch
-            elif ch == "{":
-                depth += 1
-                seen_open = True
-            elif ch == "}":
-                depth -= 1
-                if seen_open and depth == 0:
-                    i += 1
-                    break
-            i += 1
-        j = i
-        while j < n and site[j] in "() \t\r\n!":
-            j += 1
-        # Only a semicolon is a statement terminator. A comma in the minified
-        # bundle is the operator joining the theme IIFE to the next statement;
-        # including it would swallow the harness's next function into a comma
-        # expression and break the click tests. Exclude it.
-        if j < n and site[j] == ";":
-            j += 1
-        return site[start:j]
-
-    BLOCK = _theme_block(SITE)
+    BLOCK = read(THEME_JS)
 
     HARNESS = """
 var __store = __STORE__;
@@ -555,7 +491,7 @@ var document = { documentElement: __root, readyState: "complete",
   querySelector: function (s) { return s === ".footer-right" ? __footer : null; },
   createElement: function () { return mkButton(); },
   querySelectorAll: function () { return []; }, addEventListener: function () {} };
-var window = { location: { href: "https://raigulus.github.io/", origin: "https://raigulus.github.io" } };
+var window = { location: { href: "https://raigulus.github.io/", origin: "https://raigulus.github.io" }, addEventListener: function () {} };
 window.localStorage = { getItem: function (k) { return k in __store ? __store[k] : null; },
                         setItem: function (k, v) { __store[k] = String(v); } };
 __JS__
@@ -564,7 +500,7 @@ console.log(JSON.stringify({ attr: __attrs["data-theme"] || "",
 """
 
     def run_theme(self, store):
-        self.assertNotEqual(self.BLOCK, "", "theme block not found in site.js")
+        self.assertNotEqual(self.BLOCK, "", "theme script is empty")
         src = self.HARNESS.replace("__STORE__", json.dumps(store)).replace("__JS__", self.BLOCK)
         if not os.path.isdir(TMP):
             os.makedirs(TMP)
@@ -583,7 +519,7 @@ console.log(JSON.stringify({ attr: __attrs["data-theme"] || "",
         self.assertIn("Division", res["button"])
 
     def test_a_stored_theme_is_applied_on_load(self):
-        for theme in ("ice", "toxic", "void"):
+        for theme in ("ice", "toxic", "void", "light"):
             self.assertEqual(self.run_theme({"raigulus-theme": theme})["attr"], theme)
 
     def test_the_button_names_the_active_theme(self):
@@ -593,7 +529,7 @@ console.log(JSON.stringify({ attr: __attrs["data-theme"] || "",
 
     def test_an_unknown_stored_value_does_not_throw(self):
         for bad in ("nope", "../../etc/passwd", "'; DROP TABLE--", " ICE "):
-            self.run_theme({"raigulus-theme": bad})
+            self.assertEqual(self.run_theme({"raigulus-theme": bad})["attr"], "")
 
     CLICK_HARNESS = """
 var __store = __STORE__;
@@ -611,7 +547,7 @@ var document = { documentElement: __root, readyState: "complete",
   querySelector: function (s) { return s === ".footer-right" ? __footer : null; },
   createElement: function () { return mkButton(); },
   querySelectorAll: function () { return []; }, addEventListener: function () {} };
-var window = { location: { href: "https://raigulus.github.io/", origin: "https://raigulus.github.io" } };
+var window = { location: { href: "https://raigulus.github.io/", origin: "https://raigulus.github.io" }, addEventListener: function () {} };
 window.localStorage = { getItem: function (k) { return k in __store ? __store[k] : null; },
                         setItem: function (k, v) { __store[k] = String(v); } };
 __JS__
@@ -631,7 +567,7 @@ console.log(JSON.stringify({ steps: __steps }));
     NAMES = {"": "Division", "ice": "Ice", "toxic": "Toxin", "void": "Void", "light": "Light"}
 
     def run_clicks(self, store, clicks):
-        self.assertNotEqual(self.BLOCK, "", "theme block not found in site.js")
+        self.assertNotEqual(self.BLOCK, "", "theme script is empty")
         src = (self.CLICK_HARNESS.replace("__STORE__", json.dumps(store))
                .replace("__CLICKS__", str(clicks))
                .replace("__JS__", self.BLOCK))
@@ -663,7 +599,7 @@ console.log(JSON.stringify({ steps: __steps }));
         self.assertEqual(attrs, ["ice", "toxic", "void"])
 
     def test_every_theme_in_the_script_has_a_stylesheet_block(self):
-        for theme in ("ice", "toxic", "void"):
+        for theme in ("ice", "toxic", "void", "light"):
             self.assertIn(":root[data-theme=%s]" % theme, CSS)
 
 

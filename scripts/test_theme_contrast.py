@@ -22,7 +22,7 @@ import unittest
 from scripts.test_contrast import parse_hex, ratio
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS_PATH = os.path.join(ROOT, "assets", "styles.css")
+CSS_PATH = os.path.join(ROOT, "assets", "styles-critical.css")
 
 # Tokens that carry body copy or metadata. A theme that redefines the surfaces
 # has to redefine these too.
@@ -59,7 +59,8 @@ def _tokens(block):
 class TestThemeContrast(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        css = io.open(CSS_PATH, encoding="utf-8").read()
+        with io.open(CSS_PATH, encoding="utf-8") as handle:
+            css = handle.read()
         # Every bare :root applies, and a later one wins, which is how the page
         # tokens reach the palette that also owns the dossier tokens.
         base, themes = {}, {}
@@ -68,7 +69,7 @@ class TestThemeContrast(unittest.TestCase):
             if m.group(1) is None:
                 base.update(found)
                 continue
-            themes[m.group(1)] = found
+            themes.setdefault(m.group(1), {}).update(found)
         cls.base = base
         cls.themes = themes
 
