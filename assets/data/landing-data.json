@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-05T22:05:20Z",
+  "generated_at": "2026-12-05T23:05:25Z",
   "stats": {
-    "total_guides": 528,
+    "total_guides": 531,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "DCD Headquarters Tier 4 Escalation with Bluescreen | The",
+      "url": "https://raigulus.github.io/division-2/videos/dcd-headquarters-tier-4-escalation-with-bluescreen/",
+      "youtube_url": "https://www.youtube.com/watch?v=o6EkKZIKrTc",
+      "thumbnail": "/assets/img/yt/o6EkKZIKrTc-hqdefault.jpg",
+      "published_date": "2026-12-05",
+      "cluster": "escalation run",
+      "summary": "A casual Tier 4 Escalation run at DCD Headquarters with the Bluescreen exotic LMG in The Division 2: Spearfall (Y8S4). No Hive and no downs in this run."
+    },
     {
       "title": "GTA 3: The Thieves – Marty Chonks Phone Mission | DLSS 5",
       "url": "https://raigulus.github.io/division-2/videos/gta-3-the-thieves-marty-chonks-phone-mission-dlss/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-03",
       "cluster": "Grand Theft Auto",
       "summary": "Joey sends Claude after Chunky Lee Chong. Here’s the PC run."
-    },
-    {
-      "title": "GTA 3: Van Heist – Joey's Mission | DLSS 5",
-      "url": "https://raigulus.github.io/division-2/videos/gta-3-van-heist-joey-s-mission-dlss-5/",
-      "youtube_url": "https://www.youtube.com/watch?v=6W47l_FOSq4",
-      "thumbnail": "/assets/img/yt/6W47l_FOSq4-hqdefault.jpg",
-      "published_date": "2026-12-03",
-      "cluster": "Grand Theft Auto",
-      "summary": "Joey’s van heist in the original GTA III on PC."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-05 22:05 UTC"
+    "last_checked": "2026-12-05 23:05 UTC"
   },
   "discord_members": 71,
   "next_reset_utc": "2026-12-06T08:00:00Z"
