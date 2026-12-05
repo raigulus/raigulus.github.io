@@ -332,3 +332,25 @@ mark{background:rgb(20 184 166 / .3);color:inherit;border-radius:3px;padding:0 1
   background-image:none!important;
   border-color:var(--border)!important;
 }
+
+/* Compact build maker — denser controls, same accessible labels (2026-12-05) */
+.bm-modal-box{width:min(560px,100%);max-height:80vh}
+.bm-modal-head{padding:9px 13px}
+.bm-modal-filters{padding:7px 12px;gap:5px}
+.bm-chip{padding:5px 9px;font-size:11px}
+.bm-modal-search{margin:8px 12px;padding:8px 11px}
+.bm-modal-list{padding:6px 10px;gap:5px}
+.bm-item{padding:7px 10px;gap:8px}
+.bm-item-desc{-webkit-line-clamp:1}
+.bm-layout{gap:16px;margin-top:12px}
+.bm-slot{padding:6px 9px;margin-bottom:6px}
+.bm-slot-name{font-size:13px}
+.bm-summary h3{margin:10px 0 4px;font-size:14px}
+.bm-bonus{padding:5px 8px;margin-bottom:4px}
+.bm-cores span{padding:3px 8px;font-size:12px}
+.bm-actions{margin-top:12px;gap:6px}
+.bm-actions button{padding:7px 12px;font-size:12px}
+.bm-library{padding:12px}
+.bm-library-item{padding:7px 9px}
+.bm-mobile-bar{padding:7px 9px}
+main>.content:has(.bm-layout){padding:clamp(18px,3vw,40px)}
