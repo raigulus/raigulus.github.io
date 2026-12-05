@@ -1,0 +1,257 @@
+/* Division 2 archive entrance */
+.division-hub-intro,
+.division-hub-tool-strip,
+.division-hub-runs {
+  --hub-display: "Barlow Condensed", "Barlow Condensed Fallback", var(--font-body);
+  --hub-surface: var(--surface);
+  --hub-hover: color-mix(in srgb, var(--surface) 92%, var(--text));
+  --hub-border: var(--border2);
+}
+
+.division-hub-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .87fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  margin: clamp(12px, 2.5vw, 32px) 0 24px;
+}
+
+.division-hub-copy h1 {
+  margin: 0;
+  font: 700 clamp(46px, 6.2vw, 94px)/.93 var(--hub-display);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+
+.division-hub-copy h1 span {
+  display: block;
+  margin-top: .13em;
+  color: var(--mission-hi);
+  font-size: .73em;
+}
+
+.division-hub-copy .division-hub-lead {
+  max-width: 38ch;
+  margin: 20px 0 24px;
+  color: var(--text-sub);
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.6;
+}
+
+.division-hub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.division-hub-actions .division-hub-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--mission-hi);
+  border-radius: 6px;
+  background: var(--mission-hi);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.division-hub-actions .division-hub-button-secondary {
+  border-color: var(--hub-border);
+  background: var(--hub-surface);
+  color: var(--text);
+}
+
+.division-hub-actions .division-hub-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.division-hub-cover, .division-hub-run {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--hub-border);
+  border-radius: 10px;
+  background: var(--hub-surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.division-hub-cover:hover, .division-hub-run:hover {
+  border-color: var(--mission-hi);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.division-hub-cover-image, .division-hub-run-image {
+  display: block;
+  overflow: hidden;
+  background: var(--hub-surface);
+}
+
+.division-hub-cover-image { aspect-ratio: 16 / 9; }
+
+.division-hub-cover img, .division-hub-run img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .2s ease;
+}
+
+.division-hub-cover:hover img, .division-hub-run:hover img {
+  transform: scale(1.025);
+}
+
+.division-hub-cover-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px 16px;
+  border-top: 1px solid var(--hub-border);
+  border-inline-start: 3px solid var(--mission);
+}
+
+.division-hub-category {
+  display: block;
+  color: var(--mission-hi);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.division-hub-cover strong, .division-hub-run strong {
+  display: block;
+  margin: 4px 0;
+  font: 700 clamp(24px, 3.2vw, 38px)/1 var(--hub-display);
+}
+
+.division-hub-cover-note {
+  display: block;
+  color: var(--text-sub);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.division-hub-arrow {
+  flex: none;
+  color: var(--mission-hi);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.division-hub-tool-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  margin: 0 0 38px;
+  border: 1px solid var(--hub-border);
+  border-radius: 10px;
+  background: var(--hub-border);
+  gap: 1px;
+}
+
+.division-hub-tool-strip a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 64px;
+  padding: 11px 14px;
+  background: var(--hub-surface);
+  color: var(--text);
+  font: 700 22px/1.05 var(--hub-display);
+  text-decoration: none;
+}
+
+.division-hub-tool-strip a:hover {
+  background: var(--hub-hover);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.division-hub-tool-strip a:focus-visible {
+  outline: 2px solid var(--mission-hi);
+  outline-offset: -3px;
+}
+
+.division-hub-tool-strip small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-sub);
+  font: 400 12px/1.35 var(--font-body);
+}
+
+.division-hub-runs { margin-bottom: 42px; }
+
+.division-hub-runs h2 { margin: 0 0 14px; }
+
+.division-hub-run-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.division-hub-run {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 106px;
+}
+
+.division-hub-run-image { height: 100%; }
+
+.division-hub-run-copy { padding: 12px; }
+
+.division-hub-run strong { font-size: clamp(22px, 2.5vw, 30px); }
+
+.division-hub-run .division-hub-arrow { margin-inline-end: 14px; }
+
+#guide-archive { scroll-margin-block-start: 5rem; }
+
+@media (max-width: 920px) {
+  .division-hub-copy h1 { font-size: clamp(43px, 7vw, 68px); }
+  .division-hub-run .division-hub-arrow { display: none; }
+  .division-hub-run { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .division-hub-page .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand search" "nav nav";
+    align-items: center;
+    gap: 10px 14px;
+  }
+  .division-hub-page .site-header .brand { grid-area: brand; }
+  .division-hub-page .site-header .header-search-btn { grid-area: search; }
+  .division-hub-page .site-header nav {
+    grid-area: nav;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    overflow: visible;
+    width: 100%;
+    mask-image: none;
+  }
+  .division-hub-intro { grid-template-columns: 1fr; gap: 20px; margin-top: 4px; }
+  .division-hub-copy h1 { font-size: clamp(42px, 9.5vw, 66px); }
+  .division-hub-copy .division-hub-lead { margin: 15px 0 17px; }
+  .division-hub-cover-caption { padding: 11px 14px; }
+  .division-hub-tool-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 28px; }
+  .division-hub-run-grid { grid-template-columns: 1fr; }
+  .division-hub-run { grid-template-columns: minmax(0, .67fr) minmax(0, 1fr) auto; }
+  .division-hub-run .division-hub-arrow { display: initial; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .division-hub-cover img, .division-hub-run img { transition: none; }
+  .division-hub-cover:hover img, .division-hub-run:hover img { transform: none; }
+}
