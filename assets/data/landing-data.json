@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T15:05:16Z",
+  "generated_at": "2026-12-05T16:05:34Z",
   "stats": {
     "total_guides": 527,
     "exotics": 79,
@@ -40,16 +40,11 @@
     }
   ],
   "loot": {
-    "active": true,
-    "date": "2026-12-05",
-    "rotation": "Weekly Escalation Rotation",
-    "mission_count": 5,
-    "vendor_count": 2,
-    "next_update": "After 08:00 UTC, when the source publishes"
+    "active": false
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-05 15:05 UTC"
+    "last_checked": "2026-12-05 16:05 UTC"
   },
   "discord_members": 69,
   "next_reset_utc": "2026-12-06T08:00:00Z"
