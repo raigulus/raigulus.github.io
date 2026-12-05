@@ -216,8 +216,15 @@ def main():
     if not fresh:
         return 0
     specs = []
+    status_path = ROOT / "assets" / "data" / "live-stream-status.json"
+    status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.is_file() else {}
+    known_broadcasts = set(status.get("known_broadcasts", []))
     for item in fresh:
-        meta = fetch_meta(item["video_id"])
+        video_id = item["video_id"]
+        if video_id == status.get("video_id"):
+            print(f"{video_id} is currently live; waiting for the archived replay.")
+            continue
+        meta = fetch_meta(video_id)
         if meta and meta.get("live_status") in {"is_live", "is_upcoming", "post_live"}:
             print("Live or still processing; waiting for the archived replay.")
             continue
@@ -229,7 +236,8 @@ def main():
                     "tags": [], "description": item["description"], "upload_date": ""}
         title = meta.get("title") or item["title"]
         description = meta.get("description") or item["description"] or ""
-        cluster, playlist = classify(title, description, meta)
+        classification = {**meta, "was_live": True} if video_id in known_broadcasts else meta
+        cluster, playlist = classify(title, description, classification)
         game = detect_game(title, description)
         upload = str(meta.get("upload_date") or "")
         published = f"{upload[:4]}-{upload[4:6]}-{upload[6:]}" if len(upload) == 8 else item["published"]

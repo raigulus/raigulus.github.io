@@ -29,9 +29,14 @@ jobs:
           value = os.environ["LIVE_VIDEO_ID"]
           if value != "offline" and not re.fullmatch(r"[A-Za-z0-9_-]{11}", value):
               raise SystemExit("Invalid video ID")
+          path = Path("assets/data/live-stream-status.json")
+          known = json.loads(path.read_text(encoding="utf-8")).get("known_broadcasts", [])
+          if value != "offline" and value not in known:
+              known.append(value)
           status = {"video_id": None if value == "offline" else value,
+                    "known_broadcasts": known[-150:],
                     "updated_at": datetime.now(timezone.utc).isoformat()}
-          Path("assets/data/live-stream-status.json").write_text(json.dumps(status) + "\n")
+          path.write_text(json.dumps(status) + "\n", encoding="utf-8")
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
