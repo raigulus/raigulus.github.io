@@ -80,7 +80,7 @@ main>.content .facts td,main>.content .faq-list dt,main>.content .link-list a{co
 .site-footer a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--archive-orange);outline-offset:3px}
 [tabindex]:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--archive-orange);outline-offset:2px;border-radius:4px}
-body.theme-assassins-creed{--archive-bg:#101414;--archive-graphite:#1a2020;--archive-paper:#e7e1d3;--archive-paper-bright:#f3eee3;--archive-ink:#171b1c;--archive-orange:#9f1f1f;--archive-orange-deep:#711616;--archive-sage:#8a9998;--archive-rule:#6a6d69;--archive-display:Georgia,"Times New Roman",serif;background:radial-gradient(circle at 72% 8%,rgba(204,224,226,.09),transparent 24rem),linear-gradient(30deg,transparent 49.6%,rgba(196,216,218,.035) 49.8%,rgba(196,216,218,.035) 50.2%,transparent 50.4%),linear-gradient(150deg,transparent 49.6%,rgba(196,216,218,.025) 49.8%,rgba(196,216,218,.025) 50.2%,transparent 50.4%),var(--page-bg);background-size:auto,72px 124px,72px 124px,auto}
+body.theme-assassins-creed{--archive-bg:#101414;--archive-graphite:#1a2020;--archive-paper:#e7e1d3;--archive-paper-bright:#f3eee3;--archive-ink:#171b1c;--archive-orange:#9f1f1f;--archive-orange-deep:#711616;--archive-sage:#8a9998;--archive-rule:#6a6d69;--archive-display:Georgia,"Times New Roman",serif;background:var(--page-bg)}
 body.theme-assassins-creed .game-tab{color:#fff;background:var(--archive-orange)}
 body.theme-assassins-creed .archive-paper{background:linear-gradient(135deg,rgba(159,31,31,.05),transparent 35%),radial-gradient(circle at 18% 20%,rgba(86,73,52,.1) 0 1px,transparent 1.5px),var(--archive-paper);background-size:auto,19px 23px,auto}
 body.theme-assassins-creed .archive-notes{background:linear-gradient(135deg,rgba(205,226,228,.05),transparent 45%),repeating-linear-gradient(90deg,transparent 0 31px,rgba(205,226,228,.025) 32px),var(--archive-graphite)}
@@ -317,3 +317,18 @@ mark{background:rgb(20 184 166 / .3);color:inherit;border-radius:3px;padding:0 1
 .embed-credit a{color:var(--accent)}
 .embed-code{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:12px;overflow-x:auto;font-size:11px}
 .embed-code code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* Unified surfaces: info panels share the page background (no accent blocks). */
+:root .facts,:root .facts td,:root .facts th,:root .content ol,:root .content ul,
+:root .faq-list,:root .faq-list dt,:root .faq-list dd,:root .link-list,
+:root .guide-search,:root .guide-search input,:root .guide-search input:focus,
+:root .pill-list li,:root .status-card,:root .build-card,
+:root .lore-hero,:root .lore-index-hero,:root .lore-section,
+:root main>.content .facts,:root main>.content .faq-list,
+:root main>.content .link-list,:root main>.content ol,
+:root .bm-library,:root .bm-library-item,:root .bm-library-save input,
+:root .archive-stats span,:root .lore-tools a{
+  background:var(--page-bg)!important;
+  background-image:none!important;
+  border-color:var(--border)!important;
+}
