@@ -27,7 +27,7 @@ CSS_PATH = os.path.join(ROOT, "assets", "styles-critical.css")
 # Tokens that carry body copy or metadata. A theme that redefines the surfaces
 # has to redefine these too.
 TEXT_TOKENS = [
-    "--text", "--text-sub", "--text-dim", "--text-dim-card", "--page-ink",
+    "--text", "--text-sub", "--text-dim", "--text-dim-card",
     "--muted", "--muted-2", "--muted-3", "--eyebrow-ink",
     "--status-ok-ink", "--status-bad-ink", "--status-warn-ink",
 ]
@@ -37,8 +37,7 @@ TEXT_TOKENS = [
 # coincidence until the two were pulled apart.
 SURFACES = ["--bg", "--surface", "--surface2", "--page-bg"]
 CARRIED_ON = {
-    "--page-ink": ["--page-bg", "--bg", "--surface"],
-    "--text": ["--bg", "--surface", "--surface2"],
+    "--text": ["--page-bg", "--bg", "--surface", "--surface2"],
     "--text-sub": ["--bg", "--surface", "--surface2"],
     "--text-dim": ["--bg", "--surface", "--surface2"],
     "--text-dim-card": ["--bg", "--surface", "--surface2"],

@@ -50,7 +50,7 @@
 .collection-tabs small{display:block;margin-top:7px;color:#565f52;font:9px/1.2 var(--archive-mono);letter-spacing:.1em;text-transform:uppercase}
 .collection-tabs b{color:var(--archive-sage);font-size:21px}
 .section{max-width:1512px;padding:52px 24px}
-.content>h2,.section>h2{color:var(--page-ink);font-family:var(--display);font-size:clamp(28px,3vw,42px);font-weight:400;letter-spacing:-.025em;text-transform:none}
+.content>h2,.section>h2{color:var(--text);font-family:var(--display);font-size:clamp(28px,3vw,42px);font-weight:400;letter-spacing:-.025em;text-transform:none}
 .playlist-strip{gap:10px}
 .playlist-card{min-width:210px;color:var(--archive-ink);background:var(--archive-paper);border:0;border-bottom:4px solid var(--archive-sage);border-radius:0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
 .playlist-card:hover{background:var(--archive-paper-bright);border-color:var(--archive-orange)}
@@ -305,7 +305,7 @@ mark{background:rgb(20 184 166 / .3);color:inherit;border-radius:3px;padding:0 1
 :root[data-theme=light] .bm-chg-added{color:#1f6b3a}
 :root[data-theme=light] #bm-mbar-summary,:root[data-theme=light] .bm-slot-change,:root[data-theme=light] .bm-slot:not(.rar-high):not(.rar-exotic) .bm-slot-name.bm-cta{color:var(--mission-hi)}
 :root[data-theme=light] .bm-slot-change:hover{color:var(--mission-hi)}
-.embed-page{background:var(--page-bg);color:var(--page-ink);margin:0}
+.embed-page{background:var(--page-bg);color:var(--text);margin:0}
 .embed-page .embed-wrap{max-width:380px;margin:0 auto;padding:14px}
 .embed-page .embed-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .embed-page .embed-head h1{font-size:15px;margin:0;font-family:var(--display);letter-spacing:.04em;text-transform:uppercase}
