@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T08:05:19Z",
+  "generated_at": "2026-12-05T09:05:14Z",
   "stats": {
     "total_guides": 527,
     "exotics": 79,
@@ -18,7 +18,7 @@
       "thumbnail": "/assets/img/yt/HFNihp8yZzw-hqdefault.jpg",
       "published_date": "2026-12-04",
       "cluster": "Grand Theft Auto",
-      "summary": "Complete The Thieves, a classic phone mission involving Marty Chonks in Grand Theft Auto III.  This GTA 3 gameplay features the original 2001 PC version in Libe"
+      "summary": "Marty Chonks’s phone mission, played on the original PC release."
     },
     {
       "title": "GTA 3: Farewell ''Chunky'' Lee Chong – Joey's Mission |",
@@ -27,7 +27,7 @@
       "thumbnail": "/assets/img/yt/_xM5J_kYIkM-hqdefault.jpg",
       "published_date": "2026-12-03",
       "cluster": "Grand Theft Auto",
-      "summary": "Complete Farewell \"Chunky\" Lee Chong , a mission from Joey Leone in the original Grand Theft Auto III.  This GTA 3 mission walkthrough features the 2001 PC vers"
+      "summary": "Joey sends Claude after Chunky Lee Chong. Here’s the PC run."
     },
     {
       "title": "GTA 3: Van Heist – Joey's Mission | DLSS 5",
@@ -36,7 +36,7 @@
       "thumbnail": "/assets/img/yt/6W47l_FOSq4-hqdefault.jpg",
       "published_date": "2026-12-03",
       "cluster": "Grand Theft Auto",
-      "summary": "Complete Van Heist , a mission from Joey Leone in the original Grand Theft Auto III.  This GTA 3 mission walkthrough features the 2001 PC version of Liberty Cit"
+      "summary": "Joey’s van heist in the original GTA III on PC."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-05 08:05 UTC"
+    "last_checked": "2026-12-05 09:05 UTC"
   },
   "discord_members": 69,
   "next_reset_utc": "2026-12-06T08:00:00Z"
