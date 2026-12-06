@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-06T21:05:16Z",
+  "generated_at": "2026-12-06T22:05:20Z",
   "stats": {
-    "total_guides": 535,
+    "total_guides": 536,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "GTA 3 Cipriani's Chauffeur Walkthrough | 4K PC, No",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-cipriani-s-chauffeur-walkthrough-4k-pc-no-co/",
+      "youtube_url": "https://www.youtube.com/watch?v=79wnWN5_pok",
+      "thumbnail": "/assets/img/yt/79wnWN5_pok-hqdefault.jpg",
+      "published_date": "2026-12-06",
+      "cluster": "Grand Theft Auto",
+      "summary": "Cipriani's Chauffeur mission walkthrough in the original GTA 3 (2001), recorded in 4K on PC with the DLSS 5 mod and no commentary."
+    },
     {
       "title": "DCD Headquarters Tier 4 Escalation with Bluescreen | The",
       "url": "https://raigulus.github.io/division-2/videos/dcd-headquarters-tier-4-escalation-with-bluescreen/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-04",
       "cluster": "Grand Theft Auto",
       "summary": "Marty Chonks’s phone mission, played on the original PC release."
-    },
-    {
-      "title": "GTA 3: Farewell ''Chunky'' Lee Chong – Joey's Mission |",
-      "url": "https://raigulus.github.io/division-2/videos/gta-3-farewell-chunky-lee-chong-joey-s-mission-dls/",
-      "youtube_url": "https://www.youtube.com/watch?v=_xM5J_kYIkM",
-      "thumbnail": "/assets/img/yt/_xM5J_kYIkM-hqdefault.jpg",
-      "published_date": "2026-12-03",
-      "cluster": "Grand Theft Auto",
-      "summary": "Joey sends Claude after Chunky Lee Chong. Here’s the PC run."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-06 21:05 UTC"
+    "last_checked": "2026-12-06 22:05 UTC"
   },
   "discord_members": 71,
   "next_reset_utc": "2026-12-07T08:00:00Z"
