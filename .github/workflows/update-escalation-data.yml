@@ -30,7 +30,7 @@ jobs:
       SITE_ONLY: ${{ inputs.site_only || github.event.schedule == '37 8 * * *' || github.event.schedule == '23 9 * * *' }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Update guide data
         env:
@@ -136,7 +136,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Keep schedule alive
         env:
           GH_TOKEN: ${{ github.token }}
