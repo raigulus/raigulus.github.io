@@ -17,26 +17,29 @@ BASE_URL = "https://raigulus.github.io"
 HOST = "raigulus.github.io"
 USER_AGENT = "RaigulusGuideDataBot/1.0 (+https://raigulus.github.io/division-2/server-status/)"
 PRIMARY_SOURCE_URL = os.environ.get("ESCALATION_PRIMARY_SOURCE_URL", "").strip()
+PROTOTRACK_PUBLIC_URL = "https://prototrack.gg/target-loot/target-loot.php"
+PROTOTRACK_HOSTS = {"prototrack.gg", "www.prototrack.gg"}
 
 
-def source_credit_url(source_url, fallback="https://prototrack.gg"):
-    """Return only the scheme and host of the configured feed.
+def source_credit_url(source_url, fallback=PROTOTRACK_PUBLIC_URL):
+    """Link to the public provider page or the origin of another feed.
 
-    Path and query are dropped on purpose: the source URL is a secret and may
-    carry a key in its query string, so only the public origin is publishable.
+    The configured feed path and query may contain credentials.
     """
     parts = urllib.parse.urlsplit(source_url or "")
     if parts.scheme in ("http", "https") and parts.netloc:
         netloc = parts.hostname or ""
+        if netloc in PROTOTRACK_HOSTS:
+            return PROTOTRACK_PUBLIC_URL
         if parts.port:
             netloc = f"{netloc}:{parts.port}"
         return urllib.parse.urlunsplit((parts.scheme, netloc, "", "", ""))
     return fallback
 
 
-def source_credit_label(source_url, fallback="ProtoTrack.gg"):
+def source_credit_label(source_url, fallback="ProtoTrack"):
     host = urllib.parse.urlsplit(source_credit_url(source_url)).hostname or ""
-    if not host:
+    if not host or host in PROTOTRACK_HOSTS:
         return fallback
     return host[4:] if host.startswith("www.") else host
 SECONDARY_VENDOR_SNAPSHOT_URL = os.environ.get("DIVISION2_VENDOR_SNAPSHOT_URL", "").strip()
@@ -51,9 +54,8 @@ DIVISION2_STATUS_SOURCE_URL = "https://ubistatic-a.akamaihd.net/0115/tctd2/statu
 # so it is rendered into every page that displays the snapshot.
 #
 # The credit is derived from the configured source instead of being hardcoded,
-# so it cannot silently drift away from where the data really came from. Only
-# the scheme and host are published: the full source URL stays secret because it
-# may carry credentials in its query string.
+# so it cannot silently drift away from where the data really came from.
+# Publish the public provider link, never the configured feed URL.
 LOOT_DATA_SOURCE_URL = source_credit_url(PRIMARY_SOURCE_URL)
 LOOT_DATA_SOURCE_LABEL = source_credit_label(PRIMARY_SOURCE_URL)
 DIVISION2_STATUS_API_URL = (
@@ -684,7 +686,10 @@ def render_loot_board(data, media, esc, cache_rows, highlights_block, last_check
     return f"""<!-- loot-live-start -->
         <section class="live-loot-hub loot-board" data-live-loot-hub data-loot-card-view data-live-loot-checked="{esc(last_checked)}" aria-labelledby="loot-today">
           <div class="loot-board-header">
-            <h2 id="loot-today">Escalation targeted loot</h2>
+            <div>
+              <h2 id="loot-today">Escalation targeted loot</h2>
+              <p class="loot-board-source">Targeted loot and cache rotation data from <a href="{esc(LOOT_DATA_SOURCE_URL)}"><strong>{esc(LOOT_DATA_SOURCE_LABEL)}</strong></a>.</p>
+            </div>
             <div class="loot-board-clock">
               <a href="/division-2/reset/">Daily reset · 08:00 UTC</a>
               <time data-reset-hour="8" hidden></time>
@@ -694,7 +699,7 @@ def render_loot_board(data, media, esc, cache_rows, highlights_block, last_check
             <strong data-loot-field="freshness">{esc(status)}</strong>
             <span data-loot-field="date">{esc(date)}</span>
           </div>
-          <p class="meta">Data from <a href="{esc(LOOT_DATA_SOURCE_URL)}" rel="nofollow noopener">{esc(LOOT_DATA_SOURCE_LABEL)}</a>. Last checked <span data-loot-field="last_checked">{esc(last_checked)}</span>.</p>
+          <p class="meta">Last checked <span data-loot-field="last_checked">{esc(last_checked)}</span>.</p>
           <p class="loot-board-notice" data-loot-field="snapshot_note"{' hidden' if raw_status == 'ok' else ''}>{esc(note)}</p>
           <ul class="loot-mission-grid" data-loot-mission-cards aria-label="Targeted loot by mission">
 {cards}
@@ -750,7 +755,7 @@ def render_live_html(data, marker, heading, intro, mission_heading, cache_headin
     return f"""<!-- {marker}-live-start -->
         <section class="live-loot-hub" data-live-loot-hub data-live-loot-checked="{esc(last_updated)}">
         <h2>{esc(heading)}</h2>
-        <p><strong>Loot data source:</strong> <a href="{esc(LOOT_DATA_SOURCE_URL)}" rel="nofollow noopener">{esc(LOOT_DATA_SOURCE_LABEL)}</a></p>
+        <p>Loot data from <a href="{esc(LOOT_DATA_SOURCE_URL)}"><strong>{esc(LOOT_DATA_SOURCE_LABEL)}</strong></a>.</p>
         <p>{esc(intro)}</p>
         <table class="facts">
           <tr><th>Date</th><td data-loot-field="date">{esc(date_label)}</td></tr>
