@@ -64,6 +64,10 @@ var __store = __STORE__;
 var __downloads = [];
 var __errors = [];
 var __resolveFetch = __FETCH_OK__;
+var __networkData = __DATA__;
+var __dataRequests = [];
+var __refresh;
+function setInterval(callback, delay) { __refresh = { callback: callback, delay: delay }; }
 var __ids = {};
 __IDLIST__.forEach(function (id) {
   __ids[id] = { id: id, textContent: "", value: "", hidden: true, innerHTML: "",
@@ -116,12 +120,17 @@ function pending(res, ms) { return new Promise(function (r) { setTimeout(functio
 // A promise that never settles keeps DATA null without leaving a long timer
 // behind, which would stop node from exiting.
 function never() { return new Promise(function () {}); }
-function fetch(url) {
+function fetch(url, options) {
   if (url.indexOf("item-images") >= 0)
     return pending({ json: function () { return Promise.resolve({}); } }, 1);
+  if (url === "/assets/data/build-maker.json") {
+    __dataRequests.push(options && options.cache);
+    if (!__resolveFetch) return never();
+    if (!__networkData) return Promise.reject(new Error("Offline"));
+    var result = JSON.parse(JSON.stringify(__networkData));
+    return pending({ ok: true, json: function () { return Promise.resolve(result); } }, 1);
+  }
   if (!__resolveFetch) return never();
-  if (url.indexOf("build-maker.json") >= 0 && url.indexOf("changelog") < 0)
-    return pending({ ok: true, json: function () { return Promise.resolve(__DATA__); } }, 1);
   return pending({ json: function () { return Promise.resolve({ meta: {}, sections: [] }); } }, 1);
 }
 __JS__
@@ -168,6 +177,8 @@ setTimeout(function () {
     compareLabel: __ids["bm-compare-label"].textContent,
     compareBody: __ids["bm-compare-body"].innerHTML,
     clarityTags: globalThis.__clarityTags,
+    dataRequests: __dataRequests,
+    refreshInterval: __refresh && __refresh.delay,
     dataArrived: __ids["bm-data-meta"].textContent.indexOf("Data:") === 0,
     globalPollution: ({}).polluted !== undefined ? "YES" : "no"
   }));
@@ -879,7 +890,7 @@ class TestDamageEstimate(Base):
 
 
 class TestDataCache(Base):
-    """Repeat visits should paint from the stored item data, not the network."""
+    """Revalidate on every visit while retaining the local fallback."""
 
     CACHE = "raigulus-build-maker-data"
 
@@ -890,13 +901,51 @@ class TestDataCache(Base):
         self.assertIn("gear", box["payload"])
         self.assertTrue(box["t"] > 0)
 
-    def test_second_visit_paints_from_the_cache_without_the_network(self):
+    def test_second_visit_can_render_while_the_network_is_pending(self):
         seed = {self.CACHE: json.dumps({"t": 4102444800000, "payload": DATA})}
         res = drive(store=seed, fetch_ok=False,
                     body="clickSlot('.bm-slot-change', 'mask', 'data-slot');", snap_at=320)
         self.assertAlive(res)
         self.assertTrue(res["dataArrived"], "the cached copy was ignored")
         self.assertIn(MASK, res["modalList"])
+        self.assertEqual(res["dataRequests"], ["no-cache"])
+
+    def test_fresh_cache_is_replaced_by_a_same_day_update(self):
+        cached = json.loads(json.dumps(DATA))
+        cached["meta"]["counts"]["masks"] = 0
+        seed = {self.CACHE: json.dumps({"t": 4102444800000, "payload": cached})}
+        res = drive(store=seed)
+        self.assertAlive(res)
+        self.assertEqual(res["dataRequests"], ["no-cache"])
+        payload = json.loads(res["store"][self.CACHE])["payload"]
+        self.assertEqual(payload["meta"], DATA["meta"])
+
+    def test_visible_refresh_updates_the_active_build_after_offline_failure(self):
+        mask = next(item["name"] for item in DATA["gear"]["mask"] if item.get("gear_set") == "Aegis")
+        chest = next(item["name"] for item in DATA["gear"]["chest"] if item.get("gear_set") == "Aegis")
+        res = drive(hash_=b64({"m": mask, "c": chest}), body=r"""
+          clickBtn('bm-pvp', true);
+          var updated = __networkData;
+          __networkData = null;
+          document.visibilityState = "hidden";
+          __refresh.callback();
+          document.visibilityState = "visible";
+          document._on.visibilitychange();
+          setTimeout(function () {
+            if (!__ids["bm-summary"].innerHTML.includes("Health 100%")) {
+              __errors.push("Offline request lost the active build");
+            }
+            updated.gearSets.find(row => row.name === "Aegis").pvp_2pc_bonus = "stat:health:123%";
+            __networkData = updated;
+            __refresh.callback();
+          }, 20);
+        """, snap_at=320)
+        self.assertAlive(res)
+        self.assertEqual(res["refreshInterval"], 5 * 60 * 1000)
+        self.assertEqual(res["dataRequests"], ["no-cache"] * 3)
+        self.assertIn("Health 123%", res["summary"])
+        self.assertIn(mask, res["gear"])
+        self.assertIn(chest, res["gear"])
 
     def test_a_stale_cache_falls_back_to_the_network(self):
         seed = {self.CACHE: json.dumps({"t": 1, "payload": DATA})}
