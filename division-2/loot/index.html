@@ -97,7 +97,11 @@
       <div class="content">
         <p class="eyebrow">The Division 2 / Loot</p>
         <h1>Division 2 Loot Today</h1>
-        <p>Pick a mission for the gear you want to farm and check the Requisition Vendor caches.</p>
+        <p>See the target drop for each Escalation mission and what the Requisition Vendor has in stock. The daily rotation changes at <strong>08:00 UTC</strong>.</p>
+        <ul class="pill-list">
+          <li><a class="tag-chip" href="#loot-today">See today's mission drops</a></li>
+          <li><a class="tag-chip" href="#requisition-caches">Check vendor caches</a></li>
+        </ul>
         <p><a class="tag-chip" href="https://discord.gg/MdxVHkNsJ8">Get loot updates on Discord</a></p>
         <p class="meta">Choose The Division 2 when you join to see #loot-today.</p>
         <!-- loot-live-start -->
@@ -113,6 +117,7 @@
             <strong data-loot-field="freshness">Current rotation</strong>
             <span data-loot-field="date">2026-12-05</span>
           </div>
+          <p class="meta">Data from <a href="https://prototrack.gg" rel="nofollow noopener">prototrack.gg</a>. Last checked <span data-loot-field="last_checked">2026-12-06 00:05 UTC</span>.</p>
           <p class="loot-board-notice" data-loot-field="snapshot_note" hidden>This snapshot matches the current daily loot rotation.</p>
           <ul class="loot-mission-grid" data-loot-mission-cards aria-label="Targeted loot by mission">
           <li class="loot-mission-card">
@@ -156,7 +161,7 @@
             </div>
           </li>
           </ul>
-          <h2>Requisition Vendor caches</h2>
+          <h2 id="requisition-caches">Requisition Vendor caches</h2>
           <table class="facts"><tbody data-loot-caches><tr><th>Weapons</th><td>Assault Rifles</td></tr>
 <tr><th>Gear</th><td>Holsters</td></tr></tbody></table>
 
@@ -167,10 +172,10 @@
         </div>
           <details class="loot-board-details">
             <summary>Source and update times</summary>
-            <p>Source: <a href="https://prototrack.gg" rel="nofollow noopener">prototrack.gg</a>.</p>
+
             <table class="facts">
               <tr><th>Mission rotation</th><td data-loot-field="rotation">Weekly Escalation Rotation</td></tr>
-              <tr><th>Last checked</th><td data-loot-field="last_checked">2026-12-06 00:05 UTC</td></tr>
+
               <tr><th>Source snapshot updated</th><td data-loot-field="last_updated">2026-12-05 09:00</td></tr>
               <tr><th>Update window</th><td data-loot-field="next_expected_update">After 08:00 UTC, when the source publishes</td></tr>
             </table>

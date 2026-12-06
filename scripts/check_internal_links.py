@@ -27,6 +27,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import re
 import sys
@@ -99,6 +100,21 @@ def fragment_is_query(fragment: str) -> bool:
     return "=" in fragment
 
 
+def fragment_is_build_state(target: Path, root: Path, fragment: str) -> bool:
+    """Build Maker resolves its shareable loadouts from a base64url fragment."""
+    if target.relative_to(root).as_posix() != "division-2/build-maker/index.html":
+        return False
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,2048}", fragment):
+        return False
+    try:
+        state = json.loads(base64.urlsafe_b64decode(fragment + "=" * (-len(fragment) % 4)))
+    except (ValueError, UnicodeError):
+        return False
+    return isinstance(state, dict) and bool(state) and set(state) <= {
+        "m", "c", "b", "g", "h", "k", "w1", "w2", "s1", "s2", "w", "pv", "shd", "sp", "cf"
+    }
+
+
 def page_ids(path: Path) -> set[str]:
     if not path.is_file() or path.suffix.lower() not in {".html", ".htm"}:
         return set()
@@ -138,7 +154,7 @@ def check_repository(root: Path) -> tuple[list[dict], int]:
                 })
                 continue
             fragment = urlsplit(raw).fragment
-            if fragment and not fragment_is_query(fragment):
+            if fragment and not (fragment_is_query(fragment) or fragment_is_build_state(target, root, fragment)):
                 ids = page_ids(target)
                 if fragment not in ids:
                     issues.append({

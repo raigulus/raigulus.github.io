@@ -694,19 +694,18 @@ def render_loot_board(data, media, esc, cache_rows, highlights_block, last_check
             <strong data-loot-field="freshness">{esc(status)}</strong>
             <span data-loot-field="date">{esc(date)}</span>
           </div>
+          <p class="meta">Data from <a href="{esc(LOOT_DATA_SOURCE_URL)}" rel="nofollow noopener">{esc(LOOT_DATA_SOURCE_LABEL)}</a>. Last checked <span data-loot-field="last_checked">{esc(last_checked)}</span>.</p>
           <p class="loot-board-notice" data-loot-field="snapshot_note"{' hidden' if raw_status == 'ok' else ''}>{esc(note)}</p>
           <ul class="loot-mission-grid" data-loot-mission-cards aria-label="Targeted loot by mission">
 {cards}
           </ul>
-          <h2>Requisition Vendor caches</h2>
+          <h2 id="requisition-caches">Requisition Vendor caches</h2>
           <table class="facts"><tbody data-loot-caches>{cache_rows}</tbody></table>
 {highlights_block}
           <details class="loot-board-details">
             <summary>Source and update times</summary>
-            <p>Source: <a href="{esc(LOOT_DATA_SOURCE_URL)}" rel="nofollow noopener">{esc(LOOT_DATA_SOURCE_LABEL)}</a>.</p>
             <table class="facts">
               <tr><th>Mission rotation</th><td data-loot-field="rotation">{esc(data.get('rotation') or 'Weekly mission rotation')}</td></tr>
-              <tr><th>Last checked</th><td data-loot-field="last_checked">{esc(last_checked)}</td></tr>
               <tr{' hidden' if not data.get('last_updated') else ''}><th>Source snapshot updated</th><td data-loot-field="last_updated">{esc(data.get('last_updated'))}</td></tr>
               <tr><th>Update window</th><td data-loot-field="next_expected_update">{esc(data.get('next_expected_update') or NEXT_UPDATE_LABEL)}</td></tr>
             </table>
