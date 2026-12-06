@@ -613,9 +613,17 @@ def main() -> int:
         live = spec.get("cluster") == "live stream"
         folder = "live-stream" if live else ("grand-theft-auto" if gta else "division-2")
         url = f"{BASE_URL}/{folder}/videos/{slug}/"
-        if url in existing_urls or spec["youtube_url"] in existing_uploads:
+        if spec["youtube_url"] in existing_uploads:
             print(f"SKIP (already present): {slug}")
             continue
+        if url in existing_urls:
+            video_id = spec["youtube_url"].split("v=")[-1]
+            if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+                raise ValueError(f"Cannot disambiguate video slug {slug!r} without a YouTube video ID")
+            slug = f"{slug}-{video_id}"
+            url = f"{BASE_URL}/{folder}/videos/{slug}/"
+            if url in existing_urls:
+                raise ValueError(f"Video page already assigned: {url}")
         tags = list(dict.fromkeys([t.strip().lower() for t in spec["tags"]] + ["raigulus"]))
         check_title(spec["title"], slug)
         record = {

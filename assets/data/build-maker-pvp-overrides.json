@@ -150,6 +150,11 @@
   },
   {
     "collection": "gearSets",
+    "name": "Field General",
+    "pvp_3pc_bonus": "stat:total-armor:7%|stat:skill-tier:1"
+  },
+  {
+    "collection": "gearSets",
     "name": "Foundry Bulwark",
     "pvp_2pc_bonus": "stat:total-armor:14%|stat:increased-threat:150%",
     "pvp_3pc_bonus": "stat:armor-regeneration:0.5%|stat:shield-health:40%"

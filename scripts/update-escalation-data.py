@@ -547,9 +547,9 @@ def sanitize_status_data(data):
     platforms = sanitized.get("platforms") if isinstance(sanitized.get("platforms"), dict) else {}
     status = str(sanitized.get("status") or "unknown").lower()
     sanitized["platforms"] = {
-        "pc": str(platforms.get("pc") or status).lower(),
-        "playstation": str(platforms.get("playstation") or status).lower(),
-        "xbox": str(platforms.get("xbox") or status).lower(),
+        "pc": str(platforms.get("pc") or "unknown").lower(),
+        "playstation": str(platforms.get("playstation") or "unknown").lower(),
+        "xbox": str(platforms.get("xbox") or "unknown").lower(),
     }
     sanitized["status"] = status
     sanitized.setdefault("message", status_message(status))
@@ -577,9 +577,9 @@ def fetch_division2_status(existing):
             platforms[key] = normalize_ubisoft_platform_status(item.get("status"), item.get("isMaintenance"))
         if not platforms:
             raise ValueError("No known platforms returned")
-        aggregate = aggregate_platform_status(platforms)
         for key in ("pc", "playstation", "xbox"):
-            platforms.setdefault(key, aggregate)
+            platforms.setdefault(key, "unknown")
+        aggregate = aggregate_platform_status(platforms)
         data = {
             "status": aggregate,
             "platforms": platforms,

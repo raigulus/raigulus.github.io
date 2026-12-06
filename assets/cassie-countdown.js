@@ -1,21 +1,29 @@
-(function() {
-            function nextWednesday() {
-              var now = new Date();
-              var t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 8, 0, 0));
-              var d = (3 - t.getUTCDay() + 7) % 7;
-              if (d === 0 && t <= now) d = 7;
-              t.setUTCDate(t.getUTCDate() + d);
-              return t;
-            }
-            function pad(n) { return (n < 10 ? "0" : "") + n; }
-            function tick() {
-              var el = document.getElementById("cassie-countdown");
-              if (!el) return;
-              var ms = nextWednesday().getTime() - Date.now();
-              if (ms <= 0) { el.textContent = "OPEN NOW"; return; }
-              var s = Math.floor(ms / 1000);
-              el.textContent = Math.floor(s / 86400) + "d " + pad(Math.floor(s % 86400 / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60);
-            }
-            tick();
-            setInterval(tick, 1000);
-          })();
+(function () {
+  const timers = document.querySelectorAll("[data-special-vendor]");
+  if (!timers.length) return;
+
+  const hour = 60 * 60 * 1000;
+  const monday = Date.UTC(2026, 11, 7);
+  const cycle = 56 * hour;
+  const localTime = new Intl.DateTimeFormat(undefined, {
+    weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short"
+  });
+
+  function update() {
+    const now = Date.now();
+    const elapsed = ((now - monday) % cycle + cycle) % cycle;
+    const open = elapsed < 24 * hour;
+    const next = new Date(now - elapsed + (open ? 24 * hour : cycle));
+    const seconds = Math.ceil((next - now) / 1000);
+    const countdown = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+      .map(value => String(value).padStart(2, "0")).join(":");
+    for (const timer of timers) {
+      timer.dateTime = next.toISOString();
+      timer.textContent = `${open ? "Open, closes in" : "Closed, opens in"} ${countdown} · ${localTime.format(next)}`;
+      timer.hidden = false;
+    }
+  }
+
+  update();
+  setInterval(update, 1000);
+}());

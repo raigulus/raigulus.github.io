@@ -56,6 +56,8 @@ def fetch_feed():
 def latest_notice(items):
     best = None
     for it in items or []:
+        if it.get("feedname") != "steam_community_announcements":
+            continue
         text = ((it.get("title") or "") + " " + (it.get("contents") or "")).lower()
         if not any(k in text for k in KEYWORDS):
             continue
@@ -68,23 +70,20 @@ def fmt_date(epoch):
     return datetime.fromtimestamp(epoch, tz=timezone.utc).strftime("%Y-%m-%d")
 
 
-def render_block(notice):
+def render_block(notice, checked):
     """Our own sentences only: title/date/link facts, default state always present."""
     if not notice:
         return (
             "<h2>Official Maintenance Notices</h2>\n"
             "<p>No maintenance-related official notices found in the recent "
-            "Steam News feed, and no active maintenance is currently detected. "
-            "Ubisoft's own status source above remains the authority during an outage.</p>"
+            "Steam News feed as of " + esc(checked) + " UTC. For current availability, check Ubisoft’s service status above.</p>"
         )
     title = notice.get("title", "Untitled notice")
     date = fmt_date(notice.get("date", 0))
     url = notice.get("url", "https://store.steampowered.com/news/app/2221490")
     return (
         "<h2>Official Maintenance Notices</h2>\n"
-        "<p>No active maintenance is currently detected in the latest official "
-        "notices. The most recent related notice is summarized below "
-        "in our own words; read the full text at the source link.</p>\n"
+        "<p>Steam News last checked " + esc(checked) + " UTC. The latest matching notice is below. For current availability, check Ubisoft’s service status above.</p>\n"
         '<table class="facts">\n'
         "<tr><th>Notice</th><td>" + esc(title) + "</td></tr>\n"
         "<tr><th>Posted</th><td>" + esc(date) + " UTC</td></tr>\n"
@@ -117,8 +116,9 @@ def main():
             prev = json.loads(JSON_PATH.read_text(encoding="utf-8"))
         except Exception:
             prev = {}
-    if prev.get("gid") == gid:
-        print("No new maintenance notice.")
+    checked = datetime.now(timezone.utc).date().isoformat()
+    if prev.get("gid") == gid and prev.get("updated_at") == checked:
+        print("The maintenance feed was already recorded today.")
         return 0
 
     record = {
@@ -127,16 +127,15 @@ def main():
         "title": notice.get("title") if notice else None,
         "date": fmt_date(notice.get("date", 0)) if notice else None,
         "url": notice.get("url") if notice else None,
-        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "updated_at": checked,
     }
-    JSON_PATH.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-
     page = PAGE_PATH.read_text(encoding="utf-8")
     if START not in page or END not in page:
         raise SystemExit("maintenance markers missing from server-status page")
     before, rest = page.split(START, 1)
     _, after = rest.split(END, 1)
-    PAGE_PATH.write_text(before + START + "\n" + render_block(notice) + "\n" + END + after, encoding="utf-8")
+    PAGE_PATH.write_text(before + START + "\n" + render_block(notice, checked) + "\n" + END + after, encoding="utf-8")
+    JSON_PATH.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(f"Maintenance block updated (gid={gid}).")
     return 0
 

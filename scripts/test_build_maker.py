@@ -647,6 +647,17 @@ class TestPvpValues(Base):
         self.assertIn("Total Armor 21%", pvp)
         self.assertNotIn("Total Armor 15%", pvp)
 
+    def test_field_general_keeps_skill_tier_and_reduces_armor_in_pvp(self):
+        pieces = self.two_pieces("gear_set", "Field General")
+        state = {"m": pieces["mask"], "c": pieces["chest"], "g": pieces["gloves"]}
+        pve = self.summary(state, False)
+        pvp = self.summary(state, True)
+        self.assertIn("Total Armor 10%", pve)
+        self.assertIn("Total Armor 7%", pvp)
+        self.assertNotIn("Total Armor 10%", pvp)
+        self.assertIn("Skill Tier 1", pve)
+        self.assertIn("Skill Tier 1", pvp)
+
     def test_brand_bonus_uses_the_pvp_value(self):
         build = self.two_pieces("brand_set", "Ceska Vyroba s.r.o.")
         self.assertEqual(len(build), 6, "Ceska should fill every slot")

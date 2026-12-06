@@ -48,6 +48,9 @@ def main():
     args = parser.parse_args()
 
     content = PAGE.read_text(encoding="utf-8")
+    if not MARKER_RE.search(content):
+        print("The World Boss page uses a live countdown. There is no static spawn to update.")
+        return
     spawn = next_spawn()
     new_block = render_line(spawn)
     new_content = MARKER_RE.sub(new_block, content, count=1)

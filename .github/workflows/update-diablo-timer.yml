@@ -1,8 +1,6 @@
 name: Update Diablo 4 World Boss Timer (static spawn line)
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
