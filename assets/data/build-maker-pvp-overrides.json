@@ -139,7 +139,7 @@
   {
     "collection": "gearSets",
     "name": "Aegis",
-    "pvp_2pc_bonus": "stat:health:100%",
+    "pvp_2pc_bonus": "stat:health:100%|stat:increased-threat:150%",
     "pvp_3pc_bonus": "stat:total-armor:21%"
   },
   {
@@ -151,7 +151,7 @@
   {
     "collection": "gearSets",
     "name": "Foundry Bulwark",
-    "pvp_2pc_bonus": "stat:total-armor:14%",
+    "pvp_2pc_bonus": "stat:total-armor:14%|stat:increased-threat:150%",
     "pvp_3pc_bonus": "stat:armor-regeneration:0.5%|stat:shield-health:40%"
   },
   {

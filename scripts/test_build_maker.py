@@ -604,38 +604,7 @@ console.log(JSON.stringify({ steps: __steps }));
 
 
 class TestPvpValues(Base):
-    """Brand and gear set bonuses must switch to their PvP overrides.
-
-    The production data file is regenerated from upstream div2hub, which
-    does not carry the PvP overrides. The verified overrides added on
-    2026-10-28 (commits ab479228 / 5334fd63) were wiped by the automated
-    refresh on 2026-11-02. These tests therefore inject known-good
-    overrides from the preserved previous snapshot as an in-memory
-    fixture. The assertions themselves are unchanged. The missing-overrides
-    condition in the production file is reported as a production defect.
-    """
-
-    import copy as _copy
-
-    @classmethod
-    def _pvp_fixture(cls):
-        fixture = cls._copy.deepcopy(DATA) if hasattr(cls, "_copy") else DATA
-        # Deep-copy without importing copy at module import time
-        import copy as _cp
-        fixture = _cp.deepcopy(DATA)
-        prev_path = os.path.join(ROOT, "assets", "data", "build-maker-prev.json")
-        prev = json.loads(read(prev_path))
-        prev_by_name = {}
-        for node in prev.get("brands", []) + prev.get("gearSets", []):
-            pvp_fields = {k: v for k, v in node.items() if k.startswith("pvp_")}
-            if pvp_fields:
-                prev_by_name[node["name"]] = pvp_fields
-        for collection in (fixture.get("brands", []), fixture.get("gearSets", [])):
-            for node in collection:
-                overrides = prev_by_name.get(node["name"])
-                if overrides:
-                    node.update(overrides)
-        return fixture
+    """Check how the Build Maker uses current PvP overrides."""
 
     def two_pieces(self, key, value):
         picked = {}
@@ -650,24 +619,22 @@ class TestPvpValues(Base):
 
     def summary(self, state, pvp):
         body = "clickBtn('bm-pvp', true);" if pvp else ""
-        global DATA
-        original = DATA
-        DATA = self._pvp_fixture()
-        try:
-            res = drive(hash_=b64(state), body=body)
-        finally:
-            DATA = original
+        res = drive(hash_=b64(state), body=body)
         self.assertAlive(res)
         return res["summary"]
 
     def test_gear_set_bonus_uses_the_pvp_value(self):
         build = self.two_pieces("gear_set", "Aegis")
         self.assertEqual(len(build), 6, "Aegis should fill every slot")
-        pve = self.summary({"m": build["mask"], "c": build["chest"]}, False)
-        pvp = self.summary({"m": build["mask"], "c": build["chest"]}, True)
-        self.assertIn("Health 70%", pve, "PvE 2pc Aegis should read 70%")
-        self.assertIn("Health 100%", pvp, "PvP 2pc Aegis should read 100%")
-        self.assertNotIn("Health 70%", pvp, "PvE value leaked into PvP mode")
+        state = {"m": build["mask"], "c": build["chest"], "g": build["gloves"]}
+        pve = self.summary(state, False)
+        pvp = self.summary(state, True)
+        for summary in (pve, pvp):
+            self.assertIn("Health 100%", summary)
+            self.assertIn("Increased Threat 150%", summary)
+        self.assertIn("Total Armor 15%", pve)
+        self.assertIn("Total Armor 21%", pvp)
+        self.assertNotIn("Total Armor 15%", pvp)
 
     def test_brand_bonus_uses_the_pvp_value(self):
         build = self.two_pieces("brand_set", "Ceska Vyroba s.r.o.")
@@ -684,8 +651,7 @@ class TestPvpValues(Base):
             return set(part.split(":")[1] for part in (bonus or "").split("|")
                        if part.startswith("stat:"))
         checked = 0
-        fixture = self._pvp_fixture()
-        for node in fixture.get("brands", []) + fixture.get("gearSets", []):
+        for node in DATA.get("brands", []) + DATA.get("gearSets", []):
             for pc in ("1", "2", "3"):
                 over = node.get("pvp_%spc_bonus" % pc)
                 if not over:
@@ -721,8 +687,8 @@ class TestPvpDataIntegrity(unittest.TestCase):
 
     def test_production_aegis_pvp_value(self):
         aegis = next(g for g in self._production()["gearSets"] if g["name"] == "Aegis")
-        self.assertEqual(aegis.get("2pc_bonus"), "stat:health:70%")
-        self.assertEqual(aegis.get("pvp_2pc_bonus"), "stat:health:100%")
+        self.assertEqual(aegis.get("2pc_bonus"), "stat:health:100%|stat:increased-threat:150%")
+        self.assertEqual(aegis.get("pvp_2pc_bonus"), "stat:health:100%|stat:increased-threat:150%")
 
     def test_production_ceska_pvp_value(self):
         ceska = next(b for b in self._production()["brands"] if b["name"] == "Ceska Vyroba s.r.o.")
@@ -744,7 +710,7 @@ class TestPvpDataIntegrity(unittest.TestCase):
         module.apply_pvp_overrides(fresh, overrides)
         self.assertGreaterEqual(self._pvp_count(fresh), 53)
         aegis = next(g for g in fresh["gearSets"] if g["name"] == "Aegis")
-        self.assertEqual(aegis.get("pvp_2pc_bonus"), "stat:health:100%")
+        self.assertEqual(aegis.get("pvp_2pc_bonus"), "stat:health:100%|stat:increased-threat:150%")
 
     def test_merge_is_idempotent(self):
         import copy as _cp
