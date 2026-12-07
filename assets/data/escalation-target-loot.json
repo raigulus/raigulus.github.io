@@ -1,48 +1,48 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "rotation": "Weekly Escalation Rotation",
   "missions": [
     {
       "mission": "Wall Street",
-      "loot": "China Light Industries"
+      "loot": "Brazos de Arcabuz"
     },
     {
       "mission": "Roosevelt Island",
-      "loot": "Skill Mods"
+      "loot": "Petrov Defense Group"
     },
     {
       "mission": "DCD Headquarters",
-      "loot": "Gear Mods"
+      "loot": "Providence Defense"
     },
     {
       "mission": "Air & Space Museum",
-      "loot": "Gloves"
+      "loot": "Assault Rifle"
     },
     {
       "mission": "District Union Arena",
-      "loot": "Palisade Steelworks"
+      "loot": "Hard Wired"
     }
   ],
   "vendor_caches": [
     {
       "type": "Weapons",
-      "item": "Rifles"
+      "item": "MMRs"
     },
     {
       "type": "Gear",
-      "item": "Gloves"
+      "item": "Holsters"
     }
   ],
-  "last_updated": "2026-12-06 09:01",
-  "last_checked": "2026-12-07 07:05 UTC",
-  "parsed_at": "2026-12-07T07:05:13.640483+00:00",
+  "last_updated": "2026-12-07 09:00",
+  "last_checked": "2026-12-07 08:05 UTC",
+  "parsed_at": "2026-12-07T08:05:19.923868+00:00",
   "status": "ok",
-  "fetched_at": "2026-12-07T07:05:13.640483+00:00",
+  "fetched_at": "2026-12-07T08:05:19.923868+00:00",
   "next_expected_update": "After 08:00 UTC, when the source publishes",
   "snapshot_note": "This snapshot matches the current daily loot rotation.",
   "vendor_highlights": [],
   "vendor_highlights_status": "pending",
-  "vendor_highlights_checked": "2026-12-07 07:05 UTC",
+  "vendor_highlights_checked": "2026-12-07 08:05 UTC",
   "vendor_highlights_date": "",
   "vendor_highlights_note": "Waiting for the first dated vendor highlight snapshot."
 }
