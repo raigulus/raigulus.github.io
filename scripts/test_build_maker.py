@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD_JS = os.path.join(ROOT, "assets", "build-maker.js")
 BUILD_HTML = os.path.join(ROOT, "division-2", "build-maker", "index.html")
 STYLES = os.path.join(ROOT, "assets", "styles.css")
+BUILD_STYLES = os.path.join(ROOT, "assets", "build-maker-tokens.css")
 THEME_JS = os.path.join(ROOT, "assets", "theme.js")
 DATA_FILE = os.path.join(ROOT, "assets", "data", "build-maker.json")
 TMP = os.path.join(os.environ.get("TEMP", "."), "build_maker_test")
@@ -237,7 +238,7 @@ class Base(unittest.TestCase):
 
 
 class TestWiring(unittest.TestCase):
-    """The page has three files that reference each other by name.
+    """The page and its assets reference each other by name.
 
     A stylesheet revert once removed every rule the library markup needs while
     the markup and the script stayed put, and no behaviour test noticed because
@@ -255,7 +256,9 @@ class TestWiring(unittest.TestCase):
         emitted = set()
         for group in re.findall(r'class="(bm-[a-z\- ]+)"', JS):
             emitted.update(group.split())
-        missing = sorted(c for c in emitted if ("." + c) not in CSS)
+        self.assertRegex(HTML, r'href="/assets/build-maker-tokens\.css(?:\?[^"]*)?"')
+        build_css = CSS + read(BUILD_STYLES)
+        missing = sorted(c for c in emitted if ("." + c) not in build_css)
         self.assertEqual(missing, [], "markup classes with no stylesheet rule")
 
     def test_no_css_variable_is_used_without_being_defined(self):

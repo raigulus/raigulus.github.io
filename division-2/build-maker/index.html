@@ -28,11 +28,11 @@
   <link rel="stylesheet" href="/assets/styles-critical.css">
   <link rel="stylesheet" href="/assets/styles-deferred.css" media="print" data-defer-css>
   <noscript><link rel="stylesheet" href="/assets/styles-deferred.css"></noscript>
-  <link rel="stylesheet" href="/assets/build-maker-tokens.css">
+  <link rel="stylesheet" href="/assets/build-maker-tokens.css?v=3">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/assets/search.js" defer></script>
-  <script src="/assets/build-maker.js?v=2" defer></script>
+  <script src="/assets/build-maker.js?v=3" defer></script>
     <script src="/assets/analytics-consent.js" defer></script>
   <script src="/assets/click-tracker.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","SoftwareApplication"],"name":"Division 2 Build Maker and Planner","description":"Make the perfect Division 2 build: pick gear, brands and talents, see stats live, share with one link.","url":"https://raigulus.github.io/division-2/build-maker/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Raigulus","url":"https://raigulus.github.io","sameAs":["https://www.youtube.com/@raigulus","https://www.instagram.com/raigulus/","https://www.facebook.com/raigulus/"]}}</script>
@@ -102,51 +102,69 @@
         <p class="eyebrow">The Division 2 / Tool</p>
         <h1>Division 2 Build Maker &amp; Loadout Planner</h1>
         <p class="bm-lede">Pick a slot to start. Your stats update as you swap pieces. Need a starting point? Browse the <a href="/division-2/builds/">builds I’ve tested</a>.</p>
-        <p class="meta">Game data snapshot: <time id="bm-snapshot-date" datetime="2026-11-30">November 30, 2026</time></p>
-        <details class="bm-starters" open>
-          <summary>Start from a recorded run</summary>
-          <p>These planner presets capture the pieces listed below. Slot placement and rolls are starting points you can change.</p>
-          <ul class="pill-list">
-            <li><a class="tag-chip" href="/division-2/build-maker/#eyJtIjoiUm95YWwgV29ya3MgTWFzayIsImMiOiJSb3lhbCBXb3JrcyBDaGVzdCIsImIiOiJMZW5nbW8gQmFja3BhY2siLCJnIjoiQ29udHJhY3RvcidzIEdsb3ZlcyIsImgiOiJMZW5nbW8gSG9sc3RlciIsImsiOiJGb3gncyBQcmF5ZXIiLCJ3MSI6IkJsdWVzY3JlZW4ifQ" target="_blank" rel="noopener">Open DCD Bluescreen preset</a></li>
-            <li><a class="tag-chip" href="/division-2/build-maker/#eyJtIjoiVGlwcGluZyBTY2FsZXMgTWFzayIsImMiOiJUaXBwaW5nIFNjYWxlcyBDaGVzdCIsImIiOiJUaXBwaW5nIFNjYWxlcyBCYWNrcGFjayIsImgiOiJUaXBwaW5nIFNjYWxlcyBIb2xzdGVyIiwidzEiOiJXaGlwbGFzaCJ9" target="_blank" rel="noopener">Open Whiplash solo preset</a></li>
-          </ul>
-          <ul>
-            <li><a href="/division-2/escalation/#dcd-bluescreen">DCD Headquarters Tier 4</a>: Bluescreen, two Royal Works, two Lengmo, Contractor's Gloves and Fox's Prayer. Redline Overdrive was active in the run.</li>
-            <li><a href="/division-2/videos/the-division-2-roosevelt-island-tier-10-solo-flawless-tipping-scales-whiplash/">Roosevelt Island solo</a>: Whiplash and four Tipping Scales pieces. The last two gear slots are open for your picks.</li>
-          </ul>
-        </details>
-        <p class="meta" id="bm-data-meta">Loading data...</p>
-        <div class="bm-layout">
-          <div class="bm-slots">
+        <div class="bm-starters">
+          <h2>Run presets</h2>
+          <div class="bm-preset-grid">
+            <div class="bm-preset">
+              <a href="/division-2/build-maker/#eyJtIjoiUm95YWwgV29ya3MgTWFzayIsImMiOiJSb3lhbCBXb3JrcyBDaGVzdCIsImIiOiJMZW5nbW8gQmFja3BhY2siLCJnIjoiQ29udHJhY3RvcidzIEdsb3ZlcyIsImgiOiJMZW5nbW8gSG9sc3RlciIsImsiOiJGb3gncyBQcmF5ZXIiLCJ3MSI6IkJsdWVzY3JlZW4ifQ" target="_blank" rel="noopener" aria-label="Open DCD Bluescreen preset"><strong>Bluescreen</strong><small>DCD Headquarters · Tier 4</small><span aria-hidden="true">↗</span></a>
+              <a class="bm-preset-run" href="/division-2/escalation/#dcd-bluescreen">Run notes</a>
+            </div>
+            <div class="bm-preset">
+              <a href="/division-2/build-maker/#eyJtIjoiVGlwcGluZyBTY2FsZXMgTWFzayIsImMiOiJUaXBwaW5nIFNjYWxlcyBDaGVzdCIsImIiOiJUaXBwaW5nIFNjYWxlcyBCYWNrcGFjayIsImgiOiJUaXBwaW5nIFNjYWxlcyBIb2xzdGVyIiwidzEiOiJXaGlwbGFzaCJ9" target="_blank" rel="noopener" aria-label="Open Whiplash solo preset"><strong>Whiplash</strong><small>Roosevelt Island · Solo</small><span aria-hidden="true">↗</span></a>
+              <a class="bm-preset-run" href="/division-2/videos/the-division-2-roosevelt-island-tier-10-solo-flawless-tipping-scales-whiplash/">Watch run</a>
+            </div>
+          </div>
+          <details class="bm-preset-details">
+            <summary>What’s in the presets</summary>
+            <p><strong>Bluescreen.</strong> Two Royal Works, two Lengmo, Contractor’s Gloves and Fox’s Prayer. Redline Overdrive was active in the run.</p>
+            <p><strong>Whiplash.</strong> Four Tipping Scales pieces and two open gear slots. You can change slots and rolls in both presets.</p>
+          </details>
+        </div>
+        <div class="bm-data-line">
+          <span id="bm-data-meta">Loading data...</span>
+          <span>Snapshot <time id="bm-snapshot-date" datetime="2026-11-30">November 30, 2026</time></span>
+        </div>
+        <div class="bm-layout bm-workbench">
+          <section class="bm-slots" aria-labelledby="bm-loadout-heading">
+            <div class="bm-panel-head">
+              <h2 id="bm-loadout-heading">Loadout</h2>
+              <button type="button" id="bm-clear-all" class="bm-clear-all">Clear all</button>
+            </div>
             <div class="bm-progress" id="bm-progress" role="status" hidden>
-              <div class="bm-progress-track"><div class="bm-progress-fill" id="bm-progress-fill"></div></div>
+              <div class="bm-progress-track" aria-hidden="true"><div class="bm-progress-fill" id="bm-progress-fill"></div></div>
               <span class="bm-progress-text" id="bm-progress-text"></span>
             </div>
-            <div class="bm-clear-all-wrap"><button type="button" id="bm-clear-all" class="bm-clear-all">Clear all</button></div>
-            <h2>Gear</h2>
+            <h3 class="bm-group-title">Gear</h3>
             <div id="bm-gear-slots"></div>
-            <h2>Weapons</h2>
+            <h3 class="bm-group-title">Weapons</h3>
             <div id="bm-weapon-slots"></div>
-            <h2>Skills</h2>
+            <h3 class="bm-group-title">Skills</h3>
             <div id="bm-skill-slots"></div>
             <div class="bm-mobile-bar" id="bm-mobile-bar">
               <div class="bm-mbar-stats" id="bm-mbar-stats"></div>
               <button type="button" id="bm-mbar-summary">Summary</button>
             </div>
-          </div>
-          <div class="bm-summary">
-            <h2>Build Summary</h2>
+          </section>
+          <section class="bm-summary" aria-labelledby="bm-summary-heading">
+            <div class="bm-panel-head">
+              <h2 id="bm-summary-heading">Build Summary</h2>
+              <button type="button" id="bm-copy-link" class="bm-primary-action">Copy link</button>
+            </div>
             <div id="bm-summary"></div>
             <div class="bm-actions">
-              <button type="button" id="bm-copy-link">Copy link</button>
-              <button type="button" id="bm-copy-text">Copy as text</button>
-              <button type="button" id="bm-screenshot">Screenshot</button>
-              <button type="button" id="bm-export">Export JSON</button>
-              <button type="button" id="bm-import">Import JSON</button>
               <button type="button" id="bm-library" aria-expanded="false" aria-controls="bm-library-panel">Library</button>
-              <button type="button" id="bm-reset">Reset</button>
+              <details class="bm-action-menu">
+                <summary>More actions</summary>
+                <div class="bm-action-options">
+                  <button type="button" id="bm-copy-text">Copy as text</button>
+                  <button type="button" id="bm-screenshot">Screenshot</button>
+                  <button type="button" id="bm-export">Export JSON</button>
+                  <button type="button" id="bm-import">Import JSON</button>
+                  <button type="button" id="bm-reset">Reset</button>
+                </div>
+                <p class="bm-actions-note">Builds are saved in this browser. Use JSON to move them to another browser.</p>
+              </details>
             </div>
-            <p class="bm-actions-note">This browser saves your build as you go. Export JSON to move it to another browser.</p>
             <div class="bm-library" id="bm-library-panel" hidden>
               <div class="bm-library-save">
                 <label class="sr-only" for="bm-library-name">Name this build</label>
@@ -161,7 +179,7 @@
               </div>
             </div>
             <input type="file" id="bm-import-file" accept="application/json,.json" hidden>
-          </div>
+          </section>
         </div>
         <div class="bm-modal" id="bm-modal" hidden>
           <div class="bm-modal-box">

@@ -1,10 +1,8 @@
 /* ---------------------------------------------------------------------------
- * Raigulus design tokens — Division 2 Build Maker (Phase 1)
+ * Raigulus design tokens and components for the Division 2 Build Maker
  * Minimal Modern / dark tactical. Solid surfaces only.
  * No gradients, no glassmorphism, no neon, no glow, no decorative shadows.
  *
- * STATUS: foundation only. This file is NOT imported anywhere yet.
- * Do not add <link> to it until the token-to-component mapping is approved.
  * Tokens use the --rg-* prefix so they never collide with legacy styles.
  * Fonts already ship with the site: Barlow Condensed (500/700) and
  * Inter (400-700). This file adds no font downloads.
@@ -181,56 +179,6 @@
  * Rarity colors (.rar-high / .rar-exotic) are intentionally not remapped.
  * =========================================================================== */
 
-/* --- Layout & headings -------------------------------------------------- */
-:root:not([data-theme="light"]) .bm-layout { gap: var(--rg-space-3); }
-:root:not([data-theme="light"]) .bm-slots h2,
-:root:not([data-theme="light"]) .bm-summary h2 {
-  font-family: var(--rg-font-display);
-  font-size: var(--rg-font-size-xl);
-  font-weight: var(--rg-font-weight-bold);
-  letter-spacing: var(--rg-letter-spacing-display);
-  line-height: var(--rg-line-height-tight);
-  color: var(--rg-text-primary);
-}
-:root:not([data-theme="light"]) .bm-summary h3 {
-  font-family: var(--rg-font-display);
-  font-size: var(--rg-font-size-md);
-  letter-spacing: var(--rg-letter-spacing-display);
-  color: var(--rg-text-primary);
-}
-
-/* --- Gear / weapon / skill slots ---------------------------------------- */
-:root:not([data-theme="light"]) .bm-slot {
-  gap: var(--rg-space-1);
-  padding: var(--rg-space-1) 10px;
-  margin-bottom: var(--rg-space-1);
-  background: var(--rg-bg-surface);
-  border: 1px solid var(--rg-border);
-  border-radius: var(--rg-radius-sm);
-}
-:root:not([data-theme="light"]) .bm-slot-label {
-  color: var(--rg-text-muted);
-  font-size: var(--rg-font-size-xs);
-  letter-spacing: var(--rg-letter-spacing-eyebrow);
-}
-:root:not([data-theme="light"]) .bm-slot-name {
-  color: var(--rg-text-primary);
-  font-size: var(--rg-font-size-base);
-}
-:root:not([data-theme="light"]) .bm-slot-sub {
-  color: var(--rg-text-muted);
-  font-size: var(--rg-font-size-xs);
-}
-:root:not([data-theme="light"]) .bm-slot-change {
-  background: var(--rg-accent);
-  color: var(--rg-text-on-accent);
-  border-radius: var(--rg-radius-sm);
-  min-height: var(--rg-touch-target);
-  font-family: var(--rg-font-body);
-}
-:root:not([data-theme="light"]) .bm-slot-change:hover { background: var(--rg-accent-hover); }
-:root:not([data-theme="light"]) .bm-slot-change:active { background: var(--rg-accent-active); }
-
 /* --- Summary: bonuses, cores, talents, stats ------------------------------ */
 :root:not([data-theme="light"]) .bm-bonus {
   background: var(--rg-bg-surface);
@@ -274,22 +222,6 @@
   font-size: var(--rg-font-size-sm);
 }
 :root:not([data-theme="light"]) .bm-empty { color: var(--rg-text-muted); font-size: var(--rg-font-size-sm); }
-:root:not([data-theme="light"]) .bm-actions { gap: var(--rg-space-1); margin-top: var(--rg-space-2); }
-:root:not([data-theme="light"]) .bm-actions button {
-  background: var(--rg-accent);
-  color: var(--rg-text-on-accent);
-  border-radius: var(--rg-radius-sm);
-  min-height: var(--rg-touch-target);
-  font-family: var(--rg-font-body);
-  transition: background-color var(--rg-duration-instant) var(--rg-easing);
-}
-:root:not([data-theme="light"]) .bm-actions button:hover { background: var(--rg-accent-hover); }
-:root:not([data-theme="light"]) .bm-actions button:active { background: var(--rg-accent-active); }
-:root:not([data-theme="light"]) .bm-actions button:disabled {
-  background: var(--rg-bg-disabled);
-  color: var(--rg-text-disabled);
-  cursor: not-allowed;
-}
 :root:not([data-theme="light"]) .bm-actions-note,
 :root:not([data-theme="light"]) .bm-library-empty,
 :root:not([data-theme="light"]) .bm-note {
@@ -453,10 +385,7 @@
 /* --- Mobile bar: solid surface replaces the frosted glass treatment ------------- */
 :root:not([data-theme="light"]) .bm-mobile-bar {
   gap: var(--rg-space-1);
-  background: var(--rg-bg-elevated);
-  border: 1px solid var(--rg-border-strong);
   border-radius: var(--rg-radius-md);
-  box-shadow: var(--rg-shadow-raised);
   backdrop-filter: none;
 }
 :root:not([data-theme="light"]) .bm-mbar-stats { gap: var(--rg-space-1); font-size: var(--rg-font-size-xs); }
@@ -516,126 +445,357 @@
 }
 .content > .meta { font-size: var(--rg-font-size-xs); line-height: var(--rg-line-height-dense); margin: 0 0 2px; }
 
-/* Compact workspace chrome (both themes). */
-.bm-layout { margin: 8px 0 0; gap: var(--rg-space-3); align-items: start; }
-:root:not([data-theme="light"]) .bm-slots h2, :root:not([data-theme="light"]) .bm-summary h2, .bm-slots h2, .bm-summary h2 { margin: 8px 0 4px; font-size: var(--rg-font-size-lg); }
-.bm-summary h3 { margin: 10px 0 4px; }
-.bm-progress { margin-bottom: var(--rg-space-1); }
-.bm-totals { max-height: 240px; overflow-y: auto; }
-:root:not([data-theme="light"]) .bm-slot, .bm-slot { padding: 6px 8px; }
-:root:not([data-theme="light"]) .bm-cfg, :root:not([data-theme="light"]) .bm-fixed, .bm-cfg, .bm-fixed { padding: 2px 6px; margin-top: 2px; }
-.bm-slot:not(.rar-high):not(.rar-exotic) .bm-gsvg { width: 72px; }
-.bm-slot:not(.rar-high):not(.rar-exotic) .bm-wsvg { width: 84px; }
-
-/* Gear grid: 3x2 on wide desktops, 2 columns below, 1 column on mobile
-   (the existing mobile rule in styles.css still wins at <=640px). */
-@media (min-width: 1200px) {
-  #bm-gear-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 0; }
-}
-@media (min-width: 861px) and (max-width: 1199px) {
-  #bm-gear-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 0; }
-}
-#bm-weapon-slots, #bm-skill-slots { min-height: 0; }
-
-/* Viewport-aware panels: at 1920x1080 the whole workspace fits; at shorter
-   desktop heights the two panels scroll internally instead of the page.
-   The constant covers the measured global header (~64px), section top
-   padding, and compact intro block. */
-@media (min-width: 861px) {
-  .bm-layout { max-height: calc(100dvh - 272px); }
-  .bm-slots, .bm-summary {
-    max-height: calc(100dvh - 272px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-  }
+/* Shared workspace surfaces, derived from the active site theme. */
+.content:has(.bm-workbench) {
+  --bm-panel: color-mix(in srgb, var(--rg-bg-base) 96%, var(--rg-text-primary));
+  --bm-panel-raised: color-mix(in srgb, var(--rg-bg-base) 92%, var(--rg-text-primary));
+  --bm-rule: color-mix(in srgb, var(--rg-bg-base) 84%, var(--rg-text-primary));
+  --bm-support: color-mix(in srgb, var(--rg-text-primary) 72%, var(--rg-bg-base));
 }
 
-/* Short desktop heights (e.g. 1366x768, 1280x720): tighten slot art and
-   chrome slightly so Weapons surface in the initial panel view. Tall
-   viewports (1920x1080) keep the roomier spacing above. */
-@media (min-width: 861px) and (max-height: 850px) {
-  .bm-slot:not(.rar-high):not(.rar-exotic) .bm-gsvg { width: 56px; }
-  .bm-slot:not(.rar-high):not(.rar-exotic) .bm-wsvg { width: 64px; }
-  :root:not([data-theme="light"]) .bm-slot, .bm-slot { padding: 4px 8px; }
-  .bm-slots h2, .bm-summary h2 { margin: 6px 0 3px; }
-  .bm-summary h3 { margin: 8px 0 3px; }
+.content:has(.bm-workbench) > h1 {
+  font: 650 clamp(25px, 2.4vw, 34px)/1.16 var(--rg-font-body);
+  letter-spacing: -.035em;
 }
 
-/* Ultra-compact desktop workspace (both themes). Panels keep their fixed
-   viewport height; the goal is to fit their content without an inner
-   scrollbar at 1366x768 / 1440x900. Mobile and tablet rules are untouched. */
-@media (min-width: 861px) {
-  .bm-slots h2, .bm-summary h2,
-  :root:not([data-theme="light"]) .bm-slots h2,
-  :root:not([data-theme="light"]) .bm-summary h2 {
-    margin: 3px 0 2px;
-    font-size: 14px;
-  }
-  .bm-summary h3,
-  :root:not([data-theme="light"]) .bm-summary h3 {
-    margin: 4px 0 2px;
-    font-size: 12px;
-  }
-  .bm-progress { margin-bottom: 4px; }
-  .bm-clear-all-wrap { display: flex; justify-content: flex-end; margin: 0 0 6px; }
-  .bm-clear-all {
-    padding: 4px 10px;
-    border: 1px solid var(--rg-border);
-    border-radius: var(--rg-radius-sm);
-    background: var(--rg-bg-surface);
-    color: var(--rg-text-secondary);
-    font-family: var(--rg-font-body);
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .bm-clear-all:hover { border-color: var(--rg-accent); color: var(--rg-text-primary); }
+.content:has(.bm-workbench) > .bm-lede { color: var(--bm-support); }
 
-  .bm-slot, :root:not([data-theme="light"]) .bm-slot { gap: 4px; padding: 4px 8px; }
-  #bm-gear-slots .bm-slot, #bm-weapon-slots .bm-slot, #bm-skill-slots .bm-slot { min-height: 0; }
-  .bm-gear-art { padding: 4px 5px; }
-  .bm-slot:not(.rar-high):not(.rar-exotic) .bm-gsvg { width: 48px; }
-  .bm-slot:not(.rar-high):not(.rar-exotic) .bm-wsvg { width: 56px; }
-  .bm-slot-info { gap: 0; }
-  .bm-slot-label { line-height: 1.1; }
-  .bm-slot-name, :root:not([data-theme="light"]) .bm-slot-name { font-size: 12px; line-height: 1.15; }
-  .bm-slot:not(.rar-high):not(.rar-exotic) .bm-slot-name.bm-cta {
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    -webkit-line-clamp: 2;
-  }
-  .bm-slot-sub { line-height: 1.15; }
-  .bm-slot-actions { margin: 0; gap: 4px; }
-  .bm-slot-change, :root:not([data-theme="light"]) .bm-slot-change,
-  .bm-actions button, :root:not([data-theme="light"]) .bm-actions button {
-    min-height: 28px;
-    padding: 4px 8px;
-    font-size: 12px;
-  }
-  .bm-slot-clear { min-height: 28px; padding: 4px 8px; }
-  .bm-actions { margin-top: 6px; gap: 4px; }
+.bm-starters {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 8px;
+}
 
-  .bm-empty, :root:not([data-theme="light"]) .bm-empty {
-    margin: 4px 0;
-    font-size: 12px;
-    line-height: 1.25;
+.bm-starters h2,
+.bm-workbench .bm-panel-head h2 {
+  margin: 0;
+  color: var(--rg-text-primary);
+  font: 650 16px/1.2 var(--rg-font-body);
+  letter-spacing: 0;
+}
+
+.bm-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 16px;
+}
+
+.bm-preset {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border-block-end: 1px solid var(--bm-rule);
+}
+
+.bm-preset > a:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 1px 8px;
+  padding: 6px 0;
+  color: var(--rg-text-primary);
+  text-decoration: none;
+}
+
+.bm-preset > a:first-child strong { font-size: 13px; }
+.bm-preset > a:first-child small { grid-column: 1; color: var(--bm-support); }
+.bm-preset > a:first-child span {
+  grid-area: 1 / 2 / span 2;
+  color: var(--bm-support);
+}
+
+.bm-preset > a:first-child:hover strong { text-decoration: underline; }
+.bm-preset .bm-preset-run {
+  padding: 6px 0 6px 14px;
+  color: var(--bm-support);
+  font-size: 12px;
+}
+
+.bm-preset-details,
+.bm-data-line {
+  color: var(--bm-support);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.bm-preset-details summary { cursor: pointer; }
+.bm-preset-details p { margin: 5px 0 0; }
+.bm-data-line { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+
+.bm-layout.bm-workbench {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  margin: 8px 0 18px;
+  border: 1px solid var(--bm-rule);
+  border-radius: var(--rg-radius-lg);
+  background: var(--bm-panel);
+}
+
+.bm-workbench .bm-slots,
+.bm-workbench .bm-summary {
+  position: static;
+  min-width: 0;
+  padding: 12px 14px;
+}
+
+.bm-workbench .bm-summary { border-inline-start: 1px solid var(--bm-rule); }
+
+.bm-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--bm-rule);
+}
+
+.bm-workbench .bm-progress {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 7px 0 0;
+}
+
+.bm-workbench .bm-progress-track {
+  flex-basis: 54px;
+  background: var(--rg-border-strong);
+}
+
+.bm-workbench .bm-group-title,
+.bm-workbench #bm-summary h3 {
+  margin: 9px 0 4px;
+  color: var(--rg-text-primary);
+  font: 650 12px/1.35 var(--rg-font-body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.bm-workbench #bm-gear-slots,
+.bm-workbench #bm-weapon-slots,
+.bm-workbench #bm-skill-slots {
+  min-height: 0;
+  gap: 0 14px;
+}
+
+.bm-workbench #bm-gear-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bm-workbench #bm-weapon-slots,
+.bm-workbench #bm-skill-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.bm-workbench :is(#bm-gear-slots, #bm-weapon-slots, #bm-skill-slots) .bm-slot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  min-width: 0;
+  min-height: 52px;
+  gap: 3px 6px;
+  margin: 0;
+  padding: 5px 1px;
+  border: 0;
+  border-block-end: 1px solid var(--bm-rule);
+  border-radius: 0;
+  background: transparent;
+}
+
+.bm-workbench :is(#bm-gear-slots, #bm-weapon-slots) .bm-slot.rar-high {
+  --bm-rarity: var(--rg-accent-ink);
+}
+
+.bm-workbench :is(#bm-gear-slots, #bm-weapon-slots) .bm-slot.rar-exotic {
+  --bm-rarity: var(--rg-danger);
+}
+
+.bm-workbench :is(.rar-high, .rar-exotic) .bm-slot-label::after {
+  content: "";
+  display: inline-block;
+  margin-inline-start: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--bm-rarity);
+  vertical-align: middle;
+}
+
+.bm-workbench #bm-gear-slots :is(.bm-gsvg, .bm-gimg) { width: 31px; }
+.bm-workbench #bm-weapon-slots .bm-wsvg { width: 36px; }
+.bm-workbench .bm-gear-art { padding: 0; }
+.bm-workbench .bm-slot .bm-ghost {
+  opacity: .8;
+  filter: grayscale(1);
+}
+.bm-workbench .bm-slot-info { grid-column: 2; gap: 1px; }
+.bm-workbench .bm-slot-label {
+  color: var(--bm-support);
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+.bm-workbench :is(#bm-gear-slots, #bm-weapon-slots, #bm-skill-slots) .bm-slot-name {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--rg-text-primary);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.bm-workbench :is(#bm-gear-slots, #bm-weapon-slots, #bm-skill-slots) .bm-slot-name.bm-cta {
+  color: var(--rg-text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.bm-workbench .bm-slot-sub { color: var(--bm-support); font-size: 11px; }
+.bm-workbench .bm-slot-actions {
+  grid-column: 3;
+  gap: 4px;
+  width: auto;
+  margin: 0;
+}
+
+.bm-workbench .bm-slot-actions:has(.bm-slot-clear),
+.bm-workbench .bm-slot-config { grid-column: 1 / -1; }
+
+.bm-slot-config summary {
+  padding: 3px 5px;
+  border-top: 1px solid var(--bm-rule);
+  color: var(--bm-support);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.bm-slot-config[open] summary { margin-bottom: 4px; }
+
+.bm-workbench .bm-cfg,
+.bm-workbench .bm-fixed { margin: 0 0 3px; padding: 3px 5px; }
+.bm-workbench .bm-cfg { min-height: 28px; }
+.bm-workbench .bm-wstats { display: block; margin: 2px 0; }
+.bm-workbench .bm-wstats b:not(:first-child) { margin-inline-start: 5px; }
+
+.bm-workbench .bm-clear-all,
+.bm-workbench .bm-slot-change,
+.bm-workbench .bm-slot-clear,
+.bm-workbench .bm-actions button,
+.bm-workbench .bm-action-menu > summary,
+.bm-workbench .bm-primary-action {
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--bm-support);
+  font: 600 12px/1.25 var(--rg-font-body);
+  cursor: pointer;
+}
+
+.bm-workbench .bm-slot .bm-slot-change {
+  background: var(--bm-panel-raised);
+  color: var(--rg-text-primary);
+}
+.bm-workbench .bm-primary-action {
+  border-color: var(--rg-accent);
+  background: var(--rg-accent);
+  color: var(--rg-text-on-accent);
+}
+
+.bm-workbench :is(button, summary):focus-visible,
+.bm-starters :is(a, summary):focus-visible {
+  outline: 2px solid var(--rg-border-accent);
+  outline-offset: 2px;
+}
+
+.bm-workbench :is(.bm-clear-all, .bm-slot-change, .bm-actions button, .bm-action-menu > summary):hover {
+  border-color: var(--bm-rule);
+  background: var(--bm-panel-raised);
+  color: var(--rg-text-primary);
+}
+
+.bm-workbench .bm-primary-action:hover { background: var(--rg-accent-hover); }
+
+.bm-workbench .bm-mobile-bar {
+  border: 1px solid var(--bm-rule);
+  background: var(--bm-panel);
+}
+.bm-workbench .bm-slot-clear:hover { color: var(--rg-danger); border-color: var(--rg-danger); }
+.bm-workbench .bm-bonus {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1px 8px;
+  padding: 5px 0;
+  margin: 0;
+  border: 0;
+  border-block-end: 1px solid var(--bm-rule);
+  border-radius: 0;
+  background: transparent;
+}
+
+.bm-workbench .bm-bonus-part { color: var(--bm-support); }
+.bm-workbench .bm-empty { margin: 4px 0; color: var(--rg-text-secondary); }
+.bm-workbench .bm-cores { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0 6px; }
+.bm-workbench .bm-cores span {
+  margin: 0;
+  padding: 2px 6px;
+  background: var(--bm-panel-raised);
+}
+.bm-workbench .bm-spec, .bm-workbench .bm-watch { margin: 6px 0 3px; font-size: 12px; }
+.bm-workbench .bm-spec select {
+  min-height: 30px;
+  padding: 4px 7px;
+  border-color: var(--bm-rule);
+  background: var(--bm-panel-raised);
+}
+.bm-workbench .bm-watch.bm-shd { gap: 4px; }
+.bm-workbench .bm-shd input[type="range"] { margin: 0; max-width: 100%; }
+.bm-workbench .bm-shd-note { margin: 2px 0 5px; }
+
+.bm-workbench .bm-actions {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--bm-rule);
+}
+
+.bm-workbench .bm-action-menu > summary {
+  display: list-item;
+  width: fit-content;
+}
+
+.bm-action-options { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.bm-workbench .bm-action-menu .bm-actions-note { margin: 6px 0 0; }
+
+@media (max-width: 1020px) and (min-width: 861px) {
+  .bm-workbench #bm-gear-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .bm-layout.bm-workbench { grid-template-columns: minmax(0, 1fr); }
+  .bm-workbench .bm-summary {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--bm-rule);
   }
-  .bm-cores, :root:not([data-theme="light"]) .bm-cores { margin: 4px 0; line-height: 1.2; }
-  .bm-cores span, :root:not([data-theme="light"]) .bm-cores span {
-    margin: 0 4px 2px 0;
-    padding: 2px 6px;
-    font-size: 11px;
-  }
-  .bm-spec, .bm-watch { margin: 4px 0 2px; font-size: 12px; }
-  .bm-spec select { padding: 3px 4px; font-size: 11px; }
-  .bm-watch.bm-shd { gap: 4px; }
-  .bm-shd input[type="range"] { margin: 0; max-width: 100%; }
-  .bm-note, .bm-actions-note,
-  :root:not([data-theme="light"]) .bm-note,
-  :root:not([data-theme="light"]) .bm-actions-note {
-    margin: 0 0 4px;
-    font-size: 11px;
-    line-height: 1.25;
-  }
-  .bm-totals { max-height: 120px; }
+}
+
+@media (max-width: 600px) {
+  .bm-preset { display: grid; }
+  .bm-preset > a:first-child { grid-template-columns: minmax(0, 1fr); }
+  .bm-preset > a:first-child span { display: none; }
+  .bm-preset .bm-preset-run { padding: 4px 0; }
+  .bm-workbench #bm-gear-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bm-workbench #bm-weapon-slots { grid-template-columns: minmax(0, 1fr); }
+  .bm-workbench .bm-slots, .bm-workbench .bm-summary { padding: 8px; }
+  .bm-workbench .bm-slot-change, .bm-workbench .bm-slot-clear,
+  .bm-workbench .bm-clear-all, .bm-workbench .bm-primary-action,
+  .bm-workbench .bm-actions button, .bm-workbench .bm-action-menu > summary { min-height: 40px; }
+  .bm-workbench #bm-gear-slots :is(.bm-gsvg, .bm-gimg) { width: 25px; }
+  .bm-slot-config summary { min-height: 34px; padding-block: 6px; }
 }
