@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="/assets/styles-critical.css">
   <link rel="stylesheet" href="/assets/styles-deferred.css" media="print" data-defer-css>
   <noscript><link rel="stylesheet" href="/assets/styles-deferred.css"></noscript>
+  <link rel="stylesheet" href="/assets/tracker-layout.css?v=1">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/assets/search.js" defer></script>
@@ -95,21 +96,27 @@
   </header>
   <main>
     <section class="section">
-      <div class="content">
+      <div class="content tracker-page">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/destiny-2/">Destiny 2</a> / <span>Lost Sector Tracker</span></nav>
         <p class="eyebrow">Destiny 2 / Lost Sector Tracker</p>
         <h1>Destiny 2 Lost Sectors Today</h1>
         <p><strong>World Lost Sectors rotate at 17:00 UTC each day.</strong> Each eligible destination has its own rotation. Open the Director to confirm the active sector and its modifiers before you equip your loadout.</p>
-        <h2>Next daily reset</h2>
-        <p>17:00 UTC every day. <time data-reset-hour="17" hidden></time></p>
-        <p class="meta"><a href="https://help.bungie.net/hc/en-us/articles/360049199911-Destiny-2-Ritual-Reset-Guide">Bungie's reset guide</a> lists 9:00 AM Pacific in winter and 10:00 AM Pacific during daylight saving time.</p>
-        <h2>Find today's rotation by destination</h2>
-        <p>Open today's community rotation, then choose a destination in the Director to see its active sector, Champion types and shields.</p>
-        <ul class="pill-list">
-          <li><a class="tag-chip" href="https://d2communityhub.com/tools/rotations">Today's rotation by destination</a></li>
-          <li><a class="tag-chip" href="https://kyberscorner.com/destiny2/world-lost-sectors/">Champion and shield reference</a></li>
-        </ul>
-        <p class="meta">The rotation links are community maintained. <a href="https://www.bungie.net/7/en/News/Article/destiny_update_9_0_0_1">Bungie's World Lost Sector update</a> explains the separate destination rotations.</p>
+        <div class="tracker-panel tracker-split">
+          <section aria-labelledby="lost-sector-rotation">
+            <h2 id="lost-sector-rotation">Find today's rotation by destination</h2>
+            <p>Open the community rotation, then choose a destination in the Director to see its active sector, Champion types and shields.</p>
+            <div class="tracker-actions">
+              <a class="tracker-button tracker-primary" href="https://d2communityhub.com/tools/rotations">Today's rotation by destination</a>
+              <a class="tracker-button" href="https://kyberscorner.com/destiny2/world-lost-sectors/">Champion and shield reference</a>
+            </div>
+            <p class="tracker-note">The rotation links are community maintained. <a href="https://www.bungie.net/7/en/News/Article/destiny_update_9_0_0_1">Bungie's World Lost Sector update</a> explains the separate destination rotations.</p>
+          </section>
+          <section aria-labelledby="next-destiny-reset">
+            <h2 id="next-destiny-reset">Next daily reset</h2>
+            <p>Every day at <strong>17:00 UTC</strong><time class="tracker-countdown" data-reset-hour="17" hidden></time></p>
+            <p class="tracker-note"><a href="https://help.bungie.net/hc/en-us/articles/360049199911-Destiny-2-Ritual-Reset-Guide">Bungie's reset guide</a> lists 9:00 AM Pacific in winter and 10:00 AM Pacific during daylight saving time.</p>
+          </section>
+        </div>
         <h2>Expert and Master rewards</h2>
         <table class="facts">
           <thead><tr><th scope="col">Difficulty</th><th scope="col">Featured solo reward chances</th></tr></thead>

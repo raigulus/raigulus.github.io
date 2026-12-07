@@ -34,7 +34,8 @@
   <script src="/assets/click-tracker.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"The Division 2 Loot Today and Targeted Loot Guide","description":"Division 2 loot today guide with targeted loot notes, loot map context, farming routes, Escalation drops, and Raigulus videos.","url":"https://raigulus.github.io/division-2/loot/","author":{"@type":"Person","name":"Raigulus","url":"https://raigulus.github.io","sameAs":["https://www.youtube.com/@raigulus","https://www.instagram.com/raigulus/","https://www.facebook.com/raigulus/"]},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://raigulus.github.io/division-2/videos/the-division-2-tier-10-escalation-with-randoms-bluescreen-build/","name":"The Division 2 Tier 10 Escalation with Randoms | Bluescreen Build [2026]"},{"@type":"ListItem","position":2,"url":"https://raigulus.github.io/division-2/videos/the-division-2-toxic-dz-changed-tuy8s2-1-update-shorts/","name":"The Division 2 Toxic DZ Changed | TUY8S2.1 Update #shorts"},{"@type":"ListItem","position":3,"url":"https://raigulus.github.io/division-2/videos/the-division-2-national-bond-armory-shd-xp-farm-1-hour-regulus-test/","name":"The Division 2 National Bond Armory SHD XP Farm | 1 Hour Regulus Test [2026]"},{"@type":"ListItem","position":4,"url":"https://raigulus.github.io/division-2/videos/the-division-2-darpa-tier-10-escalation-6m-rage-harvest-hits/","name":"The Division 2 DARPA Tier 10 Escalation | 6M Rage Harvest Hits [2026]"},{"@type":"ListItem","position":5,"url":"https://raigulus.github.io/division-2/videos/the-division-2-dark-zone-surge-starts-july-7-dz-xp-shorts/","name":"The Division 2 Dark Zone Surge Starts July 7 | DZ XP #shorts"},{"@type":"ListItem","position":6,"url":"https://raigulus.github.io/division-2/videos/the-division-2-1m-xp-in-2-30-minutes-fast-event-farm-event-farm-guide/","name":"The Division 2 1M+ XP in 2:30 Minutes! Fast Event Farm | Event Farm Guide [2026]"},{"@type":"ListItem","position":7,"url":"https://raigulus.github.io/division-2/videos/the-division-2-capitol-building-legendary-walkthrough-no-commentary/","name":"The Division 2 Capitol Building Legendary Walkthrough | No Commentary [2026]"},{"@type":"ListItem","position":8,"url":"https://raigulus.github.io/division-2/videos/the-division-2-jefferson-trade-center-hard-speedrun-attempt/","name":"The Division 2 Jefferson Trade Center Hard Speedrun Attempt [2026]"},{"@type":"ListItem","position":9,"url":"https://raigulus.github.io/division-2/videos/whiplash-is-faster-than-reloading-in-the-division-2-quick-guide-shorts/","name":"Whiplash Is Faster Than Reloading in The Division 2 | Quick Guide #shorts"},{"@type":"ListItem","position":10,"url":"https://raigulus.github.io/division-2/videos/the-division-2-into-the-dark-update-dark-zone-rework-and-pvp-changes/","name":"The Division 2 Into the Dark Update | Dark Zone Rework & PvP Changes [2026]"},{"@type":"ListItem","position":11,"url":"https://raigulus.github.io/division-2/videos/the-division-2-toxic-dark-zone-pve-first-look-build-testing-commentary/","name":"The Division 2 Toxic Dark Zone PvE First Look | Build Testing Commentary [2026]"},{"@type":"ListItem","position":12,"url":"https://raigulus.github.io/division-2/videos/the-division-2-tipping-scales-whiplash-lmg-build-non-stop-shooting/","name":"The Division 2 Tipping Scales Whiplash LMG Build | Non-Stop Shooting [2026]"}]}}</script>
   <script src="/assets/site.js" defer></script>
-  <link rel="stylesheet" href="/assets/loot-dashboard.css?v=3">
+  <link rel="stylesheet" href="/assets/loot-dashboard.css?v=4">
+  <link rel="stylesheet" href="/assets/tracker-layout.css?v=1">
   <script src="/assets/reset-timer.js" defer></script>
 </head>
 <body>
@@ -94,16 +95,16 @@
   </header>
   <main>
     <section class="section">
-      <div class="content">
+      <div class="content tracker-page">
         <p class="eyebrow">The Division 2 / Loot</p>
         <h1>Division 2 Loot Today</h1>
         <p>See the target drop for each Escalation mission and what the Requisition Vendor has in stock. The daily rotation changes at <strong>08:00 UTC</strong>.</p>
-        <ul class="pill-list">
-          <li><a class="tag-chip" href="#loot-today">See today's mission drops</a></li>
-          <li><a class="tag-chip" href="#requisition-caches">Check vendor caches</a></li>
-        </ul>
-        <p><a class="tag-chip" href="https://discord.gg/MdxVHkNsJ8">Get loot updates on Discord</a></p>
-        <p class="meta">Choose The Division 2 when you join to see #loot-today.</p>
+        <div class="tracker-actions">
+          <a class="tracker-button" href="#loot-today">Mission drops</a>
+          <a class="tracker-button" href="#requisition-caches">Vendor caches</a>
+          <a class="tracker-button" href="https://discord.gg/MdxVHkNsJ8" aria-describedby="loot-discord-note">Get loot updates on Discord</a>
+          <p class="meta" id="loot-discord-note">Choose The Division 2 when you join to see #loot-today.</p>
+        </div>
         <!-- loot-live-start -->
         <section class="live-loot-hub loot-board" data-live-loot-hub data-loot-card-view data-live-loot-checked="2026-12-07 07:05 UTC" aria-labelledby="loot-today">
           <div class="loot-board-header">

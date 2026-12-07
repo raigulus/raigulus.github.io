@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/styles-critical.css">
   <link rel="stylesheet" href="/assets/styles-deferred.css" media="print" data-defer-css>
   <noscript><link rel="stylesheet" href="/assets/styles-deferred.css"></noscript>
+  <link rel="stylesheet" href="/assets/tracker-layout.css?v=1">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/assets/search.js" defer></script>
@@ -93,22 +94,41 @@
   </header>
   <main>
     <section class="section">
-      <div class="content">
+      <div class="content tracker-page">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/division-2/">The Division 2</a> / <span>Reset Times</span></nav>
         <p class="eyebrow">The Division 2 / Reset Times</p>
         <h1>The Division 2 Daily &amp; Weekly Reset Times and Countdowns</h1>
         <p><strong>Daily targeted loot resets at 08:00 UTC.</strong> The incursion key chest resets Monday, and weekly vendors and projects refresh Tuesday around the same time.</p>
         <p class="meta">Daily and weekly reset schedule checked <time datetime="2026-12-06">December 6, 2026</time> against <a href="https://prototrack.gg/target-loot/target-loot.php">ProtoTrack's loot calendar</a>. Check <a href="/division-2/server-status/">server status</a> for maintenance shifts.</p>
-        <h2>Next reset in your time zone</h2>
-        <p>Countdowns use your local time. The <a href="https://protoloot.vercel.app/timers">community reset calendar</a> tracks Incursion and special vendor windows.</p>
-        <table class="facts">
-          <thead><tr><th scope="col">Activity</th><th scope="col">Schedule and next reset</th></tr></thead>
-          <tr><th scope="row">Daily targeted loot</th><td>Every day 08:00 UTC<br><time id="cd-daily" data-reset-hour="8" hidden></time></td></tr>
-          <tr><th>Incursion key chest</th><td>Monday 00:00 UTC (community schedule)<br><time id="cd-chest" data-reset-hour="0" data-reset-weekday="1" hidden></time></td></tr>
-          <tr><th>Weekly vendors &amp; projects</th><td>Every Tuesday ~08:00 UTC<br><time id="cd-weekly" data-reset-hour="8" data-reset-weekday="2" hidden></time></td></tr>
-          <tr><th>Cassie Mendoza and Danny Weaver</th><td>Open for 24 hours every 56 hours<br><time id="cd-cassie" data-special-vendor hidden></time></td></tr>
-        </table>
-        <p><a class="tag-chip" href="/division-2/loot/#loot-today">See what's in the current loot rotation</a></p>
+        <section class="tracker-panel" aria-labelledby="next-division-reset">
+          <div class="tracker-panel-head">
+            <h2 id="next-division-reset">Next reset in your time zone</h2>
+            <a class="tracker-button" href="/division-2/loot/#loot-today">Current loot rotation</a>
+          </div>
+          <dl class="tracker-timers">
+            <div>
+              <dt>Daily targeted loot</dt>
+              <dd>Every day at 08:00 UTC</dd>
+              <dd><time id="cd-daily" data-reset-hour="8" hidden></time></dd>
+            </div>
+            <div>
+              <dt>Incursion key chest</dt>
+              <dd>Monday at 00:00 UTC (community schedule)</dd>
+              <dd><time id="cd-chest" data-reset-hour="0" data-reset-weekday="1" hidden></time></dd>
+            </div>
+            <div>
+              <dt>Weekly vendors &amp; projects</dt>
+              <dd>Tuesday around 08:00 UTC</dd>
+              <dd><time id="cd-weekly" data-reset-hour="8" data-reset-weekday="2" hidden></time></dd>
+            </div>
+            <div>
+              <dt>Cassie Mendoza and Danny Weaver</dt>
+              <dd>Open for 24 hours every 56 hours</dd>
+              <dd><time id="cd-cassie" data-special-vendor hidden></time></dd>
+            </div>
+          </dl>
+          <p class="tracker-note">Countdowns use your local time. See the <a href="https://protoloot.vercel.app/timers">community reset calendar</a> for Incursion and special vendor windows.</p>
+        </section>
         <h2>What Resets When</h2>
         <table class="facts">
           <tr><th>Daily (08:00 UTC)</th><td>Targeted loot rotation, daily projects, related activity rewards</td></tr>

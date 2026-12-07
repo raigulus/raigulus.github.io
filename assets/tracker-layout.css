@@ -1,0 +1,186 @@
+/* Compact tracker surfaces follow the active site theme. */
+.tracker-page {
+  --tracker-panel: color-mix(in srgb, var(--page-bg) 96%, var(--text));
+  --tracker-raised: color-mix(in srgb, var(--page-bg) 92%, var(--text));
+  --tracker-rule: color-mix(in srgb, var(--page-bg) 84%, var(--text));
+  --tracker-muted: color-mix(in srgb, var(--text) 72%, var(--page-bg));
+  --tracker-padding: clamp(12px, 1.4vw, 18px);
+}
+
+.content.tracker-page > h1 {
+  margin-bottom: 8px;
+  color: var(--text);
+  font: 650 clamp(25px, 2.4vw, 34px)/1.16 var(--font-body);
+  letter-spacing: -.035em;
+}
+
+.tracker-page > h1 + p {
+  max-width: 80ch;
+  margin-bottom: 10px;
+  color: var(--tracker-muted);
+}
+
+.tracker-page > h2 {
+  margin-block: 22px 8px;
+  font: 650 clamp(17px, 1.5vw, 20px)/1.3 var(--font-body);
+}
+
+.tracker-page > .meta,
+.tracker-page .loot-board > .meta,
+.tracker-actions > .meta {
+  display: block;
+  color: var(--tracker-muted);
+}
+
+.tracker-page :is(.tracker-panel, .loot-board) {
+  min-width: 0;
+  margin-block: 16px 22px;
+  padding: var(--tracker-padding);
+  border: 1px solid var(--tracker-rule);
+  border-radius: 12px;
+  background: var(--tracker-panel);
+}
+
+.tracker-panel h2,
+.tracker-page .loot-board h2 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font: 650 clamp(16px, 1.4vw, 19px)/1.25 var(--font-body);
+}
+
+.tracker-panel p {
+  max-width: 70ch;
+  margin: 0 0 8px;
+  color: var(--tracker-muted);
+  font-size: .88rem;
+}
+
+.tracker-panel p:last-child { margin-bottom: 0; }
+
+.tracker-actions,
+.tracker-panel-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tracker-panel-head { justify-content: space-between; }
+
+.tracker-actions > .meta { margin: 0 0 0 3px; }
+
+.tracker-page .tracker-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--tracker-raised);
+  color: var(--text);
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.tracker-page .tracker-button:hover { border-color: var(--tracker-rule); }
+
+.tracker-page .tracker-primary {
+  background: var(--action-bg);
+  color: var(--action-ink);
+}
+
+.tracker-page .tracker-primary:hover { background: var(--action-hover); }
+
+.tracker-page :is(a, summary):focus-visible {
+  outline: 2px solid var(--accent-outline);
+  outline-offset: 3px;
+}
+
+.tracker-timers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--tracker-padding);
+  margin: 8px 0 0;
+  font-size: .89rem;
+}
+
+.tracker-timers > div {
+  padding: 8px 0;
+  border-top: 1px solid var(--tracker-rule);
+}
+
+.tracker-timers dt {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.tracker-timers dd {
+  margin: 2px 0 0;
+  color: var(--tracker-muted);
+}
+.tracker-timers dd:has(time[hidden]) { display: none; }
+
+.tracker-page :is(.tracker-timers time, .tracker-countdown):not([hidden]) {
+  display: block;
+  margin-top: 3px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.tracker-panel > .tracker-note {
+  padding-top: 8px;
+  border-top: 1px solid var(--tracker-rule);
+}
+.tracker-panel .tracker-note { font-size: .8rem; }
+.tracker-note a { text-decoration: underline; text-underline-offset: .15em; }
+
+.tracker-page .tracker-split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--tracker-padding);
+}
+
+.tracker-split > section + section {
+  padding-inline-start: var(--tracker-padding);
+  border-inline-start: 1px solid var(--tracker-rule);
+}
+
+.tracker-split .tracker-actions { margin-block: 8px; }
+
+:root .tracker-page .facts,
+:root .tracker-page .facts :is(th, td) {
+  background: transparent !important;
+  border-color: var(--tracker-rule) !important;
+}
+
+.tracker-page .facts { margin-bottom: 12px; }
+.tracker-page .facts :is(th, td) {
+  padding: 7px 9px;
+  overflow-wrap: anywhere;
+}
+.tracker-page .facts th {
+  width: 30%;
+  color: var(--tracker-muted);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.tracker-page #loot-today,
+.tracker-page #requisition-caches { scroll-margin-block-start: 16px; }
+
+@media (max-width: 620px) {
+  .tracker-page .tracker-button { min-height: 42px; }
+  .tracker-page .tracker-split,
+  .tracker-timers { grid-template-columns: minmax(0, 1fr); }
+  .tracker-split > section + section {
+    padding: var(--tracker-padding) 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid var(--tracker-rule);
+  }
+  .tracker-actions > .meta { flex-basis: 100%; }
+}
