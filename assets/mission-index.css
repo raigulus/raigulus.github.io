@@ -1,0 +1,100 @@
+.mission-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.mission-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid var(--border2);
+  border-radius: 999px;
+}
+
+.mission-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mission-index-card {
+  padding: 16px;
+  border: 1px solid var(--border2);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.mission-index-card h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.content .mission-index-card ol {
+  margin: 0;
+  padding: 6px 12px 6px 32px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.mission-index-card li {
+  padding-block: 6px;
+  color: var(--text);
+}
+
+.mission-index-card li + li {
+  border-top: 1px solid var(--border);
+}
+
+.mission-index-card li::marker,
+.mission-unavailable {
+  color: var(--text-sub);
+}
+
+.mission-index-card a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--border2);
+  text-underline-offset: .2em;
+}
+
+.mission-index-card a:hover {
+  text-decoration-color: currentColor;
+}
+
+.mission-index-card a:focus-visible,
+.mission-jumps a:focus-visible {
+  outline: 2px solid var(--accent-outline);
+  outline-offset: 3px;
+}
+
+.mission-unavailable {
+  display: block;
+  font-size: .75rem;
+}
+
+.mission-name {
+  font-weight: 600;
+}
+
+.mission-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 3px;
+}
+
+.mission-variants a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding-inline: 7px;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  font-size: .79rem;
+}

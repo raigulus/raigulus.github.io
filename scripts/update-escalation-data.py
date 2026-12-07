@@ -647,6 +647,14 @@ def loot_mission_media(site_dir):
     campaign = media.get("warlords of new york")
     if campaign:
         media["wall street"] = {**campaign, "label": "Campaign recording"}
+    dcd_run = "/division-2/videos/dcd-headquarters-tier-4-escalation-with-bluescreen/"
+    if (site_dir / dcd_run.strip("/") / "index.html").is_file():
+        media["dcd headquarters"] = {
+            "url": dcd_run,
+            "image": "/assets/img/yt/o6EkKZIKrTc-hqdefault.jpg",
+            "label": "Watch Tier 4 run",
+            "build_url": "/division-2/build-maker/#eyJtIjoiUm95YWwgV29ya3MgTWFzayIsImMiOiJSb3lhbCBXb3JrcyBDaGVzdCIsImIiOiJMZW5nbW8gQmFja3BhY2siLCJnIjoiQ29udHJhY3RvcidzIEdsb3ZlcyIsImgiOiJMZW5nbW8gSG9sc3RlciIsImsiOiJGb3gncyBQcmF5ZXIiLCJ3MSI6IkJsdWVzY3JlZW4ifQ",
+        }
     return media
 
 
@@ -659,16 +667,21 @@ def render_loot_cards(missions, media, esc):
         image = guide.get("image")
         picture = f'<img src="{esc(image)}" alt="" width="320" height="180" decoding="async">' if image else ""
         icon = LOOT_SLOT_ICONS.get(loot.lower(), "backpack")
-        link = (
-            f'<a class="loot-card-link" href="{esc(guide["url"])}" aria-label="{esc(guide["label"] + " for " + mission)}">'
-            f'{esc(guide["label"])} <span aria-hidden="true">→</span></a>' if guide else ""
+        links = [(guide["url"], guide["label"])] if guide else []
+        if guide.get("build_url"):
+            links.append((guide["build_url"], "Open Bluescreen build"))
+        actions = " ".join(
+            f'<a class="loot-card-link" href="{esc(url)}" aria-label="{esc(label + " for " + mission)}">'
+            f'{esc(label)} <span aria-hidden="true">→</span></a>' for url, label in links
         )
+        if actions:
+            actions = f'<div class="loot-card-actions">{actions}</div>'
         cards.append(f"""          <li class="loot-mission-card">
             <div class="loot-card-art" aria-hidden="true">{picture}</div>
             <div class="loot-card-content">
               <h3>{esc(mission)}</h3>
               <p class="loot-card-target"><img src="/assets/img/build-maker/empty-{icon}.png" alt="" width="22" height="22">{esc(loot)}</p>
-              {link}
+              {actions}
             </div>
           </li>""")
     return "\n".join(cards) or '<li class="loot-board-empty">Waiting for the first source check.</li>'

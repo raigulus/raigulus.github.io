@@ -65,15 +65,22 @@
       target.append(targetIcon, loot);
       content.append(title, target);
       if (guide) {
-        const link = document.createElement("a");
-        link.className = "loot-card-link";
-        link.href = guide.url;
-        link.setAttribute("aria-label", guide.label + " for " + mission);
-        const arrow = document.createElement("span");
-        arrow.setAttribute("aria-hidden", "true");
-        arrow.textContent = "→";
-        link.append(guide.label, arrow);
-        content.append(link);
+        const actions = document.createElement("div");
+        actions.className = "loot-card-actions";
+        const links = [[guide.url, guide.label]];
+        if (guide.build_url) links.push([guide.build_url, "Open Bluescreen build"]);
+        links.forEach(function ([url, label]) {
+          const link = document.createElement("a");
+          link.className = "loot-card-link";
+          link.href = url;
+          link.setAttribute("aria-label", label + " for " + mission);
+          const arrow = document.createElement("span");
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "→";
+          link.append(label, " ", arrow);
+          actions.append(link);
+        });
+        content.append(actions);
       }
       card.append(art, content);
       return card;
