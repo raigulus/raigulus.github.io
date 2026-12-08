@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-08T06:05:19Z",
+  "generated_at": "2026-12-08T07:05:17Z",
   "stats": {
-    "total_guides": 538,
+    "total_guides": 539,
     "exotics": 79,
     "patches": 33
   },
@@ -21,7 +21,7 @@
       "summary": "GTA 3 Dead Skunk in the Trunk walkthrough on the original 2001 PC version, recorded in 4K with no commentary."
     },
     {
-      "title": "Roosevelt Island Tier 4: 123 Kills, 0 Prototype Drops |",
+      "title": "Roosevelt Island Tier 4: 123 Kills, 0 Prototype Drops",
       "url": "https://raigulus.github.io/division-2/videos/roosevelt-island-tier-4-123-kills-0-prototype-drop/",
       "youtube_url": "https://www.youtube.com/watch?v=T-Vo7tP92-s",
       "thumbnail": "/assets/img/yt/T-Vo7tP92-s-hqdefault.jpg",
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-08 06:05 UTC"
+    "last_checked": "2026-12-08 07:05 UTC"
   },
   "discord_members": 72,
   "next_reset_utc": "2026-12-08T08:00:00Z"
