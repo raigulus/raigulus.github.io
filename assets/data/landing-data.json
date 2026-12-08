@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-08T16:05:23Z",
+  "generated_at": "2026-12-08T17:05:26Z",
   "stats": {
-    "total_guides": 539,
+    "total_guides": 541,
     "exotics": 79,
     "patches": 33
   },
@@ -12,6 +12,24 @@
   },
   "latest_videos": [
     {
+      "title": "Spearfall Scout 2 Manhunt",
+      "url": "https://raigulus.github.io/division-2/videos/spearfall-scout-2-manhunt-all-3-objectives-walkthr/",
+      "youtube_url": "https://www.youtube.com/watch?v=L8LPDSvY3kY",
+      "thumbnail": "/assets/img/yt/L8LPDSvY3kY-hqdefault.jpg",
+      "published_date": "2026-12-08",
+      "cluster": "manhunt",
+      "summary": "Spearfall Scout 2 walkthrough for The Division 2 (Year 8 Season 4). Capture The Mast in West Potomac Park, intercept two Resource Convoys, and complete two…"
+    },
+    {
+      "title": "GTA 3 The Getaway Mission Walkthrough | 4K PC",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-the-getaway-mission-walkthrough-4k-pc/",
+      "youtube_url": "https://www.youtube.com/watch?v=qRfkeC8TTuI",
+      "thumbnail": "/assets/img/yt/qRfkeC8TTuI-hqdefault.jpg",
+      "published_date": "2026-12-08",
+      "cluster": "Grand Theft Auto",
+      "summary": "GTA 3 The Getaway mission walkthrough on the original 2001 PC version, recorded in 4K with no commentary."
+    },
+    {
       "title": "GTA 3 Dead Skunk in the Trunk Walkthrough | 4K PC",
       "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-dead-skunk-in-the-trunk-walkthrough-4k-pc/",
       "youtube_url": "https://www.youtube.com/watch?v=bg0fKzaqsyY",
@@ -19,24 +37,6 @@
       "published_date": "2026-12-07",
       "cluster": "Grand Theft Auto",
       "summary": "GTA 3 Dead Skunk in the Trunk walkthrough on the original 2001 PC version, recorded in 4K with no commentary."
-    },
-    {
-      "title": "Roosevelt Island Tier 4: 123 Kills, 0 Prototype Drops",
-      "url": "https://raigulus.github.io/division-2/videos/roosevelt-island-tier-4-123-kills-0-prototype-drop/",
-      "youtube_url": "https://www.youtube.com/watch?v=T-Vo7tP92-s",
-      "thumbnail": "/assets/img/yt/T-Vo7tP92-s-hqdefault.jpg",
-      "published_date": "2026-12-07",
-      "cluster": "escalation run",
-      "summary": "A casual solo Roosevelt Island Tier 4 Escalation run in The Division 2 with Pestilence, Apex Protocol, and two Guardian skills. No Hive. I finished with 123…"
-    },
-    {
-      "title": "GTA 3 Cipriani's Chauffeur Walkthrough | 4K PC, No",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-cipriani-s-chauffeur-walkthrough-4k-pc-no-co/",
-      "youtube_url": "https://www.youtube.com/watch?v=79wnWN5_pok",
-      "thumbnail": "/assets/img/yt/79wnWN5_pok-hqdefault.jpg",
-      "published_date": "2026-12-06",
-      "cluster": "Grand Theft Auto",
-      "summary": "Cipriani's Chauffeur mission walkthrough in the original GTA 3 (2001), recorded in 4K on PC with the DLSS 5 mod and no commentary."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-08 16:05 UTC"
+    "last_checked": "2026-12-08 17:05 UTC"
   },
   "discord_members": 72,
   "next_reset_utc": "2026-12-09T08:00:00Z"
