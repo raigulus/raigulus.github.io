@@ -2,11 +2,17 @@ name: Discover YouTube Uploads
 
 on:
   workflow_dispatch:
+    inputs:
+      video_ids:
+        description: "Optional public Raigulus video IDs to backfill, separated by spaces"
+        type: string
+        required: false
   schedule:
     - cron: "20 * * * *"
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: discover-youtube
@@ -28,7 +34,15 @@ jobs:
         run: pip install yt-dlp
 
       - name: Discover and add new uploads
-        run: python3 scripts/discover_youtube.py
+        env:
+          REQUESTED_VIDEO_IDS: ${{ inputs.video_ids }}
+        run: |
+          read -r -a ids <<< "$REQUESTED_VIDEO_IDS"
+          video_args=()
+          for id in "${ids[@]}"; do
+            video_args+=(--video="$id")
+          done
+          python3 scripts/discover_youtube.py "${video_args[@]}"
 
       # Runs after discovery so the freshly written pages reference their
       # thumbnails, and before the commit so the images land in the same push.
@@ -43,6 +57,10 @@ jobs:
         run: |
           python3 scripts/generate-landing-data.py --videos-only
           python3 scripts/build_live_stream_page.py
+          if ! git diff --quiet -- assets/data/videos.json; then
+            python3 scripts/build_search_index.py
+            python3 scripts/build_sitemap_all.py
+          fi
 
       - name: Verify thumbnail references (strict)
         run: python3 scripts/sync_youtube_thumbnails.py --verify-only
@@ -51,7 +69,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add assets/data/videos.json assets/img/yt/ division-2/videos/ division-2/index.html grand-theft-auto/ live-stream/ index.html sitemap.txt sitemap.xml feed.xml
+          git add assets/data/videos.json assets/data/search-index.json assets/img/yt/ division-2/videos/ division-2/index.html grand-theft-auto/ live-stream/ index.html sitemap.txt sitemap.xml sitemap-all.xml feed.xml
           if git diff --cached --quiet; then
             echo "No new videos."
             exit 0
@@ -61,6 +79,7 @@ jobs:
           git commit -m "content: auto-add youtube uploads"
           for attempt in 1 2 3; do
             if git push; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
               exit 0
             fi
             if [ "$attempt" = 3 ]; then

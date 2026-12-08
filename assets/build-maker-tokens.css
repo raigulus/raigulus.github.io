@@ -799,3 +799,23 @@
   .bm-workbench #bm-gear-slots :is(.bm-gsvg, .bm-gimg) { width: 25px; }
   .bm-slot-config summary { min-height: 34px; padding-block: 6px; }
 }
+
+.bm-workbench .bm-discord-share {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--bm-rule);
+  border-radius: 6px;
+  color: var(--rg-text-primary);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.bm-workbench .bm-discord-share:is(:hover, :focus-visible) {
+  background: var(--bm-panel-raised);
+}
+
+@media (max-width: 600px) {
+  .bm-workbench .bm-discord-share { min-height: 40px; }
+}

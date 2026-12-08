@@ -7,6 +7,7 @@ new_videos.json spec -> scripts/add_videos.py -> site pages + sitemaps.
 No secrets needed (public RSS + public video metadata).
 """
 
+import argparse
 import json
 import re
 import subprocess
@@ -31,7 +32,9 @@ STOPWORDS = {
 
 PVP_KEYWORDS = ("conflict", "pvp", "skirmish", "dark zone", "rogue", "clan war", "1v1")
 ESCALATION_KEYWORDS = ("escalation", "tier 10", "summit", "countdown", "legendary", "walkthrough", "solo cleared", "speedrun")
-GTA_KEYWORDS = ("gta 3", "gta iii", "gta 6", "grand theft auto", "liberty city", "gta v", "gta 5")
+GTA_TITLE = re.compile(r"\b(?:gta\s*(?:iii|iv|v|vi|[3-6])|grand theft auto|liberty city)\b", re.I)
+DIVISION_TITLE = re.compile(r"\b(?:the\s+)?division\s*2\b|\btd2\b", re.I)
+VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}\Z")
 RESTREAM_BOILERPLATE = re.compile(
     r"(?i)^\s*made with restream\.\s*livestream on 30\+ platforms at once via https?://restream\.io\s*"
 )
@@ -70,10 +73,12 @@ def detect_game(title, description=""):
     GTA uploads share words like 'mission' and 'walkthrough' with Division 2,
     so game detection must run before the activity keyword rules.
     """
-    text = f"{title or ''} {description or ''}".lower()
-    if any(k in text for k in GTA_KEYWORDS):
+    title = title or ""
+    if GTA_TITLE.search(title):
         return "gta"
-    return "division-2"
+    if DIVISION_TITLE.search(title):
+        return "division-2"
+    return "gta" if GTA_TITLE.search(description or "") else "division-2"
 
 
 def classify(title, description="", metadata=None):
@@ -86,7 +91,7 @@ def classify(title, description="", metadata=None):
         return ("manhunt", "manhunt")
     if any(k in t for k in PVP_KEYWORDS):
         return ("pvp/archive clip", "pvp")
-    if any(k in t for k in ESCALATION_KEYWORDS):
+    if any(k in t for k in ESCALATION_KEYWORDS) or re.search(r"\btier\s+[1-9]\d*\b", t):
         return ("escalation run", "escalation")
     # Fallback only: description must never override a title match above.
     d = (description or "").lower()
@@ -110,8 +115,10 @@ def site_title(title):
     t = re.sub(r"\s+", " ", title).strip()
     if len(t) <= 60:
         return t
-    cut = t[:57].rsplit(" ", 1)[0]
-    return cut[:57]
+    main = re.split(r"\s+[|–—]\s+", t, maxsplit=1)[0].strip()
+    if len(main) <= 60:
+        return main
+    return t[:60].rsplit(" ", 1)[0].rstrip("|–—:,- ")
 
 
 def tags_for(title, cluster):
@@ -166,6 +173,47 @@ def fetch_rss(max_attempts=3):
     return [i for i in items if i["video_id"]]
 
 
+def fetch_public_video(video_id):
+    """Read public watch metadata and verify ownership before a manual backfill."""
+    if not VIDEO_ID.fullmatch(video_id):
+        raise ValueError(f"Invalid YouTube video ID: {video_id!r}")
+    request = urllib.request.Request(
+        f"https://www.youtube.com/watch?v={video_id}",
+        headers={"User-Agent": "Mozilla/5.0"},
+    )
+    with urllib.request.urlopen(request, timeout=15) as response:
+        page = response.read().decode("utf-8")
+    match = re.search(r"ytInitialPlayerResponse\s*=\s*", page)
+    if not match:
+        raise ValueError(f"YouTube player metadata unavailable for {video_id}")
+    player, _ = json.JSONDecoder().raw_decode(page[match.end():])
+    video = player.get("videoDetails", {})
+    metadata = player.get("microformat", {}).get("playerMicroformatRenderer", {})
+    broadcast = metadata.get("liveBroadcastDetails", {})
+    if (video.get("videoId") != video_id or video.get("channelId") != CHANNEL_ID
+            or video.get("isPrivate") is not False or metadata.get("isUnlisted") is not False
+            or player.get("playabilityStatus", {}).get("status") != "OK"):
+        raise ValueError(f"{video_id} is not a playable public Raigulus upload")
+    published = metadata.get("publishDate", "")[:10]
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", published):
+        raise ValueError(f"Publication date unavailable for {video_id}")
+    live_status = (
+        "is_live" if broadcast.get("isLiveNow")
+        else "was_live" if broadcast.get("endTimestamp")
+        else "is_upcoming" if broadcast and broadcast.get("startTimestamp")
+        else "not_live"
+    )
+    description = video.get("shortDescription", "")
+    return {
+        "video_id": video_id, "title": video["title"], "published": published,
+        "description": description,
+        "metadata": {
+            "title": video["title"], "duration": int(video.get("lengthSeconds") or 0),
+            "description": description, "live_status": live_status,
+        },
+    }
+
+
 def fetch_meta(video_id):
     url = f"https://www.youtube.com/watch?v={video_id}"
     commands = [
@@ -194,6 +242,10 @@ def fetch_meta(video_id):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--video", action="append", default=[], metavar="VIDEO_ID",
+                        help="Backfill a specific public upload owned by the channel. Repeat as needed.")
+    options = parser.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
     except (AttributeError, ValueError):
@@ -205,13 +257,17 @@ def main():
         m = re.search(r"v=([A-Za-z0-9_-]{6,})", url) or re.search(r"/shorts/([A-Za-z0-9_-]{6,})", url)
         if m:
             known.add(m.group(1))
-    fresh = [i for i in fetch_rss() if i["video_id"] not in known]
+    if options.video:
+        incoming = [fetch_public_video(video_id) for video_id in dict.fromkeys(options.video) if video_id not in known]
+    else:
+        incoming = fetch_rss()
+    fresh = [i for i in incoming if i["video_id"] not in known]
     print(f"RSS videos checked, {len(fresh)} new")
     if not fresh:
         return 0
     from datetime import date, timedelta
     cutoff = (date.today() - timedelta(days=MAX_AGE_DAYS)).isoformat()
-    fresh = [i for i in fresh if (i.get("published") or "") >= cutoff]
+    fresh = [i for i in fresh if options.video or (i.get("published") or "") >= cutoff]
     print(f"{len(fresh)} within {MAX_AGE_DAYS}d window")
     if not fresh:
         return 0
@@ -224,7 +280,7 @@ def main():
         if video_id == status.get("video_id"):
             print(f"{video_id} is currently live; waiting for the archived replay.")
             continue
-        meta = fetch_meta(video_id)
+        meta = item.get("metadata") or fetch_meta(video_id)
         if meta and meta.get("live_status") in {"is_live", "is_upcoming", "post_live"}:
             print("Live or still processing; waiting for the archived replay.")
             continue
@@ -267,8 +323,10 @@ def main():
         spec_path = f.name
     for s in specs:
         print(f"NEW: {s['title']} [{s['cluster']}]")
-    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "add_videos.py"), spec_path])
-    return r.returncode
+    try:
+        return subprocess.run([sys.executable, str(ROOT / "scripts" / "add_videos.py"), spec_path]).returncode
+    finally:
+        Path(spec_path).unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

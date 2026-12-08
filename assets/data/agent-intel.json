@@ -1,31 +1,36 @@
 {
   "version": 1,
-  "updated": "2026-07-29",
+  "updated": "2026-12-08",
   "targets": [
     {
       "id": "aaron-keener",
       "name": "Aaron Keener",
-      "aliases": ["Keener"],
+      "aliases": [
+        "Keener"
+      ],
       "alignment": "Rogue",
       "faction": "Rogue Cell",
       "factionFamily": "Rogue network",
-      "theatre": "NYC — Lower Manhattan",
+      "theatre": "NYC — Liberty Island",
       "theatreRegion": "NYC",
       "content": "Warlords of New York",
       "contentFamily": "Expansion campaign",
-      "role": "Warlord",
+      "role": "Main antagonist",
       "roleFamily": "Major target",
       "firstSeen": 2016,
-      "brief": "The rogue agent at the centre of the Lower Manhattan campaign.",
-      "watchUrl": "https://www.youtube.com/watch?v=X44El3fWQJk"
+      "brief": "First seen in The Division. He returns as the main target of Warlords of New York, with the final confrontation on Liberty Island.",
+      "watchUrl": "https://www.youtube.com/watch?v=X44El3fWQJk",
+      "sourceUrl": "/lore/people/aaron-keener/"
     },
     {
       "id": "james-dragov",
       "name": "James Dragov",
-      "aliases": ["Dragov"],
+      "aliases": [
+        "Dragov"
+      ],
       "alignment": "Rogue",
-      "faction": "Rogue Cell",
-      "factionFamily": "Rogue network",
+      "faction": "Rikers",
+      "factionFamily": "Rikers",
       "theatre": "NYC — Financial District",
       "theatreRegion": "NYC",
       "content": "Warlords of New York",
@@ -33,16 +38,19 @@
       "role": "Warlord",
       "roleFamily": "Major target",
       "firstSeen": 2020,
-      "brief": "A former Wall Street enforcer turned rogue Warlord in Lower Manhattan.",
-      "watchUrl": "https://www.youtube.com/watch?v=X44El3fWQJk"
+      "brief": "A rogue agent who leads the Rikers from Wall Street in Warlords of New York.",
+      "watchUrl": "https://www.youtube.com/watch?v=X44El3fWQJk",
+      "sourceUrl": "/lore/people/james-dragov/"
     },
     {
       "id": "vivian-conley",
       "name": "Vivian Conley",
-      "aliases": ["Conley"],
+      "aliases": [
+        "Conley"
+      ],
       "alignment": "Rogue",
-      "faction": "Rogue Cell",
-      "factionFamily": "Rogue network",
+      "faction": "Cleaners",
+      "factionFamily": "Cleaners",
       "theatre": "NYC — Two Bridges",
       "theatreRegion": "NYC",
       "content": "Warlords of New York",
@@ -50,13 +58,17 @@
       "role": "Warlord",
       "roleFamily": "Major target",
       "firstSeen": 2020,
-      "brief": "The rogue Warlord operating from the contaminated Two Bridges district.",
-      "watchUrl": "https://www.youtube.com/watch?v=X44El3fWQJk"
+      "brief": "A rogue agent who leads the Cleaners from the stranded tanker in Warlords of New York.",
+      "watchUrl": "https://www.youtube.com/watch?v=X44El3fWQJk",
+      "sourceUrl": "/lore/people/vivian-conley/"
     },
     {
       "id": "theo-parnell",
       "name": "Theo Parnell",
-      "aliases": ["Parnell", "Theo"],
+      "aliases": [
+        "Parnell",
+        "Theo"
+      ],
       "alignment": "Rogue",
       "faction": "Rogue Cell",
       "factionFamily": "Rogue network",
@@ -68,12 +80,15 @@
       "roleFamily": "Major target",
       "firstSeen": 2020,
       "brief": "A rogue Warlord whose operations rely on deception, systems access and decoys.",
-      "watchUrl": "https://www.youtube.com/watch?v=X44El3fWQJk"
+      "watchUrl": "https://www.youtube.com/watch?v=X44El3fWQJk",
+      "sourceUrl": "/lore/people/theo-parnell/"
     },
     {
       "id": "javier-kajika",
       "name": "Javier Kajika",
-      "aliases": ["Kajika"],
+      "aliases": [
+        "Kajika"
+      ],
       "alignment": "Rogue",
       "faction": "Rogue Cell",
       "factionFamily": "Rogue network",
@@ -85,46 +100,54 @@
       "roleFamily": "Major target",
       "firstSeen": 2020,
       "brief": "The rogue Warlord holding Battery Park through close-range intimidation.",
-      "watchUrl": "https://www.youtube.com/watch?v=X44El3fWQJk"
+      "watchUrl": "https://www.youtube.com/watch?v=X44El3fWQJk",
+      "sourceUrl": "/lore/people/javier-kajika/"
     },
     {
       "id": "hornet",
       "name": "Hornet",
-      "aliases": ["Brandon Ward"],
+      "aliases": [
+        "Brandon Ward"
+      ],
       "alignment": "Rogue",
       "faction": "Rogue Cell",
       "factionFamily": "Rogue network",
-      "theatre": "NYC — Liberty Island",
-      "theatreRegion": "NYC",
-      "content": "Season 1 Manhunt",
+      "theatre": "Washington, D.C. — Tidal Basin",
+      "theatreRegion": "Washington, D.C.",
+      "content": "Season 2: Keener’s Legacy",
       "contentFamily": "Seasonal manhunt",
-      "role": "Manhunt Target",
+      "role": "Prime Target",
       "roleFamily": "Major target",
       "firstSeen": 2016,
-      "brief": "A rogue agent who returned as the first seasonal Manhunt target in The Division 2.",
-      "watchUrl": "https://www.youtube.com/@raigulus"
+      "brief": "Carter “Hornet” Leroux first appeared at the Russian Consulate in The Division. He returned as the Season 2 Prime Target at Tidal Basin.",
+      "sourceUrl": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/4mxY9uY7vD99dLQ0Hj4pGl"
     },
     {
       "id": "emeline-shaw",
       "name": "Emeline Shaw",
-      "aliases": ["Shaw"],
+      "aliases": [
+        "Shaw"
+      ],
       "alignment": "Hostile",
       "faction": "Outcasts",
       "factionFamily": "Washington faction",
-      "theatre": "Washington, D.C. — Roosevelt Island",
+      "theatre": "Washington, D.C. — Manning National Zoo",
       "theatreRegion": "Washington, D.C.",
-      "content": "Base Campaign",
-      "contentFamily": "Base campaign",
-      "role": "Stronghold Target",
+      "content": "Episode 1: D.C. Outskirts",
+      "contentFamily": "Episode mission",
+      "role": "Mission Target",
       "roleFamily": "Major target",
       "firstSeen": 2019,
-      "brief": "The Outcasts leader encountered at the Roosevelt Island stronghold.",
-      "watchUrl": "https://www.youtube.com/@raigulus"
+      "brief": "The Outcasts leader escaped Roosevelt Island and was confronted at Manning National Zoo.",
+      "guideUrl": "/lore/missions/manning-national-zoo/",
+      "sourceUrl": "/lore/people/emeline-shaw/"
     },
     {
       "id": "antwon-ridgeway",
       "name": "Antwon Ridgeway",
-      "aliases": ["Ridgeway"],
+      "aliases": [
+        "Ridgeway"
+      ],
       "alignment": "Hostile",
       "faction": "True Sons",
       "factionFamily": "Washington faction",
@@ -136,12 +159,14 @@
       "roleFamily": "Major target",
       "firstSeen": 2019,
       "brief": "The True Sons commander entrenched at the Capitol Building.",
-      "watchUrl": "https://www.youtube.com/@raigulus"
+      "sourceUrl": "https://thedivision.fandom.com/wiki/Antwon_Ridgeway"
     },
     {
       "id": "wyvern",
       "name": "Wyvern",
-      "aliases": ["Taryn"],
+      "aliases": [
+        "Taryn"
+      ],
       "alignment": "Hostile",
       "faction": "Black Tusk",
       "factionFamily": "Black Tusk",
@@ -152,13 +177,15 @@
       "role": "Stronghold Target",
       "roleFamily": "Major target",
       "firstSeen": 2019,
-      "brief": "The Black Tusk commander leading the assault at Tidal Basin.",
-      "watchUrl": "https://www.youtube.com/@raigulus"
+      "brief": "The Black Tusk commander you fight at the end of Tidal Basin.",
+      "sourceUrl": "/lore/people/wyvern-extremis-malis/"
     },
     {
       "id": "coyote",
       "name": "Coyote",
-      "aliases": ["Coyote Hyena"],
+      "aliases": [
+        "Coyote Hyena"
+      ],
       "alignment": "Hostile",
       "faction": "Hyenas",
       "factionFamily": "Washington faction",
@@ -169,47 +196,55 @@
       "role": "Mission Target",
       "roleFamily": "Mission target",
       "firstSeen": 2019,
-      "brief": "The Hyenas leader encountered during the Jefferson Trade Center mission.",
-      "watchUrl": "https://www.youtube.com/@raigulus"
+      "brief": "The named Hyena boss at the end of Jefferson Trade Center.",
+      "guideUrl": "/division-2/videos/the-division-2-jefferson-trade-center-walkthrough-no-commentary/",
+      "sourceUrl": "https://thedivision.fandom.com/wiki/Jefferson_Trade_Center"
     },
     {
       "id": "puck",
       "name": "Puck",
-      "aliases": ["Puck Hyena"],
+      "aliases": [
+        "Puck Hyena"
+      ],
       "alignment": "Hostile",
-      "faction": "Hyenas",
-      "factionFamily": "Washington faction",
+      "faction": "Black Tusk",
+      "factionFamily": "Black Tusk",
       "theatre": "Washington, D.C. — Grand Washington Hotel",
       "theatreRegion": "Washington, D.C.",
-      "content": "Base Campaign",
-      "contentFamily": "Base campaign",
+      "content": "Invaded mission",
+      "contentFamily": "Invasion",
       "role": "Mission Target",
       "roleFamily": "Mission target",
       "firstSeen": 2019,
-      "brief": "A Hyenas leader controlling the Grand Washington Hotel operation.",
-      "watchUrl": "https://www.youtube.com/@raigulus"
+      "brief": "Phaedra “Puck” Lao is a Black Tusk boss in the invaded Grand Washington Hotel.",
+      "guideUrl": "/division-2/videos/the-division-2-grand-washington-hotel-invaded-walkthrough-no-commentary/",
+      "sourceUrl": "https://www.pcgamesn.com/the-division-2/nemesis-exotic-sniper-how-to-get"
     },
     {
       "id": "dime",
       "name": "Dime",
-      "aliases": ["Dime Hyena"],
+      "aliases": [
+        "Dime Hyena"
+      ],
       "alignment": "Hostile",
       "faction": "Hyenas",
       "factionFamily": "Washington faction",
-      "theatre": "Washington, D.C. — Bank Headquarters",
+      "theatre": "Washington, D.C. — District Union Arena",
       "theatreRegion": "Washington, D.C.",
       "content": "Base Campaign",
       "contentFamily": "Base campaign",
-      "role": "Mission Target",
+      "role": "Stronghold Target",
       "roleFamily": "Mission target",
       "firstSeen": 2019,
-      "brief": "One half of the Hyenas command pair at Bank Headquarters.",
-      "watchUrl": "https://www.youtube.com/@raigulus"
+      "brief": "A named Hyena boss fought in the District Union Arena stronghold.",
+      "sourceUrl": "https://thedivision.fandom.com/wiki/District_Union_Arena"
     },
     {
       "id": "roach",
       "name": "Roach",
-      "aliases": ["Roach Hyena"],
+      "aliases": [
+        "Roach Hyena"
+      ],
       "alignment": "Hostile",
       "faction": "Hyenas",
       "factionFamily": "Washington faction",
@@ -220,13 +255,16 @@
       "role": "Mission Target",
       "roleFamily": "Mission target",
       "firstSeen": 2019,
-      "brief": "One half of the Hyenas command pair at Bank Headquarters.",
-      "watchUrl": "https://www.youtube.com/@raigulus"
+      "brief": "The final Hyena boss at Bank Headquarters. Rebound is the earlier encounter.",
+      "guideUrl": "/division-2/videos/the-division-2-bank-headquarters-walkthrough-no-commentary/",
+      "sourceUrl": "https://thedivision.fandom.com/wiki/Bank_Headquarters"
     },
     {
       "id": "colonel-morozova",
       "name": "Colonel Morozova",
-      "aliases": ["Morozova"],
+      "aliases": [
+        "Morozova"
+      ],
       "alignment": "Hostile",
       "faction": "True Sons",
       "factionFamily": "Washington faction",
@@ -238,41 +276,47 @@
       "roleFamily": "Major target",
       "firstSeen": 2020,
       "brief": "The True Sons commander at the climax of Operation Iron Horse.",
-      "watchUrl": "https://www.youtube.com/@raigulus"
+      "guideUrl": "/division-2/incursions-raids/",
+      "sourceUrl": "https://thedivision.fandom.com/wiki/Morozova"
     },
     {
       "id": "bardon-schaeffer",
       "name": "Bardon Schaeffer",
-      "aliases": ["Schaeffer"],
+      "aliases": [
+        "Schaeffer"
+      ],
       "alignment": "Hostile",
       "faction": "Black Tusk",
       "factionFamily": "Black Tusk",
       "theatre": "NYC — Coney Island",
       "theatreRegion": "NYC",
-      "content": "Season 3 Manhunt",
+      "content": "Season 3: Concealed Agenda",
       "contentFamily": "Seasonal manhunt",
-      "role": "Manhunt Target",
+      "role": "Prime Target",
       "roleFamily": "Major target",
       "firstSeen": 2019,
-      "brief": "The Black Tusk commander pursued during the Season 3 Manhunt.",
-      "watchUrl": "https://www.youtube.com/@raigulus"
+      "brief": "A Black Tusk commander in The Division 2. He became the Prime Target of Season 3, fought on Coney Island.",
+      "sourceUrl": "https://www.ubisoft.com/en-gb/game/the-division/news-updates/2behDV9JAUNWBcVaEg7E5o/season-3-concealed-agenda-is-live"
     },
     {
       "id": "galveston",
       "name": "Galveston",
-      "aliases": ["Galveston Black Tusk"],
+      "aliases": [
+        "Galveston Black Tusk"
+      ],
       "alignment": "Hostile",
       "faction": "Black Tusk",
       "factionFamily": "Black Tusk",
-      "theatre": "Washington, D.C. — DARPA Labs",
+      "theatre": "Washington, D.C. — Camp White Oak",
       "theatreRegion": "Washington, D.C.",
-      "content": "The Pentagon",
-      "contentFamily": "Year 1 campaign",
+      "content": "Episode 1: D.C. Outskirts",
+      "contentFamily": "Episode mission",
       "role": "Mission Target",
       "roleFamily": "Mission target",
       "firstSeen": 2019,
-      "brief": "A Black Tusk commander encountered in the Pentagon campaign at DARPA Labs.",
-      "watchUrl": "https://www.youtube.com/@raigulus"
+      "brief": "The Black Tusk boss at Camp White Oak, where the agents try to stop President Ellis’s extraction.",
+      "guideUrl": "/lore/missions/camp-white-oak/",
+      "sourceUrl": "https://primagames.com/tips/the-division-2-all-exotic-weapons-and-gear-list"
     }
   ]
 }

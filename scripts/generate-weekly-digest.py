@@ -5,7 +5,7 @@ Reads ONLY local snapshots (no new external fetches):
   - assets/data/escalation-target-loot.json (loot rotation + vendor caches)
   - assets/data/division-2-status.json (server state)
   - assets/data/division-2-maintenance.json (latest Steam notice, if any)
-Manhunt week is date math from the Y8S3 season start (no fetch).
+Historical Red Horizon digests keep their original weekly numbering.
 
 Staleness guards: if the loot snapshot is not from this Tuesday or its
 status is not ok, the page says so instead of presenting stale loot.
@@ -25,9 +25,9 @@ from sync_site_header import search_overlay, site_header
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://raigulus.github.io"
-SEASON_LABEL = "Y8S3 Red Horizon"
-SEASON_START = date(2026, 8, 27)  # Thursday season launch
-FIRST_TUESDAY = date(2026, 9, 1)  # weekly scout cadence anchors on Tuesdays
+RED_HORIZON_FIRST_TUESDAY = date(2026, 9, 1)
+SPEARFALL_START = date(2026, 11, 26)  # Ubisoft's season launch
+SPEARFALL_NOTES = "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3PTrbamgqs4rzoxSJ3bKQd/the-division-2-spearfall"
 
 
 def analytics_block():
@@ -233,7 +233,13 @@ def main():
         today = datetime.strptime(sys.argv[1], "%Y-%m-%d").date()
     tue = tuesday_of(today)
     mon = tue + timedelta(days=6)
-    week_n = max(1, (tue - FIRST_TUESDAY).days // 7 + 2)
+    if tue >= SPEARFALL_START:
+        manhunt = "Y8S4 Spearfall manhunt"
+        manhunt_note = f'<a href="{SPEARFALL_NOTES}">Y8S4 Spearfall</a> · <a href="/division-2/manhunts/">Manhunt guides</a>'
+    else:
+        week_n = max(1, (tue - RED_HORIZON_FIRST_TUESDAY).days // 7 + 2)
+        manhunt = f"Y8S3 Red Horizon manhunt week {week_n}"
+        manhunt_note = f"Manhunt week {week_n}"
     slug = tue.isoformat()
     day_label = f"{fmt_day(tue)} – {mon.strftime('%b %d, %Y')}"
     short_label = f"{fmt_day(tue)}"
@@ -266,7 +272,7 @@ def main():
             "<p>This week's snapshot is still being verified — check "
             "<a href=\"/division-2/loot/\">today's targeted loot hub</a> for the live data.</p>"
         )
-    if caches:
+    if fresh and caches:
         cache_rows = "".join(
             "<tr><th>" + esc(c.get("type", "?")) + "</th><td>" + esc(c.get("item", "?")) + "</td></tr>\n"
             for c in caches
@@ -293,10 +299,10 @@ def main():
             "read the full post</a>.</p>"
         )
 
-    title = f"This Week in Division 2 ({short_label}): Loot & Reset [2026]"
+    title = f"This Week in Division 2 ({short_label}): Loot & Reset [{tue.year}]"
     desc = (
         f"What resets in The Division 2 this week ({day_label}): targeted loot rotation, "
-        f"vendor caches, {SEASON_LABEL} manhunt week {week_n}."
+        f"vendor caches, {manhunt}."
     )
     url = f"{BASE_URL}/division-2/this-week/{slug}/"
 
@@ -356,10 +362,10 @@ def main():
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/division-2/">The Division 2</a> / <a href="/division-2/this-week/">This Week</a></nav>
         <p class="eyebrow">The Division 2 / This Week</p>
         <h1>This Week in The Division 2: {esc(day_label)}</h1>
-        <p>Loot rotation, vendor caches, {esc(SEASON_LABEL)} manhunt week {week_n}, server state and maintenance notes for the week of {esc(day_label)}. Updated automatically every Tuesday.</p>
-        <p class="meta">Week of <time datetime="{slug}">{esc(day_label)}</time> · Manhunt week {week_n}</p>
+        <p>Loot rotation, vendor caches, {esc(manhunt)}, server state and maintenance notes for the week of {esc(day_label)}. Updated automatically every Tuesday.</p>
+        <p class="meta">Week of <time datetime="{slug}">{esc(day_label)}</time> · {manhunt_note}</p>
         {loot_block}
-        {cache_block}
+{cache_block}
         {server_block}
         <h2>Related Guide Hubs</h2>
         <div class="grid">
@@ -423,7 +429,7 @@ def main():
         xml = xml.replace("</urlset>", entry + "</urlset>", 1) if "</urlset>" in xml else xml + entry
         xml_path.write_text(xml, encoding="utf-8")
     write_archive_index()
-    print(f"DONE week {slug} (manhunt week {week_n}, loot fresh: {fresh})")
+    print(f"DONE week {slug} ({manhunt}, loot fresh: {fresh})")
     return 0
 
 

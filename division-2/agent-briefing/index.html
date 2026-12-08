@@ -28,11 +28,11 @@
   <noscript><link rel="stylesheet" href="/assets/styles-deferred.css"></noscript>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/agent-briefing.css">
+  <link rel="stylesheet" href="/assets/agent-briefing.css?v=2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","SoftwareApplication"],"name":"Agent Briefing: Division 2 Daily Target Dossier","url":"https://raigulus.github.io/division-2/agent-briefing/","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A daily target-dossier deduction game for The Division 2 players.","publisher":{"@type":"Organization","name":"Raigulus","url":"https://raigulus.github.io/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Agent Briefing?","acceptedAnswer":{"@type":"Answer","text":"Agent Briefing is an unofficial daily knowledge game where players identify a curated The Division 2 target using dossier clues."}},{"@type":"Question","name":"When does the daily dossier reset?","acceptedAnswer":{"@type":"Answer","text":"The daily dossier resets at 00:00 UTC. Every player receives the same target for that date."}},{"@type":"Question","name":"What do the clue colours mean?","acceptedAnswer":{"@type":"Answer","text":"Orange means an exact match, blue means a related clue, and red means the guessed dossier does not match that field."}}]}</script>
     <script src="/assets/analytics-consent.js" defer></script>
-  <script src="/assets/agent-briefing.js" defer></script>
+  <script src="/assets/agent-briefing.js?v=2" defer></script>
   <script src="/assets/site.js" defer></script>
 </head>
 <body class="briefing-page">
@@ -94,22 +94,19 @@
     <p class="briefing-breadcrumbs"><a href="/division-2/">Division 2</a> <span>/</span> Agent Briefing</p>
     <section class="briefing-hero" aria-labelledby="briefing-title">
       <div class="briefing-hero-copy">
-        <p class="briefing-kicker">Raigulus / Daily knowledge game</p>
+        <p class="briefing-kicker">The Division 2 / Daily lore game</p>
         <h1 id="briefing-title">Agent Briefing</h1>
-        <p>The Division 2 Daily Target Dossier. Identify today&rsquo;s target from the dossier trail: alignment, faction, theatre, content, role and first appearance.</p>
+        <p>Guess the same Division target as everyone else. Each guess tells you what matches and whether the target appeared earlier or later.</p>
       </div>
-      <aside class="briefing-stamp" aria-label="Daily dossier status">
-        <span>Secure channel // active</span>
-        <strong>One target. One dossier. Every day.</strong>
+      <div class="briefing-stamp">
         <time id="briefing-date" datetime="">Loading date…</time>
-      </aside>
+      </div>
     </section>
 
     <section class="briefing-game" aria-labelledby="daily-dossier-title">
       <div class="briefing-game-top">
         <div>
           <h2 id="daily-dossier-title">Daily target dossier</h2>
-          <p>Search a name, inspect the response grid, then narrow the field. Today&rsquo;s dossier is the same for every player.</p>
         </div>
         <div class="briefing-status" id="briefing-status" aria-live="polite">Attempts <strong>0</strong></div>
       </div>
@@ -123,9 +120,9 @@
       </div>
 
       <div class="briefing-board" tabindex="0" aria-label="Daily target comparison board">
-        <table>
-          <thead>
-            <tr>
+        <table role="table">
+          <thead role="rowgroup">
+            <tr role="row">
               <th scope="col">Target</th>
               <th scope="col">Alignment</th>
               <th scope="col">Faction</th>
@@ -135,15 +132,15 @@
               <th scope="col">First seen</th>
             </tr>
           </thead>
-          <tbody id="briefing-rows"></tbody>
+          <tbody id="briefing-rows" role="rowgroup"></tbody>
         </table>
-        <div class="briefing-empty" id="briefing-empty">No field result yet. Start with any target in the dossier index.</div>
+        <div class="briefing-empty" id="briefing-empty">Start by typing a name or callsign. Your first guess will appear here.</div>
       </div>
 
       <div class="briefing-legend" aria-label="Clue legend">
-        <span><i class="match"></i> Exact match</span>
-        <span><i class="near"></i> Related clue</span>
-        <span><i></i> No match</span>
+        <span><b class="match" aria-hidden="true">✓</b> Exact match</span>
+        <span><b class="near" aria-hidden="true">≈</b> Related clue</span>
+        <span><b aria-hidden="true">–</b> No match</span>
         <span>↑ / ↓ First appearance is later / earlier</span>
       </div>
 
@@ -155,7 +152,8 @@
         </div>
         <div class="briefing-actions">
           <button type="button" id="briefing-share">Share result</button>
-          <a id="briefing-watch" href="https://www.youtube.com/@raigulus" target="_blank" rel="noopener">Watch related run</a>
+          <a id="briefing-source" hidden>Read the source</a>
+          <a id="briefing-watch" hidden>Related walkthrough</a>
         </div>
       </div>
     </section>
@@ -164,9 +162,9 @@
       <article class="briefing-panel">
         <h2>How to read a dossier</h2>
         <ul>
-          <li><strong>Orange</strong> is an exact field match.</li>
-          <li><strong>Blue</strong> means the clue is related, such as the same city or content family.</li>
-          <li><strong>Red</strong> rules out that field. The first-seen arrow points toward the target&rsquo;s earlier or later debut.</li>
+          <li><strong>Faction, location and content</strong> describe the featured encounter. Some targets change sides across their story.</li>
+          <li><strong>First seen</strong> is the earliest documented appearance in the games, including the original Division.</li>
+          <li><strong>Related</strong> means a shared group, such as the same city or type of mission.</li>
         </ul>
       </article>
       <article class="briefing-panel">

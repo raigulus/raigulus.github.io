@@ -21,13 +21,15 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate weekly digest
-        run: python3 scripts/generate-weekly-digest.py
+        run: |
+          python3 scripts/generate-weekly-digest.py
+          python3 scripts/build_sitemap_all.py
 
       - name: Commit changes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add division-2/this-week sitemap.txt sitemap.xml
+          git add division-2/this-week sitemap.txt sitemap.xml sitemap-all.xml
           if git diff --cached --quiet; then
             echo "No digest changes."
             exit 0
