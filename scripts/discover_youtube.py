@@ -16,7 +16,10 @@ import tempfile
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import date, timedelta
 from pathlib import Path
+
+from add_videos import BASE_URL, dump_json, update_video_details
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANNEL_ID = "UCaerb1JjASS-QwHO9E48fCA"
@@ -214,6 +217,60 @@ def fetch_public_video(video_id):
     }
 
 
+def description_chapters(description, duration):
+    """Read creator-written chapter blocks from the YouTube description."""
+    chapters = []
+    for line in description.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        match = re.fullmatch(r"((?:\d+:)?\d{1,3}:[0-5]\d)\s+(?:[-–—]\s+)?(.+)", line)
+        if match:
+            timestamp, title = match.groups()
+            parts = [int(part) for part in timestamp.split(":")]
+            if len(parts) == 2 or parts[1] < 60:
+                start = sum(part * 60**i for i, part in enumerate(reversed(parts)))
+                if start == 0 and len(chapters) < 3:
+                    chapters = []
+                next_start = chapters[-1]["start_time"] + 10 if chapters else 0
+                if (start >= next_start if chapters else start == 0) and (
+                    not duration or start <= duration - 10
+                ):
+                    chapters.append({"start_time": start, "title": title})
+                    continue
+        if len(chapters) >= 3:
+            return chapters
+        chapters = []
+    return chapters if len(chapters) >= 3 else []
+
+
+def refresh_known_video(record, item):
+    page_path = ROOT / record["url"].removeprefix(BASE_URL).strip("/") / "index.html"
+    if not page_path.is_file():
+        return
+    page = page_path.read_text(encoding="utf-8")
+    if "<tr><th>Duration</th><td>" not in page:
+        return
+    meta = item.get("metadata", {})
+    if meta.get("live_status") in {"is_live", "is_upcoming", "post_live"}:
+        return
+    duration = int(meta.get("duration") or 0)
+    chapters = description_chapters(item["description"], duration)
+    # RSS can omit description data. Preserve existing chapters on fallback.
+    updated = update_video_details(page, record, duration, chapters if meta or chapters else None)
+    if updated != page:
+        page_path.write_text(updated, encoding="utf-8")
+        print(f"REFRESH: {record['title']}")
+
+
+def public_metadata(video_id):
+    try:
+        return fetch_public_video(video_id)
+    except (OSError, ValueError) as err:
+        print(f"Public watch metadata unavailable for {video_id}: {err}")
+        return None
+
+
 def fetch_meta(video_id):
     url = f"https://www.youtube.com/watch?v={video_id}"
     commands = [
@@ -227,7 +284,7 @@ def fetch_meta(video_id):
     for cmd in commands:
         try:
             out = subprocess.run(
-                cmd, capture_output=True, text=True, timeout=120)
+                cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
         except (OSError, subprocess.SubprocessError) as err:
             print(f"yt-dlp launch failed for {video_id} ({cmd[0]}): {err}")
             continue
@@ -244,31 +301,40 @@ def fetch_meta(video_id):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", action="append", default=[], metavar="VIDEO_ID",
-                        help="Backfill a specific public upload owned by the channel. Repeat as needed.")
+                        help="Add or refresh a public upload owned by the channel. Repeat as needed.")
     options = parser.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
     except (AttributeError, ValueError):
         pass
-    videos = json.loads((ROOT / "assets" / "data" / "videos.json").read_text(encoding="utf-8"))
-    known = set()
-    for v in videos:
-        url = v.get("youtube_url", "")
-        m = re.search(r"v=([A-Za-z0-9_-]{6,})", url) or re.search(r"/shorts/([A-Za-z0-9_-]{6,})", url)
-        if m:
-            known.add(m.group(1))
+    videos_path = ROOT / "assets" / "data" / "videos.json"
+    videos = json.loads(videos_path.read_text(encoding="utf-8"))
+    known = {}
+    for record in videos:
+        url = record.get("youtube_url", "")
+        match = re.search(r"(?:v=|/shorts/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])", url)
+        if match:
+            known[match[1]] = record
+
+    original = json.dumps(videos)
     if options.video:
-        incoming = [fetch_public_video(video_id) for video_id in dict.fromkeys(options.video) if video_id not in known]
+        incoming = [fetch_public_video(video_id) for video_id in dict.fromkeys(options.video)]
     else:
-        incoming = fetch_rss()
-    fresh = [i for i in incoming if i["video_id"] not in known]
-    print(f"RSS videos checked, {len(fresh)} new")
-    if not fresh:
-        return 0
-    from datetime import date, timedelta
-    cutoff = (date.today() - timedelta(days=MAX_AGE_DAYS)).isoformat()
-    fresh = [i for i in fresh if options.video or (i.get("published") or "") >= cutoff]
-    print(f"{len(fresh)} within {MAX_AGE_DAYS}d window")
+        cutoff = (date.today() - timedelta(days=MAX_AGE_DAYS)).isoformat()
+        incoming = [item for item in fetch_rss() if item["published"] >= cutoff]
+
+    fresh = []
+    for item in incoming:
+        video_id = item["video_id"]
+        if video_id not in known:
+            fresh.append(item)
+            continue
+        source = item if item.get("metadata") else public_metadata(video_id) or item
+        refresh_known_video(known[video_id], source)
+
+    if json.dumps(videos) != original:
+        dump_json(videos_path, videos)
+    print(f"Checked {len(incoming)} uploads, {len(fresh)} new")
     if not fresh:
         return 0
     specs = []
@@ -281,6 +347,9 @@ def main():
             print(f"{video_id} is currently live; waiting for the archived replay.")
             continue
         meta = item.get("metadata") or fetch_meta(video_id)
+        if not meta:
+            public = public_metadata(video_id)
+            meta = public["metadata"] if public else None
         if meta and meta.get("live_status") in {"is_live", "is_upcoming", "post_live"}:
             print("Live or still processing; waiting for the archived replay.")
             continue
@@ -297,7 +366,9 @@ def main():
         game = detect_game(title, description)
         upload = str(meta.get("upload_date") or "")
         published = f"{upload[:4]}-{upload[4:6]}-{upload[6:]}" if len(upload) == 8 else item["published"]
-        desc = clean_summary(meta.get("description") or item["description"] or "")
+        desc = clean_summary(description)
+        duration = int(meta.get("duration") or 0)
+        chapters = description_chapters(description, duration)
         specs.append({
             "slug": slugify(title, item["video_id"]),
             "title": site_title(title),
@@ -308,12 +379,13 @@ def main():
             "difficulty": "PvP" if cluster == "pvp/archive clip" else "",
             "target": "",
             "published_date": published,
-            "duration_seconds": int(meta.get("duration") or 0),
+            "duration_seconds": duration,
             "tags": tags_for(title, cluster),
             "summary": desc,
             "guide_summary": desc if len(desc) <= 360 else "",
             "playlist": playlist,
-            "chapters": meta.get("chapters") or [],
+            "chapters": chapters or meta.get("chapters") or [],
+            "sync_chapters": bool(chapters),
         })
     if not specs:
         print("No addable videos.")

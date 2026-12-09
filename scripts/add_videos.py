@@ -188,8 +188,9 @@ def other_versions(record: dict, records: list[dict]) -> str:
     return f'        <h2>Other Versions of This Mission</h2>\n        <ul class="link-list">{items}</ul>\n'
 
 
-def render_chapters(chapters: list[dict], youtube_url: str) -> str:
+def render_chapters(chapters: list[dict], youtube_url: str, *, managed: bool = False) -> str:
     links = []
+    separator = "&" if "?" in youtube_url else "?"
     for chapter in chapters:
         start = chapter.get("start_time")
         title = chapter.get("title")
@@ -199,11 +200,45 @@ def render_chapters(chapters: list[dict], youtube_url: str) -> str:
         hours, remainder = divmod(seconds, 3600)
         minutes, seconds_part = divmod(remainder, 60)
         stamp = f"{hours}:{minutes:02d}:{seconds_part:02d}" if hours else f"{minutes}:{seconds_part:02d}"
-        url = esc(f"{youtube_url}&t={seconds}s")
+        url = esc(f"{youtube_url}{separator}t={seconds}s")
         links.append(f'          <li><a href="{url}">{stamp} · {esc(title)}</a></li>')
     if not links:
         return ""
-    return '        <h2>Chapters</h2>\n        <ul class="link-list">\n' + "\n".join(links) + '\n        </ul>\n'
+    block = '        <h2>Chapters</h2>\n        <ul class="link-list">\n' + "\n".join(links) + '\n        </ul>\n'
+    if not managed:
+        return block
+    return '        <!-- youtube-chapters:start -->\n' + block + '        <!-- youtube-chapters:end -->\n'
+
+
+def update_video_details(page: str, record: dict, duration: int, chapters: list[dict] | None) -> str:
+    """Update the generated details in place so editorial additions survive."""
+    if not re.search(r"<tr><th>Duration</th><td>[^<]*</td></tr>", page):
+        return page
+    if duration > 0:
+        page = re.sub(
+            r"<tr><th>Duration</th><td>[^<]*</td></tr>",
+            f"<tr><th>Duration</th><td>{fmt_duration(duration)}</td></tr>",
+            page, count=1,
+        )
+        page = re.sub(
+            r'("@type":"VideoObject".*?"uploadDate":"[^"]+",)(?:"duration":"[^"]+",)?(?="embedUrl":)',
+            lambda match: f'{match[1]}"duration":"PT{duration}S",',
+            page, count=1,
+        )
+        record["duration"] = str(duration)
+
+    if chapters is not None:
+        block = render_chapters(chapters, record["youtube_url"], managed=True)
+        managed = re.compile(r"(?ms)^        <!-- youtube-chapters:start -->.*?^        <!-- youtube-chapters:end -->\n")
+        if managed.search(page):
+            page = managed.sub(lambda _: block, page, count=1)
+            record["has_exact_chapters"] = bool(block)
+        elif block and not record.get("has_exact_chapters") and "<h2>Chapters</h2>" not in page:
+            page, inserted = re.subn(r"(?m)^(        <h2>(?:Video|Stream) details</h2>)",
+                                     lambda match: block + match[1], page, count=1)
+            if inserted:
+                record["has_exact_chapters"] = True
+    return page
 
 
 def render_page(record: dict, records: list[dict]) -> str:
@@ -227,7 +262,8 @@ def render_page(record: dict, records: list[dict]) -> str:
     if notes.startswith(intro.rstrip("…")):
         intro, notes = notes, ""
     notes_html = f'        <h2>Notes</h2>\n        <p>{esc(notes)}</p>\n' if notes else ""
-    chapters_html = render_chapters(record.get("_chapters") or [], record["youtube_url"])
+    chapters_html = render_chapters(record.get("_chapters") or [], record["youtube_url"],
+                                    managed=record.get("_sync_chapters", False))
     duration_seconds = int(record.get("_duration_seconds") or 0)
     duration_ld = f'"duration":"PT{duration_seconds}S",' if duration_seconds > 0 else ""
     video_ld = (
@@ -645,6 +681,7 @@ def main() -> int:
             "_summary": resolve_summary(spec),
             "_guide_summary": spec.get("guide_summary"),
             "_chapters": spec.get("chapters") or [],
+            "_sync_chapters": spec.get("sync_chapters", False),
             "_playlist": "gta" if gta else spec["playlist"],
             "_duration_seconds": spec.get("duration_seconds") or 0,
         }

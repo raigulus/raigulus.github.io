@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       video_ids:
-        description: "Optional public Raigulus video IDs to backfill, separated by spaces"
+        description: "Optional public Raigulus video IDs to add or refresh, separated by spaces"
         type: string
         required: false
   schedule:
@@ -33,7 +33,10 @@ jobs:
       - name: Install yt-dlp
         run: pip install yt-dlp
 
-      - name: Discover and add new uploads
+      - name: Test video metadata sync
+        run: python3 -m unittest discover -s scripts -p test_discover_youtube.py
+
+      - name: Discover uploads and refresh video details
         env:
           REQUESTED_VIDEO_IDS: ${{ inputs.video_ids }}
         run: |

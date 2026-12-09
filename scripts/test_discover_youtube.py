@@ -1,0 +1,57 @@
+import unittest
+
+from add_videos import update_video_details
+from discover_youtube import description_chapters
+
+
+class VideoMetadataTest(unittest.TestCase):
+    def test_extracts_ordered_chapters(self):
+        description = "Guide\n\n00:00 Intro\n00:21 First & Second\n1:02:03 - Finish\n\nhttps://example.com/"
+        chapters = description_chapters(description, 3740)
+        self.assertEqual(chapters, [
+            {"start_time": 0, "title": "Intro"},
+            {"start_time": 21, "title": "First & Second"},
+            {"start_time": 3723, "title": "Finish"},
+        ])
+
+    def test_rejects_invalid_chapter_blocks(self):
+        for description in (
+            "00:20 Intro\n00:30 Middle\n00:40 Finish",
+            "00:00 Intro\n00:25 Middle\n01:30 Finish",
+            "00:00 Intro\n00:25 Middle\n00:25 Duplicate",
+            "00:00 Intro\n00:04 Middle\n00:31 Finish",
+        ):
+            with self.subTest(description=description):
+                self.assertEqual(description_chapters(description, 60), [])
+
+    def test_refresh_is_idempotent_and_keeps_editorial_content(self):
+        page = (
+            '<script>{"@type":"VideoObject","uploadDate":"2026-12-08","embedUrl":"example"}</script>\n'
+            '<nav>Previous mission</nav>\n'
+            '        <h2>Video details</h2>\n'
+            '        <tr><th>Duration</th><td>Not listed</td></tr>\n'
+        )
+        record = {"youtube_url": "https://www.youtube.com/watch?v=example"}
+        chapters = [{"start_time": 0, "title": "Start & stop"}]
+        updated = update_video_details(page, record, 74, chapters)
+        self.assertIn('<nav>Previous mission</nav>', updated)
+        self.assertIn('>1:14</td>', updated)
+        self.assertIn('"duration":"PT74S"', updated)
+        self.assertIn('t=0s">0:00 · Start &amp; stop', updated)
+        self.assertEqual(record["duration"], "74")
+        self.assertTrue(record["has_exact_chapters"])
+        self.assertEqual(update_video_details(updated, record, 74, chapters), updated)
+        self.assertEqual(update_video_details(updated, record, 0, None), updated)
+        self.assertNotIn("Start &amp; stop", update_video_details(updated, record, 74, []))
+        self.assertFalse(record["has_exact_chapters"])
+
+    def test_refresh_keeps_editorial_chapters(self):
+        page = (
+            '        <h2>Chapters</h2>\n        <p>Editorial timestamps</p>\n'
+            '        <h2>Video details</h2>\n'
+            '        <tr><th>Duration</th><td>Not listed</td></tr>\n'
+        )
+        record = {"youtube_url": "https://www.youtube.com/watch?v=example", "has_exact_chapters": True}
+        updated = update_video_details(page, record, 74, [{"start_time": 0, "title": "YouTube"}])
+        self.assertIn("Editorial timestamps", updated)
+        self.assertEqual(updated.count("<h2>Chapters</h2>"), 1)
