@@ -666,20 +666,21 @@ def is_redirect_page(html_text):
 
 def site_inventory_warnings():
     warnings = []
-    video_root = ROOT / "division-2" / "videos"
-    page_slugs = {
-        path.parent.name
-        for path in video_root.glob("*/index.html")
+    video_sections = ("division-2", "grand-theft-auto", "live-stream")
+    page_routes = {
+        "/" + path.parent.relative_to(ROOT).as_posix()
+        for section in video_sections
+        for path in (ROOT / section / "videos").glob("*/index.html")
         if not is_redirect_page(path.read_text(encoding="utf-8"))
     }
     video_records = load_json(ROOT / "assets" / "data" / "videos.json")
-    record_slugs = {
-        urlparse(record.get("url", "")).path.rstrip("/").split("/")[-1]
+    record_routes = {
+        urlparse(record["url"]).path.rstrip("/")
         for record in video_records
         if record.get("url")
     }
-    missing_records = sorted(page_slugs - record_slugs)
-    missing_pages = sorted(record_slugs - page_slugs)
+    missing_records = sorted(page_routes - record_routes)
+    missing_pages = sorted(record_routes - page_routes)
     if missing_records:
         warnings.append(
             f"site inventory: {len(missing_records)} video page(s) are absent from videos.json: "

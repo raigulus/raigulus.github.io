@@ -338,6 +338,27 @@ class StrictInventoryTests(unittest.TestCase):
             self.assertIn("real-missing-page", joined)
             self.assertNotIn("alias-stub", joined)
 
+    def test_video_routes_in_separate_archives(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for section in ("grand-theft-auto", "live-stream"):
+                page = root / section / "videos" / "clip" / "index.html"
+                page.parent.mkdir(parents=True)
+                page.write_text("<html><title>Recording</title></html>", encoding="utf-8")
+            data = root / "assets" / "data"
+            data.mkdir(parents=True)
+            (data / "videos.json").write_text(
+                '[{"url":"https://raigulus.github.io/grand-theft-auto/videos/clip/"},'
+                '{"url":"https://raigulus.github.io/division-2/videos/clip/"}]',
+                encoding="utf-8",
+            )
+            with patch.object(vl, "ROOT", root):
+                warnings = "\n".join(site_inventory_warnings())
+
+            self.assertIn("absent from videos.json: /live-stream/videos/clip", warnings)
+            self.assertIn("have no page: /division-2/videos/clip", warnings)
+            self.assertNotIn("/grand-theft-auto/videos/clip", warnings)
+
     def test_strict_mode_promotes_inventory_warning_to_error(self):
         synthetic = "site inventory: synthetic drift"
         with patch.object(vl, "site_inventory_warnings", return_value=[synthetic]):

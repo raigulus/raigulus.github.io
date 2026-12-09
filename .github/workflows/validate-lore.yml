@@ -14,6 +14,8 @@ on:
       - "assets/data/videos.json"
       - "lore/**"
       - "division-2/**"
+      - "grand-theft-auto/videos/**"
+      - "live-stream/videos/**"
       - "index.html"
       - "llms.txt"
       - "scripts/sync_site_metadata.py"
