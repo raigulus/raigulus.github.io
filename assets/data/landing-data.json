@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-09T16:05:21Z",
+  "generated_at": "2026-12-09T17:05:23Z",
   "stats": {
-    "total_guides": 542,
+    "total_guides": 543,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "GTA 3 The Wife Walkthrough | Marty Chonks Phone Mission",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-the-wife-walkthrough-marty-chonks-phone-miss/",
+      "youtube_url": "https://www.youtube.com/watch?v=g5uFoKV5CU4",
+      "thumbnail": "/assets/img/yt/g5uFoKV5CU4-hqdefault.jpg",
+      "published_date": "2026-12-09",
+      "cluster": "Grand Theft Auto",
+      "summary": "GTA 3 The Wife walkthrough, a Marty Chonks payphone mission on the original 2001 PC version. Recorded in 4K with no commentary."
+    },
     {
       "title": "What Is The G. Phillips Protocol? | The Division 2",
       "url": "https://raigulus.github.io/division-2/videos/what-is-the-g-phillips-protocol-the-division-2/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-08",
       "cluster": "manhunt",
       "summary": "Spearfall Scout 2 walkthrough for The Division 2 (Year 8 Season 4). Capture The Mast in West Potomac Park, intercept two Resource Convoys, and complete two…"
-    },
-    {
-      "title": "GTA 3 The Getaway Mission Walkthrough | 4K PC",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-the-getaway-mission-walkthrough-4k-pc/",
-      "youtube_url": "https://www.youtube.com/watch?v=qRfkeC8TTuI",
-      "thumbnail": "/assets/img/yt/qRfkeC8TTuI-hqdefault.jpg",
-      "published_date": "2026-12-08",
-      "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 The Getaway mission walkthrough on the original 2001 PC version, recorded in 4K with no commentary."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-09 16:05 UTC"
+    "last_checked": "2026-12-09 17:05 UTC"
   },
   "discord_members": 74,
   "next_reset_utc": "2026-12-10T08:00:00Z"
