@@ -1,10 +1,28 @@
 import unittest
 
 from add_videos import update_video_details
-from discover_youtube import description_chapters
+from discover_youtube import channel_durations, description_chapters
 
 
 class VideoMetadataTest(unittest.TestCase):
+    def test_channel_duration_fallback_reads_only_duration_badges(self):
+        def listing(video_id, badge):
+            return {"lockupViewModel": {
+                "contentId": video_id,
+                "contentImage": {"thumbnailViewModel": {"overlays": [
+                    {"thumbnailBottomOverlayViewModel": {"badges": [
+                        {"thumbnailBadgeViewModel": {"text": badge}}
+                    ]}}
+                ]}},
+            }}
+
+        data = {"contents": [
+            listing("5Dy4V069qD4", "1:59"),
+            listing("qRfkeC8TTuI", "LIVE"),
+            {"videoRenderer": {"videoId": "L8LPDSvY3kY", "lengthText": {"simpleText": "1:02:03"}}},
+        ]}
+        self.assertEqual(channel_durations(data), {"5Dy4V069qD4": 119, "L8LPDSvY3kY": 3723})
+
     def test_extracts_ordered_chapters(self):
         description = "Guide\n\n00:00 Intro\n00:21 First & Second\n1:02:03 - Finish\n\nhttps://example.com/"
         chapters = description_chapters(description, 3740)

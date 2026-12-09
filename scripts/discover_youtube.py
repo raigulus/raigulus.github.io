@@ -17,6 +17,7 @@ import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
+from functools import lru_cache
 from pathlib import Path
 
 from add_videos import BASE_URL, dump_json, update_video_details
@@ -217,6 +218,54 @@ def fetch_public_video(video_id):
     }
 
 
+def channel_durations(data):
+    """Extract the visible duration badges from a public channel listing."""
+    durations = {}
+    stack = [data.get("contents", {})]
+    while stack:
+        node = stack.pop()
+        if isinstance(node, list):
+            stack.extend(node)
+        if not isinstance(node, dict):
+            continue
+        stack.extend(node.values())
+        listing = node.get("lockupViewModel", {})
+        video = node.get("videoRenderer", {})
+        video_id = listing.get("contentId") or video.get("videoId")
+        if not video_id or not VIDEO_ID.fullmatch(video_id):
+            continue
+        overlays = listing.get("contentImage", {}).get("thumbnailViewModel", {}).get("overlays", [])
+        badges = [
+            badge.get("thumbnailBadgeViewModel", {}).get("text", "")
+            for overlay in overlays
+            for badge in overlay.get("thumbnailBottomOverlayViewModel", {}).get("badges", [])
+        ]
+        stamps = badges + [video.get("lengthText", {}).get("simpleText", "")]
+        for stamp in stamps:
+            if re.fullmatch(r"(?:\d+:)?\d{1,3}:[0-5]\d", stamp):
+                durations[video_id] = sum(int(n) * 60**i for i, n in enumerate(reversed(stamp.split(":"))))
+                break
+    return durations
+
+
+@lru_cache(maxsize=2)
+def fetch_channel_durations(tab):
+    request = urllib.request.Request(
+        f"https://www.youtube.com/channel/{CHANNEL_ID}/{tab}",
+        headers={"User-Agent": "Mozilla/5.0"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            page = response.read().decode("utf-8")
+        match = re.search(r"ytInitialData\s*=\s*", page)
+        if match:
+            data, _ = json.JSONDecoder().raw_decode(page[match.end():])
+            return channel_durations(data)
+    except (OSError, ValueError) as err:
+        print(f"YouTube channel {tab} unavailable: {err}")
+    return {}
+
+
 def description_chapters(description, duration):
     """Read creator-written chapter blocks from the YouTube description."""
     chapters = []
@@ -255,7 +304,15 @@ def refresh_known_video(record, item):
     if meta.get("live_status") in {"is_live", "is_upcoming", "post_live"}:
         return
     duration = int(meta.get("duration") or 0)
-    chapters = description_chapters(item["description"], duration)
+    stored = str(record.get("duration") or "")
+    stored_seconds = int(stored) if stored.isdigit() else 0
+    if not duration and (not stored or stored_seconds):
+        tab = "streams" if record.get("cluster") == "live stream" else "videos"
+        listed = fetch_channel_durations(tab).get(item["video_id"], 0)
+        # The badge can round up by a second compared with the player response.
+        if listed and (not stored_seconds or abs(listed - stored_seconds) > 1):
+            duration = listed
+    chapters = description_chapters(item["description"], duration or stored_seconds)
     # RSS can omit description data. Preserve existing chapters on fallback.
     updated = update_video_details(page, record, duration, chapters if meta or chapters else None)
     if updated != page:
@@ -318,7 +375,17 @@ def main():
 
     original = json.dumps(videos)
     if options.video:
-        incoming = [fetch_public_video(video_id) for video_id in dict.fromkeys(options.video)]
+        incoming = []
+        rss_items = None
+        for video_id in dict.fromkeys(options.video):
+            item = public_metadata(video_id)
+            if item is None:
+                if rss_items is None:
+                    rss_items = {entry["video_id"]: entry for entry in fetch_rss(max_attempts=1)}
+                item = rss_items.get(video_id)
+                if item is None:
+                    raise ValueError(f"Cannot verify {video_id} as a public Raigulus upload")
+            incoming.append(item)
     else:
         cutoff = (date.today() - timedelta(days=MAX_AGE_DAYS)).isoformat()
         incoming = [item for item in fetch_rss() if item["published"] >= cutoff]
@@ -329,8 +396,7 @@ def main():
         if video_id not in known:
             fresh.append(item)
             continue
-        source = item if item.get("metadata") else public_metadata(video_id) or item
-        refresh_known_video(known[video_id], source)
+        refresh_known_video(known[video_id], item)
 
     if json.dumps(videos) != original:
         dump_json(videos_path, videos)
@@ -368,6 +434,9 @@ def main():
         published = f"{upload[:4]}-{upload[4:6]}-{upload[6:]}" if len(upload) == 8 else item["published"]
         desc = clean_summary(description)
         duration = int(meta.get("duration") or 0)
+        if not duration:
+            tab = "streams" if cluster == "live stream" else "videos"
+            duration = fetch_channel_durations(tab).get(video_id, 0)
         chapters = description_chapters(description, duration)
         specs.append({
             "slug": slugify(title, item["video_id"]),
