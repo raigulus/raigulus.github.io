@@ -1,48 +1,48 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "rotation": "Weekly Escalation Rotation",
   "missions": [
     {
       "mission": "Stranded Tanker",
-      "loot": "5.11 Tactical"
+      "loot": "Ortiz Exuro"
     },
     {
       "mission": "ViewPoint Museum",
-      "loot": "Breaking Point"
+      "loot": "China Light Industries"
     },
     {
       "mission": "Jefferson Trade Center",
-      "loot": "Cavalier"
+      "loot": "Petrov Defense Group"
     },
     {
       "mission": "Bank Headquarters",
-      "loot": "Uzina Getica"
+      "loot": "Edelweiss GPz"
     },
     {
       "mission": "DCD Headquarters",
-      "loot": "Holster"
+      "loot": "Aegis"
     }
   ],
   "vendor_caches": [
     {
       "type": "Weapons",
-      "item": "Rifles"
+      "item": "Shotguns"
     },
     {
       "type": "Gear",
-      "item": "Chest Pieces"
+      "item": "Holsters"
     }
   ],
-  "last_updated": "2026-12-08 09:01",
-  "last_checked": "2026-12-09 07:05 UTC",
-  "parsed_at": "2026-12-09T07:05:09.754901+00:00",
+  "last_updated": "2026-12-09 09:00",
+  "last_checked": "2026-12-09 08:05 UTC",
+  "parsed_at": "2026-12-09T08:05:14.364918+00:00",
   "status": "ok",
-  "fetched_at": "2026-12-09T07:05:09.754901+00:00",
+  "fetched_at": "2026-12-09T08:05:14.364918+00:00",
   "next_expected_update": "After 08:00 UTC, when the source publishes",
   "snapshot_note": "This snapshot matches the current daily loot rotation.",
   "vendor_highlights": [],
   "vendor_highlights_status": "pending",
-  "vendor_highlights_checked": "2026-12-09 07:05 UTC",
+  "vendor_highlights_checked": "2026-12-09 08:05 UTC",
   "vendor_highlights_date": "",
   "vendor_highlights_note": "Waiting for the first dated vendor highlight snapshot."
 }
