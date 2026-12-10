@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-10T13:05:20Z",
+  "generated_at": "2026-12-10T14:05:23Z",
   "stats": {
-    "total_guides": 543,
+    "total_guides": 544,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "The Division 2 Scout 3 | Spearfall Manhunt Week 3 Solutions",
+      "url": "https://raigulus.github.io/division-2/videos/the-division-2-scout-3-spearfall-manhunt-week-3-so/",
+      "youtube_url": "https://www.youtube.com/watch?v=0ysFz7ips6M",
+      "thumbnail": "/assets/img/yt/0ysFz7ips6M-hqdefault.jpg",
+      "published_date": "2026-12-10",
+      "cluster": "manhunt",
+      "summary": "The Division 2 Scout 3 guide for Spearfall Manhunt Week 3 (Y8S4). Here are all three clue solutions, followed by the full Scout 3 transmission from Bardon…"
+    },
     {
       "title": "GTA 3 The Wife Walkthrough | Marty Chonks Phone Mission",
       "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-the-wife-walkthrough-marty-chonks-phone-miss/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-08",
       "cluster": "side activity",
       "summary": "I followed The G. Phillips Protocol marker in The Division 2 and found a door and a quiet interior in Foggy Bottom. The game barely explains what you’ve just…"
-    },
-    {
-      "title": "Spearfall Scout 2 Manhunt",
-      "url": "https://raigulus.github.io/division-2/videos/spearfall-scout-2-manhunt-all-3-objectives-walkthr/",
-      "youtube_url": "https://www.youtube.com/watch?v=L8LPDSvY3kY",
-      "thumbnail": "/assets/img/yt/L8LPDSvY3kY-hqdefault.jpg",
-      "published_date": "2026-12-08",
-      "cluster": "manhunt",
-      "summary": "Spearfall Scout 2 walkthrough for The Division 2 (Year 8 Season 4). Capture The Mast in West Potomac Park, intercept two Resource Convoys, and complete two…"
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-10 13:05 UTC"
+    "last_checked": "2026-12-10 14:05 UTC"
   },
   "discord_members": 74,
   "next_reset_utc": "2026-12-11T08:00:00Z"
