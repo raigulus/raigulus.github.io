@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-11T16:05:24Z",
+  "generated_at": "2026-12-11T17:05:21Z",
   "stats": {
-    "total_guides": 545,
+    "total_guides": 546,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "GTA 3 Taking Out the Laundry Walkthrough",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-taking-out-the-laundry-walkthrough-4k60-no-c/",
+      "youtube_url": "https://www.youtube.com/watch?v=t6TAW3K79Hc",
+      "thumbnail": "/assets/img/yt/t6TAW3K79Hc-hqdefault.jpg",
+      "published_date": "2026-12-11",
+      "cluster": "Grand Theft Auto",
+      "summary": "GTA 3 Taking Out the Laundry mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
+    },
     {
       "title": "GTA 3 Turismo Walkthrough | 4K60 No Commentary",
       "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-turismo-walkthrough-4k60-no-commentary/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-10",
       "cluster": "manhunt",
       "summary": "The Division 2 Scout 3 guide for Spearfall Manhunt Week 3 (Y8S4). Here are all three clue solutions, followed by the full Scout 3 transmission from Bardon…"
-    },
-    {
-      "title": "GTA 3 The Wife Walkthrough | Marty Chonks Phone Mission",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-the-wife-walkthrough-marty-chonks-phone-miss/",
-      "youtube_url": "https://www.youtube.com/watch?v=g5uFoKV5CU4",
-      "thumbnail": "/assets/img/yt/g5uFoKV5CU4-hqdefault.jpg",
-      "published_date": "2026-12-09",
-      "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 The Wife walkthrough, a Marty Chonks payphone mission on the original 2001 PC version. Recorded in 4K with no commentary."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-11 16:05 UTC"
+    "last_checked": "2026-12-11 17:05 UTC"
   },
   "discord_members": 75,
   "next_reset_utc": "2026-12-12T08:00:00Z"
