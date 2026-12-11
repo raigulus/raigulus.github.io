@@ -1,48 +1,48 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "rotation": "Weekly Escalation Rotation",
   "missions": [
     {
       "mission": "Stranded Tanker",
-      "loot": "Mask"
+      "loot": "Fenris Group AB"
     },
     {
       "mission": "ViewPoint Museum",
-      "loot": "Petrov Defense Group"
+      "loot": "SMG"
     },
     {
       "mission": "Jefferson Trade Center",
-      "loot": "Urban Lookout"
+      "loot": "Marksman Rifle"
     },
     {
       "mission": "Bank Headquarters",
-      "loot": "Alps Summit Armaments"
+      "loot": "Field General"
     },
     {
       "mission": "DCD Headquarters",
-      "loot": "Hana-U Corporation"
+      "loot": "Gloves"
     }
   ],
   "vendor_caches": [
     {
       "type": "Weapons",
-      "item": "MMRs"
+      "item": "SMGs"
     },
     {
       "type": "Gear",
-      "item": "Masks"
+      "item": "Holsters"
     }
   ],
-  "last_updated": "2026-12-10 09:01",
-  "last_checked": "2026-12-11 07:05 UTC",
-  "parsed_at": "2026-12-11T07:05:15.222559+00:00",
+  "last_updated": "2026-12-11 09:01",
+  "last_checked": "2026-12-11 08:05 UTC",
+  "parsed_at": "2026-12-11T08:05:19.397789+00:00",
   "status": "ok",
-  "fetched_at": "2026-12-11T07:05:15.222559+00:00",
+  "fetched_at": "2026-12-11T08:05:19.397789+00:00",
   "next_expected_update": "After 08:00 UTC, when the source publishes",
   "snapshot_note": "This snapshot matches the current daily loot rotation.",
   "vendor_highlights": [],
   "vendor_highlights_status": "pending",
-  "vendor_highlights_checked": "2026-12-11 07:05 UTC",
+  "vendor_highlights_checked": "2026-12-11 08:05 UTC",
   "vendor_highlights_date": "",
   "vendor_highlights_note": "Waiting for the first dated vendor highlight snapshot."
 }
