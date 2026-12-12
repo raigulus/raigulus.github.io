@@ -1,0 +1,17 @@
+[Unit]
+Description=Refresh existing EDI Division 2 server status
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+EnvironmentFile=/home/ubuntu/raid-bot/.env
+ExecStart=/usr/bin/python3 /usr/local/lib/raigulus-ops/discord_server_status.py
+StateDirectory=raigulus-status
+StateDirectoryMode=0700
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+PrivateTmp=true
+TimeoutStartSec=60

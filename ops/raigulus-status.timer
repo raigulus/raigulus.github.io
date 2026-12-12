@@ -1,0 +1,10 @@
+[Unit]
+Description=Check published Division 2 status every five minutes
+
+[Timer]
+OnCalendar=*-*-* *:02/5:00
+AccuracySec=10s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
