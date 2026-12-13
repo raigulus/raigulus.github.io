@@ -57,6 +57,13 @@ load('feed','stamp',({economy:e})=>{
   const row=add(el('rates'),'div','','row');add(row,'span','1 '+e.unit);add(row,'b','≈ '+fmt(1/q[k])+' '+k);
  }
 });
+load('publisher','publisher',items=>{
+ for(const item of items){
+  const row=add(el('publisher'),'div','','row');
+  add(row,'span',new Date(item.date*1000).toLocaleDateString());
+  add(row,'strong',item.title);
+ }
+});
 load('journey','runs',rows=>{
  const last=rows.at(-1),t=rows.reduce((n,r)=>n+r.deaths,0);
  add(el('runs'),'h2',last.class+' · Level '+last.level+' · '+t+' recorded deaths');
