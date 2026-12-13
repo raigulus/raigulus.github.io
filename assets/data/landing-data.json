@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-13T01:05:18Z",
+  "generated_at": "2026-12-13T01:19:43Z",
   "stats": {
-    "total_guides": 546,
+    "total_guides": 547,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "GTA 3 I Scream, You Scream Walkthrough | 4K60 No Commentary",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-i-scream-you-scream-walkthrough-4k60-no-comm/",
+      "youtube_url": "https://www.youtube.com/watch?v=00ctq6itd-A",
+      "thumbnail": "/assets/img/yt/00ctq6itd-A-hqdefault.jpg",
+      "published_date": "2026-12-12",
+      "cluster": "Grand Theft Auto",
+      "summary": "GTA 3 I Scream, You Scream mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
+    },
     {
       "title": "GTA 3 Taking Out the Laundry Walkthrough",
       "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-taking-out-the-laundry-walkthrough-4k60-no-c/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-10",
       "cluster": "Grand Theft Auto",
       "summary": "GTA 3 Turismo mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
-    },
-    {
-      "title": "The Division 2 Scout 3 | Spearfall Manhunt Week 3 Solutions",
-      "url": "https://raigulus.github.io/division-2/videos/the-division-2-scout-3-spearfall-manhunt-week-3-so/",
-      "youtube_url": "https://www.youtube.com/watch?v=0ysFz7ips6M",
-      "thumbnail": "/assets/img/yt/0ysFz7ips6M-hqdefault.jpg",
-      "published_date": "2026-12-10",
-      "cluster": "manhunt",
-      "summary": "The Division 2 Scout 3 guide for Spearfall Manhunt Week 3 (Y8S4). Here are all three clue solutions, followed by the full Scout 3 transmission from Bardon…"
     }
   ],
   "loot": {
