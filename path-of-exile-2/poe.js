@@ -57,6 +57,18 @@ load('feed','stamp',({economy:e})=>{
   const row=add(el('rates'),'div','','row');add(row,'span','1 '+e.unit);add(row,'b','≈ '+fmt(1/q[k])+' '+k);
  }
 });
+const notice=document.querySelector('[data-notices]');
+if(notice)load('notices','notice-links',rows=>{
+ const picked=rows.filter(x=>x.kind===notice.dataset.notices);
+ if(!picked.length)return;
+ add(notice,'h2','Community posts');
+ add(notice,'small','GGG community via Google Alerts · Discovery dates only. Check the linked post for timing.');
+ for(const x of picked){
+  const line=add(notice,'div','','row');
+  add(line,'span',new Date(x.stamp*1000).toLocaleDateString());
+  link(line,x.title,'https://pathofexile2.com/community/post/'+x.post);
+ }
+});
 load('publisher','publisher',items=>{
  for(const item of items){
   const row=add(el('publisher'),'div','','row');

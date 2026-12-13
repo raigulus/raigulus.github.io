@@ -3,6 +3,14 @@ import json,os,re
 from pathlib import Path
 
 def apply(root,data):
+    if 'notices' in data:
+        notices=data['notices']
+        assert len(notices)<=12
+        for n in notices:
+            assert set(n)=={'kind','post','title','stamp'} and n['kind'] in ('maintenance','drops','hotfix')
+            assert re.fullmatch('[0-9]{1,14}',n['post']) and type(n['stamp']) is int
+            assert 4<=len(n['title'])<=115 and not set('<>@[]')&set(n['title'])
+        (root/'notices.json').write_text(json.dumps(notices,indent=2)+'\n')
     news=data['news']
     assert 1<=len(news)<=6
     for item in news:
