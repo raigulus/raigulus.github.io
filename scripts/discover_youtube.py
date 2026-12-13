@@ -428,6 +428,13 @@ def main():
         title = meta.get("title") or item["title"]
         description = meta.get("description") or item["description"] or ""
         classification = {**meta, "was_live": True} if video_id in known_broadcasts else meta
+        if re.search(r"\b(?:poe\s*2|path of exile 2)\b", title, re.I) and not is_live_stream(title, description, classification):
+            target = ROOT / "path-of-exile-2" / "videos.json"
+            clips = json.loads(target.read_text(encoding="utf8"))
+            if not any(row["id"] == video_id for row in clips):
+                clips.append(dict(id=video_id, title=title, published=item["published"][:10]))
+                dump_json(target, sorted(clips, key=lambda c: c["published"], reverse=True))
+            continue
         cluster, playlist = classify(title, description, classification)
         game = detect_game(title, description)
         upload = str(meta.get("upload_date") or "")
