@@ -88,6 +88,7 @@ load('journey','runs',rows=>{
 });
 
 load('videos','clips',clips=>{
+ if(clips.length)el('clips').replaceChildren();
  for(const r of clips.slice(0,10)){
   const row=add(el('clips'),'div','','row');
   link(row,r.title,'https://youtu.be/'+r.id);add(row,'small',r.published);
