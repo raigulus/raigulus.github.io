@@ -3,6 +3,36 @@ import json,os,re
 from pathlib import Path
 
 def apply(root,data):
+    if 'calendar' in data:
+        from datetime import datetime, timedelta
+        file=root/'calendar.json'
+        cal=json.loads(file.read_text())
+        pending=[]
+        for row in data['calendar']:
+            kind,name,start,end,description,url=row
+            assert kind in ('maintenance','league','drops')
+            assert re.fullmatch(r"[A-Za-z0-9 :,'-]{3,105}",name)
+            assert re.fullmatch(r"[A-Za-z0-9 .]{4,120}",description)
+            assert re.fullmatch(r'https://steamcommunity[.]com/games/2694490/announcements/detail/[0-9]+',url)
+            def utc(value):
+                return datetime.strptime(value,'%Y-%m-%dT%H:%M:%SZ')
+            a=utc(start)
+            if kind=='league':
+                assert end is None
+            else:
+                assert a<utc(end)<=a+timedelta(days=45)
+            for old in cal['events']+pending:
+                if old[:2]==row[:2] and (old[5]==url or old[2]==start):
+                    if old[:4]!=row[:4]:
+                        raise ValueError('Conflicting event dates. Review the source.')
+                    break
+            else:
+                pending.append(row)
+        if pending:
+            cal['events'].extend(pending)
+            file.write_text(json.dumps(cal,indent=2)+'\n')
+        print('New calendar rows:',len(pending))
+        return
     if 'notices' in data:
         notices=data['notices']
         assert len(notices)<=12
