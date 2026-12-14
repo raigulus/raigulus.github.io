@@ -1,4 +1,29 @@
 [
- {"day":1,"class":"Ranger","level":23,"deaths":18,"video":"x6wWvmPn3cY","bosses":[]},
- {"day":2,"class":"Deadeye","level":35,"deaths":9,"video":"25l6FHvsY1c","bosses":["Azarian","Jamanra"]}
+  {
+    "day": 1,
+    "class": "Ranger",
+    "level": 23,
+    "deaths": 18,
+    "video": "x6wWvmPn3cY",
+    "bosses": []
+  },
+  {
+    "day": 2,
+    "class": "Deadeye",
+    "level": 35,
+    "deaths": 9,
+    "video": "25l6FHvsY1c",
+    "bosses": [
+      "Azarian",
+      "Jamanra"
+    ]
+  },
+  {
+    "day": 3,
+    "video": "wvpiQFNggFA",
+    "level": 41,
+    "class": "Deadeye",
+    "bosses": [],
+    "deaths": 36
+  }
 ]
