@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://raigulus.github.io/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://raigulus.github.io/about/</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://raigulus.github.io/about/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://raigulus.github.io/guides/games-like-destiny-2-2026/</loc><lastmod>2026-09-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/discord/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/</loc><lastmod>2026-12-02</lastmod></url>
@@ -11,7 +11,7 @@
   <url><loc>https://raigulus.github.io/division-2/builds/showcase/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://raigulus.github.io/division-2/loot/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/division-2/server-status/</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://raigulus.github.io/division-2/reset/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://raigulus.github.io/division-2/reset/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/division-2/exotics/</loc><lastmod>2026-10-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/division-2/exotics/fafnir/</loc><lastmod>2026-09-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://raigulus.github.io/division-2/exotics/iron-will/</loc><lastmod>2026-09-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -56,7 +56,7 @@
 
   <url><loc>https://raigulus.github.io/division-2/incursions-raids/</loc><lastmod>2026-08-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/division-2/broken-rain-incursion/</loc><lastmod>2026-10-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://raigulus.github.io/division-2/build-maker/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://raigulus.github.io/division-2/build-maker/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raigulus.github.io/division-2/pvp/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://raigulus.github.io/lore/copyright/</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://raigulus.github.io/lore/corrections/</loc><lastmod>2026-10-12</lastmod></url>
@@ -258,10 +258,10 @@
   <url><loc>https://raigulus.github.io/division-2/videos/what-is-the-g-phillips-protocol-the-division-2/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/spearfall-scout-2-manhunt-all-3-objectives-walkthr/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://raigulus.github.io/grand-theft-auto/videos/gta-3-the-getaway-mission-walkthrough-4k-pc/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://raigulus.github.io/division-2/videos/roosevelt-island-tier-4-123-kills-0-prototype-drop/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://raigulus.github.io/division-2/videos/roosevelt-island-tier-4-123-kills-0-prototype-drop/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/spearfall-is-live-new-legendary-difficulty-white-t-7BloVYssxsA/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/the-division-2-echoes-of-central-park-hopefully-co-c4wSBb9Nkvk/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://raigulus.github.io/division-2/videos/dcd-headquarters-tier-4-escalation-with-bluescreen/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://raigulus.github.io/division-2/videos/dcd-headquarters-tier-4-escalation-with-bluescreen/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://raigulus.github.io/live-stream/videos/spearfall-is-live-new-legendary-difficulty-white-t/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://raigulus.github.io/live-stream/videos/the-division-2-crossplay-live-pc-playstation-xbox/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://raigulus.github.io/grand-theft-auto/videos/gta-3-the-thieves-marty-chonks-phone-mission-dlss/</loc><lastmod>2026-12-15</lastmod></url>
@@ -450,7 +450,7 @@
   <url><loc>https://raigulus.github.io/division-2/videos/the-division-2-viewpoint-museum-walkthrough-no-commentary/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/the-division-2-jefferson-trade-center-walkthrough-no-commentary/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://raigulus.github.io/division-2/videos/the-division-2-grand-washington-hotel-walkthrough-no-commentary/</loc><lastmod>2026-08-23</lastmod></url>
-  <url><loc>https://raigulus.github.io/destiny-2/lost-sector-tracker/</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://raigulus.github.io/destiny-2/lost-sector-tracker/</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://raigulus.github.io/diablo-4/event-timer/</loc><lastmod>2026-10-30</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://raigulus.github.io/division-2/exotics/st-elmos-engine/</loc><lastmod>2026-09-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://raigulus.github.io/division-2/exotics/capacitor/</loc><lastmod>2026-09-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
