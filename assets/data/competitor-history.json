@@ -1023,6 +1023,70 @@
           "category": "media"
         }
       ]
+    },
+    {
+      "date": "2026-12-15T05:50:50.723531",
+      "results": [
+        {
+          "domain": "raigulus.github.io",
+          "fetched": "2026-12-15T05:50:49.344801",
+          "status": "success",
+          "title": "Raigulus: The Division 2 Guides &amp; PvP Archive",
+          "description": "Raigulus: clean, no-commentary Division 2 mission guides, legendary clears, builds, raids, PvP clips, and lore.",
+          "has_schema": true,
+          "has_canonical": true,
+          "link_count": 96,
+          "word_count": 1841,
+          "is_ours": true
+        },
+        {
+          "domain": "division2hub.com",
+          "fetched": "2026-12-15T05:50:49.365989",
+          "status": "error",
+          "error": "<urlopen error [Errno -2] Name or service not known>",
+          "category": "community"
+        },
+        {
+          "domain": "thedivision.fandom.com",
+          "fetched": "2026-12-15T05:50:49.482335",
+          "status": "error",
+          "error": "HTTP Error 403: Forbidden",
+          "category": "wiki"
+        },
+        {
+          "domain": "reddit.com/r/thedivision",
+          "fetched": "2026-12-15T05:50:49.637997",
+          "status": "error",
+          "error": "HTTP Error 403: Blocked",
+          "category": "community"
+        },
+        {
+          "domain": "youtube.com/@Ubisoft",
+          "fetched": "2026-12-15T05:50:50.281053",
+          "status": "success",
+          "title": "Ubisoft - YouTube",
+          "description": "The official Ubisoft YouTube channel.",
+          "has_schema": true,
+          "has_canonical": true,
+          "link_count": 37,
+          "word_count": 8273,
+          "category": "official"
+        },
+        {
+          "domain": "gamespot.com/games/the-division-2",
+          "fetched": "2026-12-15T05:50:50.466908",
+          "status": "error",
+          "error": "HTTP Error 403: Forbidden",
+          "category": "media"
+        },
+        {
+          "domain": "ign.com/games/the-division-2",
+          "fetched": "2026-12-15T05:50:50.722515",
+          "status": "error",
+          "error": "HTTP Error 404: Not Found",
+          "category": "media"
+        }
+      ]
     }
   ]
 }
