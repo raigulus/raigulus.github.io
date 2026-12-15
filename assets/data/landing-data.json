@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-13T22:05:15Z",
+  "generated_at": "2026-12-15T06:10:23Z",
   "stats": {
-    "total_guides": 547,
+    "total_guides": 560,
     "exotics": 79,
     "patches": 33
   },
@@ -12,36 +12,36 @@
   },
   "latest_videos": [
     {
-      "title": "GTA 3 I Scream, You Scream Walkthrough | 4K60 No Commentary",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-i-scream-you-scream-walkthrough-4k60-no-comm/",
-      "youtube_url": "https://www.youtube.com/watch?v=00ctq6itd-A",
-      "thumbnail": "/assets/img/yt/00ctq6itd-A-hqdefault.jpg",
-      "published_date": "2026-12-12",
+      "title": "GTA 3 Salvatore’s Called a Meeting Walkthrough",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-salvatore-s-called-a-meeting-walkthrough-4k6/",
+      "youtube_url": "https://www.youtube.com/watch?v=TelfKhFQ5r4",
+      "thumbnail": "/assets/img/yt/TelfKhFQ5r4-hqdefault.jpg",
+      "published_date": "2026-12-14",
       "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 I Scream, You Scream mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
+      "summary": "GTA 3 Salvatore’s Called a Meeting mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
     },
     {
-      "title": "GTA 3 Taking Out the Laundry Walkthrough",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-taking-out-the-laundry-walkthrough-4k60-no-c/",
-      "youtube_url": "https://www.youtube.com/watch?v=t6TAW3K79Hc",
-      "thumbnail": "/assets/img/yt/t6TAW3K79Hc-hqdefault.jpg",
-      "published_date": "2026-12-11",
-      "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 Taking Out the Laundry mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
+      "title": "Path of Exile 2 LIVE",
+      "url": "https://raigulus.github.io/live-stream/videos/path-of-exile-2-live-act-3-deadeye-can-i-stay-unde/",
+      "youtube_url": "https://www.youtube.com/watch?v=wvpiQFNggFA",
+      "thumbnail": "/assets/img/yt/wvpiQFNggFA-hqdefault.jpg",
+      "published_date": "2026-12-14",
+      "cluster": "live stream",
+      "summary": "I tried to revive my friend yesterday. A few seconds later, we both needed a revive."
     },
     {
-      "title": "GTA 3 Turismo Walkthrough | 4K60 No Commentary",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-turismo-walkthrough-4k60-no-commentary/",
-      "youtube_url": "https://www.youtube.com/watch?v=UmmCq-oRQLE",
-      "thumbnail": "/assets/img/yt/UmmCq-oRQLE-hqdefault.jpg",
-      "published_date": "2026-12-10",
+      "title": "GTA 3 The Pick-Up Walkthrough | 4K60 No Commentary",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-the-pick-up-walkthrough-4k60-no-commentary/",
+      "youtube_url": "https://www.youtube.com/watch?v=0JUZjJnkxDU",
+      "thumbnail": "/assets/img/yt/0JUZjJnkxDU-hqdefault.jpg",
+      "published_date": "2026-12-13",
       "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 Turismo mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
+      "summary": "GTA 3 The Pick-Up mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
     }
   ],
   "loot": {
     "active": true,
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "rotation": "Weekly Escalation Rotation",
     "mission_count": 5,
     "vendor_count": 2,
@@ -51,6 +51,6 @@
     "operational": true,
     "last_checked": "2026-12-13 22:05 UTC"
   },
-  "discord_members": 76,
-  "next_reset_utc": "2026-12-14T08:00:00Z"
+  "discord_members": 77,
+  "next_reset_utc": "2026-12-15T08:00:00Z"
 }
