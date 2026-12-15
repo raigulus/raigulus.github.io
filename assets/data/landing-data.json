@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-15T21:05:12Z",
+  "generated_at": "2026-12-15T22:05:22Z",
   "stats": {
-    "total_guides": 561,
+    "total_guides": 563,
     "exotics": 79,
     "patches": 33
   },
@@ -12,6 +12,24 @@
   },
   "latest_videos": [
     {
+      "title": "GTA 3 Chaperone Walkthrough | 4K60 No Commentary",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-chaperone-walkthrough-4k60-no-commentary/",
+      "youtube_url": "https://www.youtube.com/watch?v=BV3rpjF9smY",
+      "thumbnail": "/assets/img/yt/BV3rpjF9smY-hqdefault.jpg",
+      "published_date": "2026-12-15",
+      "cluster": "Grand Theft Auto",
+      "summary": "GTA 3 Chaperone mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
+    },
+    {
+      "title": "Path of Exile 2 LIVE",
+      "url": "https://raigulus.github.io/live-stream/videos/path-of-exile-2-live-36-deaths-in-act-3-can-chat-s/",
+      "youtube_url": "https://www.youtube.com/watch?v=O3nOI75gA8g",
+      "thumbnail": "/assets/img/yt/O3nOI75gA8g-hqdefault.jpg",
+      "published_date": "2026-12-14",
+      "cluster": "live stream",
+      "summary": "I gave myself 9 deaths yesterday. I used 36. Today I’m back in Act 3 with a level 41 Deadeye and a question for chat. What would you change first, my gear or…"
+    },
+    {
       "title": "GTA 3 Salvatore’s Called a Meeting Walkthrough",
       "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-salvatore-s-called-a-meeting-walkthrough-4k6/",
       "youtube_url": "https://www.youtube.com/watch?v=TelfKhFQ5r4",
@@ -19,24 +37,6 @@
       "published_date": "2026-12-14",
       "cluster": "Grand Theft Auto",
       "summary": "GTA 3 Salvatore’s Called a Meeting mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
-    },
-    {
-      "title": "Path of Exile 2 LIVE",
-      "url": "https://raigulus.github.io/live-stream/videos/path-of-exile-2-live-act-3-deadeye-can-i-stay-unde/",
-      "youtube_url": "https://www.youtube.com/watch?v=wvpiQFNggFA",
-      "thumbnail": "/assets/img/yt/wvpiQFNggFA-hqdefault.jpg",
-      "published_date": "2026-12-14",
-      "cluster": "live stream",
-      "summary": "I tried to revive my friend yesterday. A few seconds later, we both needed a revive."
-    },
-    {
-      "title": "GTA 3 The Pick-Up Walkthrough | 4K60 No Commentary",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-the-pick-up-walkthrough-4k60-no-commentary/",
-      "youtube_url": "https://www.youtube.com/watch?v=0JUZjJnkxDU",
-      "thumbnail": "/assets/img/yt/0JUZjJnkxDU-hqdefault.jpg",
-      "published_date": "2026-12-13",
-      "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 The Pick-Up mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-15 21:05 UTC"
+    "last_checked": "2026-12-15 22:05 UTC"
   },
   "discord_members": 77,
   "next_reset_utc": "2026-12-16T08:00:00Z"
