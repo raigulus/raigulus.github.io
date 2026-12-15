@@ -4,13 +4,44 @@
   const maxAge = 3 * 60 * 60 * 1000;
   let validUntil = 0;
 
+  const screen = document.getElementById("live-screen");
+  let current = "", dismissed = "";
+  function play(twitch) {
+    const frame = document.createElement("iframe");
+    frame.title = "Raigulus live on " + (twitch ? "Twitch" : "YouTube");
+    frame.allow = "autoplay; fullscreen; picture-in-picture";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.className = twitch ? "twitch" : "youtube";
+    frame.src = twitch
+      ? "https://player.twitch.tv/?channel=raigulus&parent=" + location.hostname + "&autoplay=true&muted=true"
+      : "https://www.youtube-nocookie.com/embed/" + current + "?autoplay=1&mute=1&playsinline=1";
+    screen.replaceChildren(frame);
+    document.getElementById("live-switch").textContent = twitch ? "Back to YouTube" : "Watch here on Twitch";
+  }
+  if (screen) {
+    try { dismissed = sessionStorage.getItem("rg-live-closed"); } catch {}
+    document.getElementById("live-close").onclick = function () {
+      dismissed = current;
+      try { sessionStorage.setItem("rg-live-closed", current); } catch {}
+      hide();
+    };
+    document.getElementById("live-switch").onclick = function () {
+      play(!screen.querySelector(".twitch") && screen.clientWidth >= 400);
+    };
+    new ResizeObserver(function () {
+      if (screen.clientWidth < 400 && screen.querySelector(".twitch")) play(false);
+    }).observe(screen);
+  }
+
   function hide() {
+    current = "";
+    if (screen) screen.replaceChildren();
     panel.hidden = true;
     link.removeAttribute("href");
   }
 
   function refresh() {
-    fetch("/assets/data/live-stream-status.json", {cache: "no-cache"})
+    fetch("/assets/data/live-stream-status.json", {cache: "no-cache", signal: AbortSignal.timeout(15000)})
       .then(function (response) {
         if (!response.ok) throw new Error("Stream status unavailable");
         return response.json();
@@ -24,9 +55,14 @@
           hide();
           return;
         }
+        if (screen && dismissed === data.video_id) return hide();
         link.href = "https://www.youtube.com/watch?v=" + data.video_id;
         validUntil = updated + maxAge;
         panel.hidden = false;
+        if (screen && current !== data.video_id) {
+          current = data.video_id;
+          play(false);
+        }
       })
       .catch(function () {
         if (Date.now() >= validUntil) hide();

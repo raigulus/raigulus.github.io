@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://web3forms.com https://js.hcaptcha.com https://giscus.app https://widget.gleamjs.io; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' https: data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://api.web3forms.com https://api.web3forms.com https://giscus.app; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://giscus.app https://discord.com https://hcaptcha.com https://*.hcaptcha.com https://gleam.io; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://web3forms.com https://js.hcaptcha.com https://giscus.app https://widget.gleamjs.io; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' https: data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://api.web3forms.com https://api.web3forms.com https://giscus.app; frame-src 'self' https://player.twitch.tv https://www.youtube-nocookie.com https://www.youtube.com https://giscus.app https://discord.com https://hcaptcha.com https://*.hcaptcha.com https://gleam.io; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
   <meta name="theme-color" content="#0b0d11">
   <meta name="author" content="Raigulus">
   <title>Raigulus: The Division 2 Guides &amp; PvP Archive</title>
@@ -68,6 +68,17 @@
     /* HERO */
     .home-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(24px,5vw,68px);max-width:var(--home-max);margin:0 auto;padding:clamp(44px,6vw,80px) var(--home-gutter) 0}
     .home-hero-copy{min-width:0}
+    #stream-now{min-width:0;container-type:inline-size;overflow:hidden;background:var(--home-s1);border:1px solid var(--home-border-strong);border-radius:var(--home-radius)}
+    #stream-now[hidden],#stream-now:not([hidden])~.home-feature{display:none}
+    .live-bar{display:flex;align-items:center;gap:12px;padding:6px 12px;flex-wrap:wrap;font-size:14px}
+    .live-bar strong{margin-right:auto;color:var(--accent-outline)}
+    .live-bar strong::before{content:"● ";color:#f65}
+    .live-bar a,.live-bar button{color:var(--home-text);padding:9px 0;background:none;border:0;font:inherit;cursor:pointer}
+    .live-bar :is(a,button):hover{text-decoration:underline}
+    #live-follow{margin-left:auto;color:var(--accent-outline);font-weight:700}
+    #live-screen iframe{width:100%;aspect-ratio:16/9;min-height:200px;display:block;border:0;background:#000}
+    #live-screen iframe.twitch{min-height:300px}
+    @container(max-width:401px){#live-switch{display:none}}
     .home-feature{display:block;position:relative;min-width:0;overflow:hidden;border:1px solid var(--home-border-strong);border-radius:var(--home-radius);background:var(--home-s1);color:var(--home-text);text-decoration:none;box-shadow:0 12px 40px rgb(0 0 0 / .2);transition:border-color .18s ease}
     .home-feature:hover{border-color:var(--home-accent)}
     .home-feature:focus-visible{outline:2px solid var(--home-focus);outline-offset:3px}
@@ -321,6 +332,20 @@
         </form>
         <p class="home-hero-feedback"><a class="inline-hit" href="/feedback/">Send a request or correction</a></p>
       </div>
+      <aside id="stream-now" aria-label="Live broadcast" hidden>
+        <div class="live-bar">
+          <strong>Live now</strong>
+          <a id="stream-watch" target="_blank" rel="noopener">YouTube ↗</a>
+          <a href="https://www.twitch.tv/raigulus" target="_blank" rel="noopener">Twitch ↗</a>
+          <button type="button" id="live-close" aria-label="Dismiss live player">✕</button>
+        </div>
+        <div id="live-screen"></div>
+        <div class="live-bar">
+          <button type="button" id="live-switch">Watch here on Twitch</button>
+          <a id="live-follow" href="https://www.youtube.com/channel/UCaerb1JjASS-QwHO9E48fCA?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+        </div>
+      </aside>
+      <script defer src="/assets/live-stream-status.js?v=day4"></script>
       <a class="home-feature" href="/division-2/videos/fastest-way-to-finish-spearfall-scout-1-the-divisi/">
         <span class="home-feature-media"><img src="/assets/img/raigulus-division-2-gameplay.webp" srcset="/assets/img/raigulus-division-2-gameplay-640.webp 640w, /assets/img/raigulus-division-2-gameplay.webp 1280w" sizes="(max-width:768px) calc(100vw - 32px), (max-width:1200px) 48vw, 564px" alt="The Division 2 agent on an overgrown Washington, D.C. road" width="1280" height="720" fetchpriority="high" decoding="async"></span>
         <span class="home-feature-caption">
