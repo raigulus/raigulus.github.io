@@ -18,6 +18,7 @@ import json
 import os
 import sys
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urlencode
 import urllib.request
@@ -31,7 +32,7 @@ except Exception:
     pass
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "assets" / "data"
+DATA = ROOT / "seo-reports"
 REPORTS = ROOT / "seo-reports"
 
 # GSC Configuration
@@ -167,35 +168,31 @@ def submit_indexnow(urls):
 
 def fetch_analytics(days=7):
     """Fetch GSC analytics data for the last N days."""
+    if days < 1:
+        raise ValueError("Expected a positive number of days")
     credentials = get_gsc_credentials()
-    if not credentials:
-        print("Demo mode: Using cached data")
-        return load_cached_analytics()
-    
-    access_token = get_access_token(credentials)
+    access_token = get_access_token(credentials) if credentials else None
     if not access_token:
-        return load_cached_analytics()
-    
-    end_date = (datetime.now() - timedelta(days=3)).strftime("%Y-%m-%d")
-    start_date = (datetime.now() - timedelta(days=days + 3)).strftime("%Y-%m-%d")
-    
+        raise RuntimeError("Search Console authentication unavailable. No fresh report.")
+    end = datetime.now(ZoneInfo("America/Los_Angeles")).date() - timedelta(days=3)
+    window = {"startDate": str(end - timedelta(days=days - 1)), "endDate": str(end), "dataState": "final"}
     endpoint = f"/sites/{urllib.parse.quote(GSC_PROPERTY, safe='')}/searchAnalytics/query"
-    data = {
-        "startDate": start_date,
-        "endDate": end_date,
-        "dimensions": ["query", "page"],
-        "rowLimit": 1000,
-    }
-    
-    result = gsc_request(endpoint, access_token, method="POST", data=data)
-    if result:
-        # Cache the data
-        cache_file = DATA / "gsc-analytics.json"
-        cache_file.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"✓ Fetched analytics: {len(result.get('rows', []))} rows")
-        return result
-    
-    return load_cached_analytics()
+
+    def read(*dimensions):
+        body = dict(window)
+        if dimensions:
+            body.update(dimensions=list(dimensions), rowLimit=1000)
+        result = gsc_request(endpoint, access_token, method="POST", data=body)
+        if result is None:
+            raise RuntimeError("GSC query failed. Cannot infer zero impressions.")
+        return result.get("rows", [])
+
+    # Query-level data omits anonymized searches. Never infer totals from it.
+    result = dict(window, totals=next(iter(read()), {"clicks": 0, "impressions": 0}),
+                  pages=read("page"), rows=read("query"))
+    DATA.mkdir(exist_ok=True)
+    (DATA / "gsc-analytics.json").write_text(json.dumps(result), encoding="utf-8")
+    return result
 
 
 def load_cached_analytics():
@@ -203,7 +200,7 @@ def load_cached_analytics():
     cache_file = DATA / "gsc-analytics.json"
     if cache_file.exists():
         return json.loads(cache_file.read_text(encoding="utf-8"))
-    return {"rows": []}
+    raise FileNotFoundError("Run analytics first")
 
 
 def generate_report(analytics_data, output_file=None):
@@ -230,8 +227,8 @@ def generate_report(analytics_data, output_file=None):
     
     # Aggregate by page
     page_stats = {}
-    for row in rows:
-        page = row.get("keys", [])[1] if len(row.get("keys", [])) > 1 else ""
+    for row in analytics_data["pages"]:
+        page = row["keys"][0]
         clicks = row.get("clicks", 0)
         impressions = row.get("impressions", 0)
         
@@ -243,8 +240,8 @@ def generate_report(analytics_data, output_file=None):
     top_pages = sorted(page_stats.items(), key=lambda x: x[1]["clicks"], reverse=True)[:20]
     
     # Calculate totals
-    total_clicks = sum(q["clicks"] for q in query_stats.values())
-    total_impressions = sum(q["impressions"] for q in query_stats.values())
+    total_clicks = analytics_data["totals"]["clicks"]
+    total_impressions = analytics_data["totals"]["impressions"]
     avg_ctr = (total_clicks / total_impressions * 100) if total_impressions > 0 else 0
     
     # Generate report
@@ -252,7 +249,7 @@ def generate_report(analytics_data, output_file=None):
 
 **Date:** {datetime.now().strftime("%Y-%m-%d")}
 **Property:** {GSC_PROPERTY}
-**Period:** Last 7 days
+**Period:** {analytics_data["startDate"]} to {analytics_data["endDate"]} (final data)\n\nSite totals include searches omitted from the query table.
 
 ## Overview
 
@@ -260,8 +257,8 @@ def generate_report(analytics_data, output_file=None):
 |--------|-------|
 | Total Clicks | {total_clicks} |
 | Total Impressions | {total_impressions} |
-| Average CTR | %{avg_ctr:.2f} |
-| Unique Queries | {len(query_stats)} |
+| Average CTR | {avg_ctr:.2f}% |
+| Reported Queries | {len(query_stats)} |
 
 ## Top Queries By Clicks
 

@@ -299,7 +299,7 @@ def main():
     
     # Find all HTML files
     html_files = list(ROOT.rglob("*.html"))
-    html_files = [f for f in html_files if "node_modules" not in str(f)]
+    html_files = [f for f in html_files if not {"seo-reports", "node_modules", ".git", ".omo", "_note_backups"}.intersection(f.relative_to(ROOT).parts)]
     print(f"Found {len(html_files)} HTML files")
     
     broken_links = []

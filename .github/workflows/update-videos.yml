@@ -60,6 +60,7 @@ jobs:
         run: |
           python3 scripts/generate-landing-data.py --videos-only
           python3 scripts/build_live_stream_page.py
+          python3 scripts/sync_site_metadata.py
           if ! git diff --quiet -- assets/data/videos.json; then
             python3 scripts/build_search_index.py
             python3 scripts/build_sitemap_all.py
@@ -72,7 +73,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add path-of-exile-2/videos.json assets/data/videos.json assets/data/search-index.json assets/img/yt/ division-2/videos/ division-2/index.html grand-theft-auto/ live-stream/ index.html sitemap.txt sitemap.xml sitemap-all.xml feed.xml
+          git add llms.txt path-of-exile-2/videos.json assets/data/videos.json assets/data/search-index.json assets/img/yt/ division-2/videos/ division-2/index.html grand-theft-auto/ live-stream/ index.html sitemap.txt sitemap.xml sitemap-all.xml feed.xml
           if git diff --cached --quiet; then
             echo "No new videos."
             exit 0

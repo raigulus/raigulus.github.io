@@ -79,13 +79,15 @@ jobs:
             test -z "$(git ls-files -u)"
           done
 
-      - name: Synchronize generated site metadata
-        run: python3 scripts/sync_site_metadata.py
-
       - name: Generate landing page data
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
         run: python3 scripts/generate-landing-data.py
+
+      - name: Synchronize generated site metadata
+        run: |
+          python3 scripts/sync_site_metadata.py
+          python3 scripts/build_sitemap_all.py
 
       - name: Commit changes
         env:
@@ -104,7 +106,7 @@ jobs:
             division-2/builds/index.html \
             division-2/index.html \
             index.html \
-            sitemap.xml sitemap.txt llms.txt feed.xml; do
+            sitemap.xml sitemap-all.xml sitemap.txt llms.txt feed.xml; do
             [ -f "$f" ] && git add "$f" || true
           done
           git add sitemap-all.xml

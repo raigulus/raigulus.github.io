@@ -49,6 +49,8 @@ jobs:
       - name: Install dependencies
         run: |
           pip install --upgrade pip
+          pip install tzdata
+          python -m unittest scripts.test_gsc_report
       
       - name: Run Site Audit
         if: ${{ github.event.inputs.action == 'full' || github.event.inputs.action == 'audit-only' || github.event_name == 'schedule' }}
@@ -121,7 +123,6 @@ jobs:
             assets/data/rankings-history.json \
             assets/data/competitors.json \
             assets/data/competitor-history.json \
-            assets/data/gsc-analytics.json \
             assets/data/backlinks.json \
             assets/data/backlink-history.json; do
             if [ -f "$f" ]; then

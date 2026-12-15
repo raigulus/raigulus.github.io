@@ -168,7 +168,7 @@ def pages_missing_icons() -> list[str]:
     missing = []
     for page in sorted(ROOT.rglob("*.html")):
         if any(
-            part in {"_note_backups", ".git", ".omo", "node_modules"}
+            part in {"_note_backups", ".git", ".omo", "node_modules", "seo-reports"}
             for part in page.relative_to(ROOT).parts
         ):
             continue
@@ -195,6 +195,8 @@ def main() -> int:
     stale_files = []
     item_changes = 0
     for path in sorted(ROOT.rglob("*.html")):
+        if {"seo-reports", "_note_backups", ".git", ".omo", "node_modules"}.intersection(path.relative_to(ROOT).parts):
+            continue
         content, changes = sync_html(path, titles)
         if not changes:
             continue
