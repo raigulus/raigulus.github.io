@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T19:31:05Z",
+  "generated_at": "2026-12-16T20:06:27Z",
   "stats": {
-    "total_guides": 563,
+    "total_guides": 565,
     "exotics": 79,
     "patches": 33
   },
@@ -12,6 +12,24 @@
   },
   "latest_videos": [
     {
+      "title": "GTA 3 Triads and Tribulations Walkthrough",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-triads-and-tribulations-walkthrough-4k60-no/",
+      "youtube_url": "https://www.youtube.com/watch?v=kgdWcho5GaU",
+      "thumbnail": "/assets/img/yt/kgdWcho5GaU-hqdefault.jpg",
+      "published_date": "2026-12-16",
+      "cluster": "Grand Theft Auto",
+      "summary": "GTA 3 Triads and Tribulations mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
+    },
+    {
+      "title": "Division 2 Bluescreen Support Build | Tier 4, No Proto Gear",
+      "url": "https://raigulus.github.io/division-2/videos/division-2-bluescreen-support-build-tier-4-no-prot/",
+      "youtube_url": "https://www.youtube.com/watch?v=D2EGVGueNU0",
+      "thumbnail": "/assets/img/yt/D2EGVGueNU0-hqdefault.jpg",
+      "published_date": "2026-12-16",
+      "cluster": "escalation run",
+      "summary": "We took two supports and one DPS into Grand Washington Hotel on Tier 4. I ran Bluescreen with no prototype gear and no personal modifiers. We cleared it in…"
+    },
+    {
       "title": "GTA 3 Chaperone Walkthrough | 4K60 No Commentary",
       "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-chaperone-walkthrough-4k60-no-commentary/",
       "youtube_url": "https://www.youtube.com/watch?v=BV3rpjF9smY",
@@ -19,24 +37,6 @@
       "published_date": "2026-12-15",
       "cluster": "Grand Theft Auto",
       "summary": "GTA 3 Chaperone mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
-    },
-    {
-      "title": "Path of Exile 2 LIVE",
-      "url": "https://raigulus.github.io/live-stream/videos/path-of-exile-2-live-36-deaths-in-act-3-can-chat-s/",
-      "youtube_url": "https://www.youtube.com/watch?v=O3nOI75gA8g",
-      "thumbnail": "/assets/img/yt/O3nOI75gA8g-hqdefault.jpg",
-      "published_date": "2026-12-14",
-      "cluster": "live stream",
-      "summary": "I gave myself 9 deaths yesterday. I used 36. Today I’m back in Act 3 with a level 41 Deadeye and a question for chat. What would you change first, my gear or…"
-    },
-    {
-      "title": "GTA 3 Salvatore’s Called a Meeting Walkthrough",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-salvatore-s-called-a-meeting-walkthrough-4k6/",
-      "youtube_url": "https://www.youtube.com/watch?v=TelfKhFQ5r4",
-      "thumbnail": "/assets/img/yt/TelfKhFQ5r4-hqdefault.jpg",
-      "published_date": "2026-12-14",
-      "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 Salvatore’s Called a Meeting mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-16 19:05 UTC"
+    "last_checked": "2026-12-16 20:06 UTC"
   },
   "discord_members": 77,
   "next_reset_utc": "2026-12-17T08:00:00Z"
