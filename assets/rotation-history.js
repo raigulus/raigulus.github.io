@@ -1,0 +1,171 @@
+(() => {
+  const root = document.getElementById('rotation-history');
+  if (!root) return;
+  const refreshDay = () => {
+    if (day(Date.now()) !== day(now) || day(Date.now()-8*hour) !== day(now-8*hour)) {
+      if (!document.hidden && !root.contains(document.activeElement)) {
+        const note = root.querySelector('[data-refresh]');
+        if (!note) {
+          const a = node('a','A new UTC day or rotation has started. Refresh history.',root);
+          a.dataset.refresh = '1';
+          a.href = location.href.split('#')[0] + '#rotation-history';
+          a.addEventListener('click', ev => {ev.preventDefault();location.reload();});
+        }
+      }
+    }
+  };
+  const output = root.querySelector('[data-results]');
+  const node = (tag, text, parent = output) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    parent.append(el);
+    return el;
+  };
+  const day = ms => new Date(ms).toISOString().slice(0, 10);
+  const hour = 3600000;
+  const now = Date.now();
+  setInterval(refreshDay,60000);
+  const cutoff = day(now - 29 * 24 * hour);
+  function statusChart(checks) {
+    const rows = Object.entries(checks).filter(([t]) => t >= cutoff).sort();
+    if (!rows.length) throw Error();
+    output.replaceChildren();
+    const days = Array.from({length: 30}, (_, i) => day(now - (29-i)*24*hour));
+    const titles = {o:'Operational', m:'Maintenance', x:'Outage', p:'Problems', '?':'No data'};
+    node('p', 'Last archived check: ' + rows.at(-1)[0] + ' UTC');
+    ['PC','PlayStation','Xbox'].forEach((name, i) => {
+      const grid = node('div', '', output);
+      grid.className = 'rh-grid';
+      node('strong', name, grid);
+      for (const d of days) {
+        const flags = rows.filter(([t]) => t.startsWith(d)).map(([,v]) => v[i]);
+        const flag = ['x','p','m','o'].find(c => flags.includes(c)) || '?';
+        const tile = node('span', flag === 'o' ? '·' : flag.toUpperCase(), grid);
+        tile.dataset.state = flag;
+        tile.title = d + ' · ' + titles[flag] + ' · ' + flags.length + ' checks';
+        tile.setAttribute('aria-label', tile.title);
+      }
+    });
+    node('p', cutoff + ' → ' + day(now) + ' UTC · Each day shows the most severe observation.');
+    node('small','· Normal   M Maintenance   P Problems   X Outage   ? No data');
+    const periods = [];
+    for (const [stamp, codes] of rows) {
+      const ms = Date.parse(stamp.replace(' ','T')+'Z');
+      const prev = periods.at(-1);
+      if (prev && prev.codes === codes && ms-prev.end <= 1.5*hour) prev.end = ms;
+      else periods.push({codes,start:ms,end:ms});
+    }
+    const events = periods.reverse().filter(e => /[mpx]/.test(e.codes));
+    if (!events.length) node('p','No incidents observed in the available checks.');
+    const fmt = ms => new Date(ms).toISOString().slice(0,16).replace('T',' ');
+    for (const {codes,start,end} of events) {
+      const labels = [...codes].map((c,i) => ['PC','PS','Xbox'][i]+' '+titles[c]);
+      const label = new Set(codes).size === 1 ? titles[codes[0]]+' · All platforms' : labels.join(' / ');
+      node('p', label + ' — ' + fmt(start) + (end === start ? ' UTC · one check' :
+        ' to ' + fmt(end) + ' UTC · ' + Math.round((end-start)/60000) + ' min between observations'));
+    }
+  }
+  function finder(loot, live) {
+    let today = day(Date.now() - 8*hour);
+    let current = live && live.status === 'ok' && live.date === today;
+    const input = root.querySelector('input');
+    if (current) loot[today] = live.missions.map(m => [m.mission,m.loot]);
+    const rows = Object.entries(loot).filter(([d]) => d >= cutoff && d <= today)
+      .sort().reverse().flatMap(([d,pairs]) => pairs.map(([mission,item]) => ({d,mission,item})));
+    const itemTypes = {
+      "Acosta's Go-Bag": "Backpack",
+      "Acosta Kneepads": "Kneepad",
+      "Backfire": "SMG",
+      "Beacon": "Body Armor",
+      "Big Alejandro": "LMG",
+      "Bloody Knuckles": "Gloves",
+      "BTSU Datagloves": "Gloves",
+      "Bullet King": "LMG",
+      "Busy Little Bee": "Pistol",
+      "Caduceus": "Assault Rifle",
+      "Capacitor": "Assault Rifle",
+      "Centurion Scabbard": "Holster",
+      "Chameleon": "Assault Rifle",
+      "Doctor Home": "Rifle",
+      "Dread Edict": "Marksman Rifle",
+      "Exodus Gloves": "Gloves",
+      "Harrier Pride": "Backpack",
+      "Imperial Dynasty": "Holster",
+      "Iron Lung": "LMG",
+      "Lady Death": "SMG",
+      "Mantis": "Marksman Rifle",
+      "Memento": "Backpack",
+      "Mosquito": "Pistol",
+      "Nimble Holster": "Holster",
+      "NinjaBike Messenger Backpack": "Backpack",
+      "NinjaBike Messenger Kneepads": "Kneepad",
+      "Nurse's Kneepads": "Kneepad",
+      "Overdogs": "Gloves",
+      "Overlord": "Shotgun",
+      "Oxpecker": "SMG",
+      "Pakhan": "LMG",
+      "Pestilence": "LMG",
+      "Rugged Gauntlets": "Gloves",
+      "Sacrum Imperium": "Marksman Rifle",
+      "Sawyer's Kneepads": "Kneepad",
+      "Scorpio": "Shotgun",
+      "Shocker Punch": "Holster",
+      "Shroud": "Marksman Rifle",
+      "St. Elmo's Engine": "Assault Rifle",
+      "Strega": "Assault Rifle",
+      "Sweet Dreams": "Shotgun",
+      "Tardigrade Armor System": "Body Armor",
+      "Vile": "Mask",
+      "Waveform": "Holster"
+};
+    const targets = [...new Set(rows.map(r=>r.item))].sort();
+    [...targets,...Object.keys(itemTypes)].sort().forEach(t => node('option',t,root.querySelector('datalist')).value=t);
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+    function search() {
+      output.replaceChildren();
+      const key = norm(input.value);
+      const named = Object.keys(itemTypes).find(n=>norm(n) === key);
+      if (named) node("p", named+" · Match by category: "+itemTypes[named]+". Individual drops are random.");
+      const query = named ? norm(itemTypes[named]) : ({ar:'assaultrifle',mmr:'marksmanrifle',kneepads:'kneepad',chest:'bodyarmor'})[key] || key;
+      const exact = targets.some(t => norm(t) === query);
+      const matches = rows.filter(r => exact ? norm(r.item) === query :
+        norm(r.mission).includes(query) || norm(r.item).includes(query));
+      const active = matches.filter(r => current && r.d === today);
+      const older = matches.filter(r => r.d < today);
+      node('strong', !current ? 'Today’s rotation is unconfirmed.' : active.length ?
+        'Today · '+today : 'No match in today’s Escalation missions.');
+      for (const r of active) node('p',r.item+' — '+r.mission);
+      if (older.length) {
+        const detail = node('details','');
+        node('summary','Last seen before today: '+older[0].d+' · '+older[0].item+' — '+older[0].mission,detail);
+        for (const r of older) node('p',r.d+' · '+r.item+' — '+r.mission,detail);
+      } else node('p','No earlier match in the recorded rotations.');
+    }
+    input.value = (new URLSearchParams(location.search).get('target') || '').slice(0,80);
+    input.disabled = false;
+    input.addEventListener('input',search);
+    document.addEventListener('rg-loot', ({detail}) => {
+      const next = day(Date.now() - 8*hour);
+      if (today !== next || JSON.stringify(live) !== JSON.stringify(detail)) {
+        live = detail;
+        today = next;
+        current = live.status === 'ok' && live.date === today;
+        if (current) {
+          for (let i=rows.length-1;i>=0;i--) if (rows[i].d === today) rows.splice(i,1);
+          rows.unshift(...live.missions.map(m=>({d:today,item:m.loot,mission:m.mission})));
+        }
+        search();
+      }
+    });
+    search();
+  }
+  const get = async name => {
+    const r = await fetch('/assets/data/'+name+'.json',{cache:'no-store'});
+    if (!r.ok) throw Error();
+    return r.json();
+  };
+  const isLoot = !!root.querySelector('input');
+  Promise.all([get('rotation-history'),isLoot ? get('escalation-target-loot').catch(()=>null) : null])
+    .then(([history,live])=>isLoot ? finder(history.loot,live) : statusChart(history.checks))
+    .catch(()=>{ output.textContent='History unavailable. See the main tracker for the latest check.'; });
+})();

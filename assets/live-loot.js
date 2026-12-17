@@ -75,7 +75,7 @@
           link.setAttribute("aria-label", label + " for " + mission);
           const arrow = document.createElement("span");
           arrow.setAttribute("aria-hidden", "true");
-          arrow.textContent = "→";
+          arrow.textContent = "â†’";
           link.append(label, " ", arrow);
           actions.append(link);
         });
@@ -89,6 +89,7 @@
 
   function refreshLoot() {
     fetchJson("/assets/data/escalation-target-loot.json").then(function (data) {
+      if (data && Array.isArray(data.missions)) document.dispatchEvent(new CustomEvent("rg-loot", {detail:data}));
       const checked = data.last_checked || data.last_updated || data.fetched_at;
       if (!checked || !Array.isArray(data.missions)) return;
       const activeRotation = new Date(Date.now() - 8 * 60 * 60 * 1000).toISOString().slice(0, 10);

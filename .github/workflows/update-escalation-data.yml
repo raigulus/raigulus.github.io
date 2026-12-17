@@ -86,6 +86,7 @@ jobs:
 
       - name: Synchronize generated site metadata
         run: |
+          python3 scripts/rotation_history.py
           python3 scripts/sync_site_metadata.py
           python3 scripts/build_sitemap_all.py
 
@@ -98,6 +99,7 @@ jobs:
             assets/data/division-2-status.json \
             assets/data/discord_loot_state.json \
             assets/data/discord_videos_state.json \
+            assets/data/rotation-history.json \
             assets/data/landing-data.json \
             division-2/loot/index.html \
             division-2/server-status/index.html \

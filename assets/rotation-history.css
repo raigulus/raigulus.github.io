@@ -1,0 +1,13 @@
+#rotation-history{margin:1rem 0;padding:clamp(.75rem,2vw,1.2rem);border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:.8rem;background:color-mix(in srgb,currentColor 3%,transparent);font-size:.95rem}
+#rotation-history h2{margin:0 0 .5rem}
+#rotation-history p{margin:.4rem 0;line-height:1.55}
+#rotation-history input{display:block;width:100%;background:transparent;color:inherit;padding:.75rem;border:1px solid currentColor;border-radius:.5rem;margin:.5rem 0;font:inherit}
+#rotation-history summary{cursor:pointer;padding:.5rem 0}
+#rotation-history details[open]{max-height:18rem;overflow:auto}
+.rh-grid{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;margin:.65rem 0}
+.rh-grid strong{grid-column:1/-1}
+.rh-grid span{font:bold .75rem/1.65rem system-ui;text-align:center;border-radius:3px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.rh-grid [data-state=o]{background:color-mix(in srgb,#379782 37%,transparent)}
+.rh-grid [data-state=m]{background:#ffc56b;color:#281906}
+.rh-grid :is([data-state=x],[data-state=p]){background:#932e39;color:white}
+@media(max-width:600px){.rh-grid{grid-template-columns:repeat(15,minmax(0,1fr))}}

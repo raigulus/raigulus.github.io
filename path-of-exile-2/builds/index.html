@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PoE 2 build tracker | Raigulus</title>
-<meta name="description" content="Keep a local record of skills, gear and passive changes. Compare snapshots and copy a build for the Exile channel.">
+<title>PoE 2 Build Tracker | Deadeye Gear and Mana Checks</title>
+<meta name="description" content="Save local PoE 2 loadouts and compare Deadeye weapon damage, mana sustain and defensive changes between boss attempts.">
 <link rel="canonical" href="https://raigulus.github.io/path-of-exile-2/builds/">
-<meta property="og:title" content="PoE 2 build tracker | Raigulus"><meta property="og:url" content="https://raigulus.github.io/path-of-exile-2/builds/">
+<meta property="og:title" content="PoE 2 Build Tracker | Deadeye Gear and Mana Checks"><meta property="og:url" content="https://raigulus.github.io/path-of-exile-2/builds/">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Keep a local record of skills, gear and passive changes. Compare snapshots and copy a build for the Exile channel.">
+<meta property="og:description" content="Save local PoE 2 loadouts and compare Deadeye weapon damage, mana sustain and defensive changes between boss attempts.">
 <meta property="og:image" content="https://raigulus.github.io/path-of-exile-2/share.png">
 <meta property="og:image:alt" content="Raigulus · Path of Exile 2 Hub">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PoE 2 build tracker | Raigulus">
-<meta name="twitter:description" content="Keep a local record of skills, gear and passive changes. Compare snapshots and copy a build for the Exile channel.">
+<meta name="twitter:title" content="PoE 2 Build Tracker | Deadeye Gear and Mana Checks">
+<meta name="twitter:description" content="Save local PoE 2 loadouts and compare Deadeye weapon damage, mana sustain and defensive changes between boss attempts.">
 <meta name="twitter:image" content="https://raigulus.github.io/path-of-exile-2/share.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://raigulus.github.io/path-of-exile-2/builds/", "name": "PoE 2 build tracker", "description": "Keep a local record of skills, gear and passive changes. Compare snapshots and copy a build for the Exile channel.", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://raigulus.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Path of Exile 2", "item": "https://raigulus.github.io/path-of-exile-2/"}, {"@type": "ListItem", "position": 3, "name": "PoE 2 build tracker", "item": "https://raigulus.github.io/path-of-exile-2/builds/"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://raigulus.github.io/path-of-exile-2/builds/", "name": "PoE 2 Build Tracker | Deadeye Gear and Mana Checks", "description": "Save local PoE 2 loadouts and compare Deadeye weapon damage, mana sustain and defensive changes between boss attempts.", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://raigulus.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Path of Exile 2", "item": "https://raigulus.github.io/path-of-exile-2/"}, {"@type": "ListItem", "position": 3, "name": "PoE 2 build tracker", "item": "https://raigulus.github.io/path-of-exile-2/builds/"}]}}</script>
 <script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/styles-critical.css"><link rel="stylesheet" href="/assets/styles-deferred.css"><link rel="stylesheet" href="/path-of-exile-2/poe.css">
 <script defer src="/assets/site.js"></script><script defer src="/assets/search.js"></script><script defer src="/path-of-exile-2/poe.js"></script>
@@ -78,7 +78,12 @@
 <nav class="tabs" aria-label="Path of Exile 2"><a href="/path-of-exile-2/">Overview</a><a href="/path-of-exile-2/server-status/">Status</a><a href="/path-of-exile-2/patch-notes/">Patches</a><a href="/path-of-exile-2/league/">League</a><a href="/path-of-exile-2/currency/">Currency</a><a href="/path-of-exile-2/twitch-drops/">Drops</a><a href="/path-of-exile-2/bosses/">Bosses</a><a href="/path-of-exile-2/journey/">Journey</a><a href="/path-of-exile-2/builds/" aria-current="page">Builds</a></nav>
 <div class="hero"><div class="eyebrow">Raigulus / PoE 2 / Builds</div><h1>PoE 2 build tracker</h1><p>Keep a local record of skills, gear and passive changes. Compare snapshots and copy a build for the Exile channel.</p></div>
 <h2>My snapshots</h2><p>Saved in this browser only. Use Copy to share a text summary yourself. Clearing site data removes saved builds.</p><form class="panel" id="builder"><div class="grid"><label>Build<input name="Build" maxlength="100" required></label><label>Class<input name="Class" maxlength="100" required></label><label>Level<input name="Level" maxlength="100" required></label><label>Main skill<input name="Main skill" maxlength="100" required></label><label>Gear<input name="Gear" maxlength="100" required></label><label>Passive changes<input name="Passive changes" maxlength="100" required></label></div><button>Save snapshot</button></form><div id="buildlist" aria-live="polite"></div><h2>Campaign reference</h2><div class="row"><div><b>Deadeye · Level 35</b><small>See the character at the end of Day 2. No unverified item rolls.</small></div><a href="https://youtu.be/25l6FHvsY1c?t=13282">Watch ↗</a></div>
-<footer class="end"><p><a href="/discord/">Join Discord</a> · Choose Exile, then <a href="https://discord.com/channels/1170714894509805680/1579667231372083322">open the builds discussion ↗</a>.</p>
+<section class="panel" id="retry">
+<h2>Deadeye: what to change after a failed boss attempt</h2>
+<ol><li><strong>Empty mana flask?</strong> Save your current skill and supports first. Compare the cost per use with your attacks per second. A 12-mana attack at three attacks per second costs roughly 36 mana per second while firing.</li>
+<li><strong>Taking one big hit?</strong> Write down your life and resistances in the gear field. Swap one item, then check what you lost along with what you gained. A bow upgrade cannot fix a missed dodge.</li>
+<li><strong>Running out of time?</strong> Compare how much boss life remains after the same attack cycle. Keep your skill setup fixed while comparing bows so you can tell which change helped.</li></ol>
+<p><a href="https://youtu.be/4TEs3KrERSE?t=41">See the Day 3 mana problem</a> · <a href="/path-of-exile-2/bosses/#act-three">Review Act 3 positioning</a> · <a href="/path-of-exile-2/currency/#orbs">Check crafting options</a></p></section><footer class="end"><p><a href="/discord/">Join Discord</a> · Choose Exile, then <a href="https://discord.com/channels/1170714894509805680/1579667231372083322">open the builds discussion ↗</a>.</p>
 <small>Path of Exile 2 belongs to <a href="https://pathofexile2.com/">Grinding Gear Games</a>. This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Gameplay by Raigulus. Prices by <a href="https://poe.ninja/poe2/economy">poe.ninja</a>. <a href="/feedback/">Report a correction</a></small></footer>
 </main><div class="site-search-overlay" id="site-search-overlay" role="dialog" aria-modal="true" aria-label="Search the Raigulus archive" hidden>
   <div class="site-search-panel">

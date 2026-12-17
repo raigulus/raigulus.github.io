@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PoE 2 currency exchange | Raigulus</title>
-<meta name="description" content="Estimate a trade in the current challenge league. Check the rate in game before you accept.">
+<title>PoE 2 Currency Exchange | Divine, Exalted and Chaos Orbs</title>
+<meta name="description" content="Compare PoE 2 exchange rates and learn what Divine, Exalted and Chaos Orbs change on an item before you trade or craft.">
 <link rel="canonical" href="https://raigulus.github.io/path-of-exile-2/currency/">
-<meta property="og:title" content="PoE 2 currency exchange | Raigulus"><meta property="og:url" content="https://raigulus.github.io/path-of-exile-2/currency/">
+<meta property="og:title" content="PoE 2 Currency Exchange | Divine, Exalted and Chaos Orbs"><meta property="og:url" content="https://raigulus.github.io/path-of-exile-2/currency/">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Estimate a trade in the current challenge league. Check the rate in game before you accept.">
+<meta property="og:description" content="Compare PoE 2 exchange rates and learn what Divine, Exalted and Chaos Orbs change on an item before you trade or craft.">
 <meta property="og:image" content="https://raigulus.github.io/path-of-exile-2/share.png">
 <meta property="og:image:alt" content="Raigulus · Path of Exile 2 Hub">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PoE 2 currency exchange | Raigulus">
-<meta name="twitter:description" content="Estimate a trade in the current challenge league. Check the rate in game before you accept.">
+<meta name="twitter:title" content="PoE 2 Currency Exchange | Divine, Exalted and Chaos Orbs">
+<meta name="twitter:description" content="Compare PoE 2 exchange rates and learn what Divine, Exalted and Chaos Orbs change on an item before you trade or craft.">
 <meta name="twitter:image" content="https://raigulus.github.io/path-of-exile-2/share.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://raigulus.github.io/path-of-exile-2/currency/", "name": "PoE 2 currency exchange", "description": "Estimate a trade in the current challenge league. Check the rate in game before you accept.", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://raigulus.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Path of Exile 2", "item": "https://raigulus.github.io/path-of-exile-2/"}, {"@type": "ListItem", "position": 3, "name": "PoE 2 currency exchange", "item": "https://raigulus.github.io/path-of-exile-2/currency/"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://raigulus.github.io/path-of-exile-2/currency/", "name": "PoE 2 Currency Exchange | Divine, Exalted and Chaos Orbs", "description": "Compare PoE 2 exchange rates and learn what Divine, Exalted and Chaos Orbs change on an item before you trade or craft.", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://raigulus.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Path of Exile 2", "item": "https://raigulus.github.io/path-of-exile-2/"}, {"@type": "ListItem", "position": 3, "name": "PoE 2 currency exchange", "item": "https://raigulus.github.io/path-of-exile-2/currency/"}]}}</script>
 <script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/styles-critical.css"><link rel="stylesheet" href="/assets/styles-deferred.css"><link rel="stylesheet" href="/path-of-exile-2/poe.css">
 <script defer src="/assets/site.js"></script><script defer src="/assets/search.js"></script><script defer src="/path-of-exile-2/poe.js"></script>
@@ -78,7 +78,16 @@
 <nav class="tabs" aria-label="Path of Exile 2"><a href="/path-of-exile-2/">Overview</a><a href="/path-of-exile-2/server-status/">Status</a><a href="/path-of-exile-2/patch-notes/">Patches</a><a href="/path-of-exile-2/league/">League</a><a href="/path-of-exile-2/currency/" aria-current="page">Currency</a><a href="/path-of-exile-2/twitch-drops/">Drops</a><a href="/path-of-exile-2/bosses/">Bosses</a><a href="/path-of-exile-2/journey/">Journey</a><a href="/path-of-exile-2/builds/">Builds</a></nav>
 <div class="hero"><div class="eyebrow">Raigulus / PoE 2 / Currency</div><h1>PoE 2 currency exchange</h1><p>Estimate a trade in the current challenge league. Check the rate in game before you accept.</p></div>
 <div class="panel"><p id="stamp">Loading exchange snapshot…</p><div class="grid"><label>Amount<input type="number" min="0" step="any" id="amt" value="1"></label><label>From<select id="from"></select></label><label>To<select id="to"></select></label></div><button id="swap">Swap currencies</button><output id="total" aria-live="polite"></output><small>Estimates from <a href="https://poe.ninja/poe2/economy">poe.ninja</a> · <a href="https://poe.ninja/docs/api">API reference</a>. No trading or account access. Values may differ from executable orders.</small></div><h2>Common rates</h2><div id="rates" aria-live="polite"></div>
-<footer class="end"><p><a href="/discord/">Join Discord</a> · Choose Exile, then <a href="https://discord.com/channels/1170714894509805680/1581798909078929438">open the currency discussion ↗</a>.</p>
+<section class="panel" id="orbs">
+<h2>Which orb should I use?</h2>
+<h3>Divine Orb — change the numbers</h3>
+<p>A Divine Orb rerolls numerical values on existing modifiers. It can make a good roll worse. If your bow lacks the modifier you want, a Divine won’t add it. <a href="https://youtu.be/4TEs3KrERSE?t=20">Watch the Day 3 Divine Orb drop</a>.</p>
+<h3>Exalted Orb — fill an open slot</h3>
+<p>An Exalted Orb adds a random modifier to an eligible rare item. Check that the item has room for the kind of modifier you want. An open suffix won’t help if you need a prefix.</p>
+<h3>Chaos Orb — risk an existing modifier</h3>
+<p>A standard Chaos Orb removes a random modifier and adds another on a rare item. If losing your best resistance would break your build, price a replacement first.</p>
+<p>For a trade, compare the same currency pair in both directions. Check how many units are actually available at the displayed price before selling a large stack.</p>
+<p><a href="https://poe2db.tw/us/Modifiers">Modifier reference</a> · <a href="https://poe2db.tw/us/Item_Rarity">Currency and rarity</a> · <a href="/path-of-exile-2/builds/#retry">Compare gear changes</a></p></section><footer class="end"><p><a href="/discord/">Join Discord</a> · Choose Exile, then <a href="https://discord.com/channels/1170714894509805680/1581798909078929438">open the currency discussion ↗</a>.</p>
 <small>Path of Exile 2 belongs to <a href="https://pathofexile2.com/">Grinding Gear Games</a>. This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Gameplay by Raigulus. Prices by <a href="https://poe.ninja/poe2/economy">poe.ninja</a>. <a href="/feedback/">Report a correction</a></small></footer>
 </main><div class="site-search-overlay" id="site-search-overlay" role="dialog" aria-modal="true" aria-label="Search the Raigulus archive" hidden>
   <div class="site-search-panel">
