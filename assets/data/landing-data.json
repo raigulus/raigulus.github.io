@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T01:05:12Z",
+  "generated_at": "2026-12-17T02:05:12Z",
   "stats": {
-    "total_guides": 565,
+    "total_guides": 566,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "Path of Exile 2 LIVE",
+      "url": "https://raigulus.github.io/live-stream/videos/path-of-exile-2-live-finally-in-act-4-level-44-dea/",
+      "youtube_url": "https://www.youtube.com/watch?v=C4ujjUrPjBQ",
+      "thumbnail": "/assets/img/yt/C4ujjUrPjBQ-hqdefault.jpg",
+      "published_date": "2026-12-16",
+      "cluster": "live stream",
+      "summary": "I hit level 44 and died 30 seconds later. At least we beat Doryani and made it to Kingsmarch. Tonight we’re exploring Act 4 on my first Path of Exile 2…"
+    },
     {
       "title": "GTA 3 Triads and Tribulations Walkthrough",
       "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-triads-and-tribulations-walkthrough-4k60-no/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-16",
       "cluster": "escalation run",
       "summary": "We took two supports and one DPS into Grand Washington Hotel on Tier 4. I ran Bluescreen with no prototype gear and no personal modifiers. We cleared it in…"
-    },
-    {
-      "title": "GTA 3 Chaperone Walkthrough | 4K60 No Commentary",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-chaperone-walkthrough-4k60-no-commentary/",
-      "youtube_url": "https://www.youtube.com/watch?v=BV3rpjF9smY",
-      "thumbnail": "/assets/img/yt/BV3rpjF9smY-hqdefault.jpg",
-      "published_date": "2026-12-15",
-      "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 Chaperone mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-17 01:05 UTC"
+    "last_checked": "2026-12-17 02:05 UTC"
   },
   "discord_members": 77,
   "next_reset_utc": "2026-12-17T08:00:00Z"
