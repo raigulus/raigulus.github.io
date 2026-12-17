@@ -33,6 +33,17 @@ NAVIGATION = (
         ("Dark Zone", "/division-2/dark-zone-surge/"),
         ("PvP", "/division-2/pvp/"),
     )),
+    ("PoE 2", "/path-of-exile-2/", (
+        ("Path of Exile 2 Hub", "/path-of-exile-2/"),
+        ("Server Status", "/path-of-exile-2/server-status/"),
+        ("League Countdown", "/path-of-exile-2/league/"),
+        ("Patch Notes", "/path-of-exile-2/patch-notes/"),
+        ("Twitch Drops", "/path-of-exile-2/twitch-drops/"),
+        ("Boss Guides", "/path-of-exile-2/bosses/"),
+        ("Builds", "/path-of-exile-2/builds/"),
+        ("Currency", "/path-of-exile-2/currency/"),
+        ("Playthrough", "/path-of-exile-2/journey/"),
+    )),
     ("GTA III", "/grand-theft-auto/", ()),
     ("Diablo 4", "/diablo-4/", (
         ("Diablo 4 Hub", "/diablo-4/"),
