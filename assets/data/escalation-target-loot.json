@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "rotation": "Weekly Escalation Rotation",
   "missions": [
     {
       "mission": "Pathway Park",
-      "loot": "Rigger"
+      "loot": "Tipping Scales"
     },
     {
       "mission": "Camp White Oak",
-      "loot": "Umbra Initiative"
+      "loot": "Hard Wired"
     },
     {
       "mission": "Grand Washington Hotel",
-      "loot": "Sokolov Concern"
+      "loot": "Pistol"
     },
     {
       "mission": "Jefferson Trade Center",
-      "loot": "Measured Assembly"
+      "loot": "Sokolov Concern"
     },
     {
       "mission": "Federal Emergency Bunker",
-      "loot": "Lengmo"
+      "loot": "Electrique"
     }
   ],
   "vendor_caches": [
@@ -30,19 +30,19 @@
     },
     {
       "type": "Gear",
-      "item": "Backpacks"
+      "item": "Chest Pieces"
     }
   ],
-  "last_updated": "2026-12-16 09:01",
-  "last_checked": "2026-12-17 07:05 UTC",
-  "parsed_at": "2026-12-17T07:05:08.937590+00:00",
+  "last_updated": "2026-12-17 09:01",
+  "last_checked": "2026-12-17 08:05 UTC",
+  "parsed_at": "2026-12-17T08:05:11.992809+00:00",
   "status": "ok",
-  "fetched_at": "2026-12-17T07:05:08.937590+00:00",
+  "fetched_at": "2026-12-17T08:05:11.992809+00:00",
   "next_expected_update": "After 08:00 UTC, when the source publishes",
   "snapshot_note": "This snapshot matches the current daily loot rotation.",
   "vendor_highlights": [],
   "vendor_highlights_status": "pending",
-  "vendor_highlights_checked": "2026-12-17 07:05 UTC",
+  "vendor_highlights_checked": "2026-12-17 08:05 UTC",
   "vendor_highlights_date": "",
   "vendor_highlights_note": "Waiting for the first dated vendor highlight snapshot."
 }
