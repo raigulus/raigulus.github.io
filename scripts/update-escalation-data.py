@@ -661,7 +661,7 @@ def render_loot_cards(missions, media, esc):
         loot = item.get("loot") or "Pending"
         guide = media.get(mission_key(mission), {})
         image = guide.get("image")
-        picture = f'<img src="{esc(image)}" alt="" width="320" height="180" decoding="async">' if image else ""
+        picture = f'<img src="{esc(image)}" alt="{esc(mission)} mission video preview" width="320" height="180" decoding="async">' if image else ""
         icon = LOOT_SLOT_ICONS.get(loot.lower(), "backpack")
         links = [(guide["url"], guide["label"])] if guide else []
         if guide.get("build_url"):
@@ -673,7 +673,7 @@ def render_loot_cards(missions, media, esc):
         if actions:
             actions = f'<div class="loot-card-actions">{actions}</div>'
         cards.append(f"""          <li class="loot-mission-card">
-            <div class="loot-card-art" aria-hidden="true">{picture}</div>
+            <div class="loot-card-art">{picture}</div>
             <div class="loot-card-content">
               <h3>{esc(mission)}</h3>
               <p class="loot-card-target"><img src="/assets/img/build-maker/empty-{icon}.png" alt="" width="22" height="22">{esc(loot)}</p>
@@ -808,11 +808,12 @@ def render_status_live_html(data):
     error_row = ""
     if data.get("error"):
         error_row = f"<tr><th>Last error</th><td>{esc(data.get('error'))}</td></tr>"
-    lead = (
-        "Servers appear operational. Check today's loot before you play."
-        if status == "operational"
-        else "Servers do not look clean right now based on public Ubisoft status pages."
-    )
+    lead = {
+        "operational": "Ubisoft reported normal service at the last check.",
+        "maintenance": "Ubisoft reported maintenance at the last check. See the platform breakdown and maintenance notices below.",
+        "problems": "Ubisoft reported service issues. Check your platform below.",
+        "outage": "Ubisoft reported an outage. Check the latest notice before reconnecting.",
+    }.get(status, "Current server status is unconfirmed. Check Ubisoft directly before troubleshooting your connection.")
     return f"""<!-- division-2-status-live-start -->
         <h2>Current Server Status</h2>
         <p>{esc(lead)}</p>

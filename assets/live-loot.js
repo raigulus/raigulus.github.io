@@ -44,11 +44,10 @@
 
       const art = document.createElement("div");
       art.className = "loot-card-art";
-      art.setAttribute("aria-hidden", "true");
       if (guide && guide.image) {
         const image = new Image(320, 180);
         image.src = guide.image;
-        image.alt = "";
+        image.alt = mission + " mission video preview";
         image.decoding = "async";
         art.append(image);
       }
