@@ -76,6 +76,29 @@ load('publisher','publisher',items=>{
   add(row,'strong',item.title);
  }
 });
+// Keep the server-rendered archive available if the feed is offline.
+if(el('replays')) fetch('/path-of-exile-2/journey.json',{cache:'no-cache'})
+ .then(res=>res.json()).then(rows=>{
+  const latest=el('latest-run');
+  const archive=el('replays');
+  if(!Array.isArray(rows)||rows.length<=archive.children.length)return;
+  if(!rows.every((r,i)=>r.day===i+1&&/^[A-Za-z0-9_-]{11}$/.test(r.video)&&
+    typeof r.class==='string'&&Number.isInteger(r.level)&&Number.isInteger(r.deaths)))return;
+  const extra=document.createDocumentFragment();
+  for(const r of rows.slice(archive.children.length).reverse()){
+   const row=add(extra,'div','','row'), info=add(row,'div');
+   add(info,'b','Day '+r.day+' · '+r.class);
+   add(info,'small','Level '+r.level+' · '+r.deaths+(r.deaths===1?' death':' deaths'));
+   link(row,'Watch Day '+r.day,'https://youtu.be/'+r.video);
+  }
+  const r=rows.at(-1);
+  latest.href='https://youtu.be/'+r.video;
+  latest.replaceChildren();
+  add(latest,'small','Day '+r.day+' · Latest replay');
+  add(latest,'h3',r.class+' · Level '+r.level);
+  add(latest,'span','Watch the full session ↗');
+  archive.prepend(extra);
+ }).catch(()=>{ /* Static replay links remain usable. */ });
 load('journey','runs',rows=>{
  const last=rows.at(-1),t=rows.reduce((n,r)=>n+r.deaths,0);
  add(el('runs'),'h2',last.class+' · Level '+last.level+' · '+t+' recorded deaths');
