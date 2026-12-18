@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-18T18:05:19Z",
+  "generated_at": "2026-12-18T19:05:39Z",
   "stats": {
-    "total_guides": 567,
+    "total_guides": 568,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "GTA 3 Blow Fish Walkthrough | 4K60 No Commentary",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-blow-fish-walkthrough-4k60-no-commentary/",
+      "youtube_url": "https://www.youtube.com/watch?v=7_32z5D00R8",
+      "thumbnail": "/assets/img/yt/7_32z5D00R8-hqdefault.jpg",
+      "published_date": "2026-12-18",
+      "cluster": "Grand Theft Auto",
+      "summary": "GTA 3 Blow Fish mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
+    },
     {
       "title": "GTA 3 Trial by Fire Walkthrough | 4K60 No Commentary",
       "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-trial-by-fire-walkthrough-4k60-no-commentary/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-16",
       "cluster": "live stream",
       "summary": "I hit level 44 and died 30 seconds later. At least we beat Doryani and made it to Kingsmarch. Tonight we’re exploring Act 4 on my first Path of Exile 2…"
-    },
-    {
-      "title": "GTA 3 Triads and Tribulations Walkthrough",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-triads-and-tribulations-walkthrough-4k60-no/",
-      "youtube_url": "https://www.youtube.com/watch?v=kgdWcho5GaU",
-      "thumbnail": "/assets/img/yt/kgdWcho5GaU-hqdefault.jpg",
-      "published_date": "2026-12-16",
-      "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 Triads and Tribulations mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-18 18:05 UTC"
+    "last_checked": "2026-12-18 19:05 UTC"
   },
   "discord_members": 78,
   "next_reset_utc": "2026-12-19T08:00:00Z"
