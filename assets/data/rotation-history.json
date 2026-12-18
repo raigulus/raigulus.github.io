@@ -752,7 +752,8 @@
   "2026-12-18 04:05": "ooo",
   "2026-12-18 05:05": "ooo",
   "2026-12-18 06:05": "ooo",
-  "2026-12-18 07:05": "ooo"
+  "2026-12-18 07:05": "ooo",
+  "2026-12-18 08:05": "ooo"
  },
  "loot": {
   "2026-11-19": [
@@ -1391,6 +1392,28 @@
    [
     "Federal Emergency Bunker",
     "Electrique"
+   ]
+  ],
+  "2026-12-18": [
+   [
+    "Pathway Park",
+    "Habsburg Guard"
+   ],
+   [
+    "Camp White Oak",
+    "Tipping Scales"
+   ],
+   [
+    "Grand Washington Hotel",
+    "Richter & Kaiser GmbH"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Golan Gear Ltd"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Legatus S.p.A."
    ]
   ]
  }
