@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "rotation": "Weekly Escalation Rotation",
   "missions": [
     {
       "mission": "Pathway Park",
-      "loot": "Habsburg Guard"
+      "loot": "Future Initiative"
     },
     {
       "mission": "Camp White Oak",
-      "loot": "Tipping Scales"
+      "loot": "Rifle"
     },
     {
       "mission": "Grand Washington Hotel",
-      "loot": "Richter & Kaiser GmbH"
+      "loot": "Legatus S.p.A."
     },
     {
       "mission": "Jefferson Trade Center",
-      "loot": "Golan Gear Ltd"
+      "loot": "Breaking Point"
     },
     {
       "mission": "Federal Emergency Bunker",
-      "loot": "Legatus S.p.A."
+      "loot": "Assault Rifle"
     }
   ],
   "vendor_caches": [
@@ -30,19 +30,19 @@
     },
     {
       "type": "Gear",
-      "item": "Chest Pieces"
+      "item": "Kneepads"
     }
   ],
-  "last_updated": "2026-12-18 09:01",
-  "last_checked": "2026-12-19 07:05 UTC",
-  "parsed_at": "2026-12-19T07:05:14.532457+00:00",
+  "last_updated": "2026-12-19 09:01",
+  "last_checked": "2026-12-19 08:05 UTC",
+  "parsed_at": "2026-12-19T08:05:13.870500+00:00",
   "status": "ok",
-  "fetched_at": "2026-12-19T07:05:14.532457+00:00",
+  "fetched_at": "2026-12-19T08:05:13.870500+00:00",
   "next_expected_update": "After 08:00 UTC, when the source publishes",
   "snapshot_note": "This snapshot matches the current daily loot rotation.",
   "vendor_highlights": [],
   "vendor_highlights_status": "pending",
-  "vendor_highlights_checked": "2026-12-19 07:05 UTC",
+  "vendor_highlights_checked": "2026-12-19 08:05 UTC",
   "vendor_highlights_date": "",
   "vendor_highlights_note": "Waiting for the first dated vendor highlight snapshot."
 }
