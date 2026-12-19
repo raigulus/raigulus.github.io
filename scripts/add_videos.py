@@ -674,7 +674,7 @@ def main() -> int:
             "duration": str(spec.get("duration_seconds") or ""),
             "has_exact_chapters": bool(spec.get("chapters")),
             "page_last_checked": TODAY,
-            "game": "gta" if gta else "division-2",
+            "game": "path-of-exile-2" if live and spec.get("game") == "path-of-exile-2" else ("gta" if gta else "division-2"),
             "tags": tags,
             # internal-only helpers (stripped before writing videos.json)
             "_slug": slug,

@@ -5,6 +5,16 @@ from discover_youtube import channel_durations, description_chapters
 
 
 class VideoMetadataTest(unittest.TestCase):
+    def test_poe_replay_identity(self):
+        from discover_youtube import site_title, detect_game, is_live_stream
+        title = "Path of Exile 2 LIVE | Can My Deadeye Hit 50 Without Dying? (Day 6)"
+        self.assertTrue(is_live_stream(title))
+        self.assertFalse(is_live_stream(title, metadata={"live_status": "not_live"}))
+        self.assertEqual(detect_game(title), "path-of-exile-2")
+        self.assertIn("Day 6 | Can My Deadeye", site_title(title))
+        self.assertLessEqual(len(site_title(title)), 60)
+        self.assertFalse(is_live_stream("PoE 2 Live Events Explained"))
+
     def test_channel_duration_fallback_reads_only_duration_badges(self):
         def listing(video_id, badge):
             return {"lockupViewModel": {

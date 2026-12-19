@@ -66,6 +66,8 @@ def is_live_stream(title, description="", metadata=None):
         return False
     t = (title or "").lower()
     d = (description or "").lower()
+    if re.match(r"^(?:poe\s*2|path of exile 2)\s+live\s*[|–—:-]", t):
+        return True
     return bool(re.match(r"^(?:🔴\s*)?live\b|^the division 2\s*(?:[:|–-]\s*)?(?:🔴\s*)?live\b", t)) or any(
         k in d for k in ("livestream on 30+", "live stream |", "live stream –", "🔴 live")
     )
@@ -78,6 +80,8 @@ def detect_game(title, description=""):
     so game detection must run before the activity keyword rules.
     """
     title = title or ""
+    if re.search(r"\b(?:poe\s*2|path of exile 2)\b", title, re.I):
+        return "path-of-exile-2"
     if GTA_TITLE.search(title):
         return "gta"
     if DIVISION_TITLE.search(title):
@@ -117,6 +121,16 @@ def clean_mission(title):
 
 def site_title(title):
     t = re.sub(r"\s+", " ", title).strip()
+    live = re.match(r"^(?:poe\s*2|path of exile 2)\s+live\s*[|–—:-]\s*(.+)", t, re.I)
+    if live:
+        detail = live[1]
+        day = re.search(r"\bDay\s+(\d+)\b", detail, re.I)
+        prefix = "Path of Exile 2" + (f" Day {day[1]}" if day else " Live")
+        if day:
+            detail = (detail[:day.start()] + detail[day.end():]).strip(" ()|–—•:-")
+        if detail:
+            t = f"{prefix} | {detail}"
+            return t if len(t) <= 60 else t[:61].rsplit(" ", 1)[0].rstrip("|–—:,- ")
     if len(t) <= 60:
         return t
     main = re.split(r"\s+[|–—]\s+", t, maxsplit=1)[0].strip()
@@ -449,7 +463,7 @@ def main():
             "slug": slugify(title, item["video_id"]),
             "title": site_title(title),
             "youtube_url": f"https://www.youtube.com/watch?v={item['video_id']}",
-            "mission": clean_mission(title),
+            "mission": site_title(title) if game == "path-of-exile-2" else clean_mission(title),
             "cluster": cluster,
             "game": game,
             "difficulty": "PvP" if cluster == "pvp/archive clip" else "",
