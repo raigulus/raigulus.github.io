@@ -739,7 +739,8 @@
   "2026-12-20 04:05": "ooo",
   "2026-12-20 05:05": "ooo",
   "2026-12-20 06:05": "ooo",
-  "2026-12-20 07:05": "ooo"
+  "2026-12-20 07:05": "ooo",
+  "2026-12-20 08:05": "ooo"
  },
  "loot": {
   "2026-11-21": [
@@ -1378,6 +1379,28 @@
    [
     "Federal Emergency Bunker",
     "Assault Rifle"
+   ]
+  ],
+  "2026-12-20": [
+   [
+    "Pathway Park",
+    "Concentrated Company"
+   ],
+   [
+    "Camp White Oak",
+    "Hunters Fury"
+   ],
+   [
+    "Grand Washington Hotel",
+    "Lengmo"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Unit Alloys"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Kneepad"
    ]
   ]
  }
