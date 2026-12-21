@@ -1,731 +1,6 @@
 {
   "snapshots": [
     {
-      "date": "2026-09-17T02:08:54.521117",
-      "results": [
-        {
-          "keyword": "division 2 targeted loot",
-          "clicks": 3,
-          "impressions": 113,
-          "ctr": 0.00850091471852723,
-          "position": 38.84395978039148
-        },
-        {
-          "keyword": "division 2 dark hours raid",
-          "clicks": 1,
-          "impressions": 69,
-          "ctr": 0.0032921658764530903,
-          "position": 24.395012966614736
-        },
-        {
-          "keyword": "division 2 iron horse raid",
-          "clicks": 10,
-          "impressions": 122,
-          "ctr": 0.09454386614597553,
-          "position": 15.911540314730134
-        },
-        {
-          "keyword": "division 2 gear sets 2026",
-          "clicks": 8,
-          "impressions": 37,
-          "ctr": 0.09522305378385482,
-          "position": 30.37804275387098
-        },
-        {
-          "keyword": "division 2 best builds",
-          "clicks": 8,
-          "impressions": 21,
-          "ctr": 0.022438352407389697,
-          "position": 15.020354253220187
-        },
-        {
-          "keyword": "division 2 exotic weapons",
-          "clicks": 1,
-          "impressions": 52,
-          "ctr": 0.09914672356482689,
-          "position": 28.881658980244623
-        },
-        {
-          "keyword": "division 2 exotic armor",
-          "clicks": 6,
-          "impressions": 55,
-          "ctr": 0.09938887563473688,
-          "position": 26.31487104042022
-        },
-        {
-          "keyword": "division 2 patch notes",
-          "clicks": 6,
-          "impressions": 80,
-          "ctr": 0.05105298954601023,
-          "position": 6.359981473852686
-        },
-        {
-          "keyword": "division 2 title update 19",
-          "clicks": 2,
-          "impressions": 156,
-          "ctr": 0.07826149923825948,
-          "position": 19.62183051388161
-        },
-        {
-          "keyword": "division 2 season 2026",
-          "clicks": 8,
-          "impressions": 95,
-          "ctr": 0.06349483856314041,
-          "position": 4.386932661304054
-        },
-        {
-          "keyword": "division 2 summit guide",
-          "clicks": 6,
-          "impressions": 53,
-          "ctr": 0.008397305600458338,
-          "position": 13.029877777830189
-        },
-        {
-          "keyword": "division 2 countdown guide",
-          "clicks": 10,
-          "impressions": 76,
-          "ctr": 0.025349318095501484,
-          "position": 18.987736332444793
-        },
-        {
-          "keyword": "division 2 conflict guide",
-          "clicks": 1,
-          "impressions": 112,
-          "ctr": 0.09160172212127232,
-          "position": 25.5127214842964
-        },
-        {
-          "keyword": "division 2 dz guide",
-          "clicks": 5,
-          "impressions": 84,
-          "ctr": 0.003833121067641876,
-          "position": 16.744216497278597
-        },
-        {
-          "keyword": "division 2 builds 2026",
-          "clicks": 2,
-          "impressions": 32,
-          "ctr": 0.050394172056719845,
-          "position": 8.909969439993702
-        },
-        {
-          "keyword": "division 2 raid guide",
-          "clicks": 9,
-          "impressions": 116,
-          "ctr": 0.044946376432573334,
-          "position": 14.28373860196693
-        },
-        {
-          "keyword": "division 2 loot tracker",
-          "clicks": 5,
-          "impressions": 189,
-          "ctr": 0.039709553474927696,
-          "position": 15.668154998483036
-        },
-        {
-          "keyword": "division 2 global events",
-          "clicks": 1,
-          "impressions": 114,
-          "ctr": 0.05322166233434207,
-          "position": 12.34127393970992
-        },
-        {
-          "keyword": "division 2 new york DLC",
-          "clicks": 8,
-          "impressions": 150,
-          "ctr": 0.039968385917029295,
-          "position": 27.99274597273455
-        },
-        {
-          "keyword": "the division 2 wiki",
-          "clicks": 6,
-          "impressions": 110,
-          "ctr": 0.037384268584365166,
-          "position": 29.077597910593376
-        }
-      ]
-    },
-    {
-      "date": "2026-09-17T02:16:22.749613",
-      "results": [
-        {
-          "keyword": "division 2 targeted loot",
-          "clicks": 10,
-          "impressions": 164,
-          "ctr": 0.03490035665932306,
-          "position": 12.990724536474943
-        },
-        {
-          "keyword": "division 2 dark hours raid",
-          "clicks": 3,
-          "impressions": 71,
-          "ctr": 0.04503917107976614,
-          "position": 34.91259389225239
-        },
-        {
-          "keyword": "division 2 iron horse raid",
-          "clicks": 5,
-          "impressions": 112,
-          "ctr": 0.021692082238013347,
-          "position": 28.85866332799329
-        },
-        {
-          "keyword": "division 2 gear sets 2026",
-          "clicks": 0,
-          "impressions": 159,
-          "ctr": 0.014940451842576098,
-          "position": 42.00438138663692
-        },
-        {
-          "keyword": "division 2 best builds",
-          "clicks": 9,
-          "impressions": 114,
-          "ctr": 0.0766887216859464,
-          "position": 14.634670879795456
-        },
-        {
-          "keyword": "division 2 exotic weapons",
-          "clicks": 4,
-          "impressions": 134,
-          "ctr": 0.045174867181480706,
-          "position": 4.935214494079071
-        },
-        {
-          "keyword": "division 2 exotic armor",
-          "clicks": 0,
-          "impressions": 111,
-          "ctr": 0.0639110973112185,
-          "position": 21.854735186521978
-        },
-        {
-          "keyword": "division 2 patch notes",
-          "clicks": 0,
-          "impressions": 185,
-          "ctr": 0.09774883066624523,
-          "position": 2.9441373431290456
-        },
-        {
-          "keyword": "division 2 title update 19",
-          "clicks": 3,
-          "impressions": 110,
-          "ctr": 0.06009156947705072,
-          "position": 20.797411639525574
-        },
-        {
-          "keyword": "division 2 season 2026",
-          "clicks": 7,
-          "impressions": 139,
-          "ctr": 0.044310184239039666,
-          "position": 8.367778400896967
-        },
-        {
-          "keyword": "division 2 summit guide",
-          "clicks": 0,
-          "impressions": 85,
-          "ctr": 0.08725185238490135,
-          "position": 35.376621809307544
-        },
-        {
-          "keyword": "division 2 countdown guide",
-          "clicks": 0,
-          "impressions": 145,
-          "ctr": 0.06792173732796818,
-          "position": 6.896501776366493
-        },
-        {
-          "keyword": "division 2 conflict guide",
-          "clicks": 3,
-          "impressions": 75,
-          "ctr": 0.004799975584188832,
-          "position": 49.1029951177921
-        },
-        {
-          "keyword": "division 2 dz guide",
-          "clicks": 5,
-          "impressions": 79,
-          "ctr": 0.0263223751692004,
-          "position": 25.67591512621345
-        },
-        {
-          "keyword": "division 2 builds 2026",
-          "clicks": 4,
-          "impressions": 157,
-          "ctr": 0.07679509822328176,
-          "position": 5.164531499369877
-        },
-        {
-          "keyword": "division 2 raid guide",
-          "clicks": 4,
-          "impressions": 184,
-          "ctr": 0.015086634687183154,
-          "position": 3.9480735113745062
-        },
-        {
-          "keyword": "division 2 loot tracker",
-          "clicks": 5,
-          "impressions": 112,
-          "ctr": 0.006960529494936297,
-          "position": 42.93233527173429
-        },
-        {
-          "keyword": "division 2 global events",
-          "clicks": 10,
-          "impressions": 123,
-          "ctr": 0.052487013203441506,
-          "position": 41.96208095930652
-        },
-        {
-          "keyword": "division 2 new york DLC",
-          "clicks": 8,
-          "impressions": 141,
-          "ctr": 0.027340851455774084,
-          "position": 38.487334245342225
-        },
-        {
-          "keyword": "the division 2 wiki",
-          "clicks": 3,
-          "impressions": 30,
-          "ctr": 0.08367075348273323,
-          "position": 29.071391259872403
-        }
-      ]
-    },
-    {
-      "date": "2026-09-17T02:20:29.149176",
-      "results": [
-        {
-          "keyword": "division 2 targeted loot",
-          "clicks": 5,
-          "impressions": 55,
-          "ctr": 0.005460882531732137,
-          "position": 12.95642708490807
-        },
-        {
-          "keyword": "division 2 dark hours raid",
-          "clicks": 3,
-          "impressions": 16,
-          "ctr": 0.020268387069394645,
-          "position": 22.662517367813358
-        },
-        {
-          "keyword": "division 2 iron horse raid",
-          "clicks": 9,
-          "impressions": 80,
-          "ctr": 0.003164566326097618,
-          "position": 41.07375646886147
-        },
-        {
-          "keyword": "division 2 gear sets 2026",
-          "clicks": 3,
-          "impressions": 59,
-          "ctr": 0.07228379170913457,
-          "position": 21.093969640132183
-        },
-        {
-          "keyword": "division 2 best builds",
-          "clicks": 5,
-          "impressions": 94,
-          "ctr": 0.06113183909786807,
-          "position": 34.74627593890048
-        },
-        {
-          "keyword": "division 2 exotic weapons",
-          "clicks": 7,
-          "impressions": 95,
-          "ctr": 0.08046302511083626,
-          "position": 37.14835134431458
-        },
-        {
-          "keyword": "division 2 exotic armor",
-          "clicks": 1,
-          "impressions": 11,
-          "ctr": 0.005771165496542552,
-          "position": 30.012760620373037
-        },
-        {
-          "keyword": "division 2 patch notes",
-          "clicks": 5,
-          "impressions": 109,
-          "ctr": 0.09407757629597711,
-          "position": 16.412638178283814
-        },
-        {
-          "keyword": "division 2 title update 19",
-          "clicks": 10,
-          "impressions": 89,
-          "ctr": 0.05838572410762915,
-          "position": 10.966892853355889
-        },
-        {
-          "keyword": "division 2 season 2026",
-          "clicks": 0,
-          "impressions": 57,
-          "ctr": 0.07134436540972426,
-          "position": 23.289609803196445
-        },
-        {
-          "keyword": "division 2 summit guide",
-          "clicks": 2,
-          "impressions": 148,
-          "ctr": 0.0332059281647789,
-          "position": 46.46023550017326
-        },
-        {
-          "keyword": "division 2 countdown guide",
-          "clicks": 8,
-          "impressions": 90,
-          "ctr": 0.000522614014652456,
-          "position": 24.1104551881945
-        },
-        {
-          "keyword": "division 2 conflict guide",
-          "clicks": 8,
-          "impressions": 145,
-          "ctr": 0.04245465750771398,
-          "position": 43.57580488910762
-        },
-        {
-          "keyword": "division 2 dz guide",
-          "clicks": 4,
-          "impressions": 45,
-          "ctr": 0.06575485719666249,
-          "position": 4.755319294761836
-        },
-        {
-          "keyword": "division 2 builds 2026",
-          "clicks": 3,
-          "impressions": 49,
-          "ctr": 0.0214110248146708,
-          "position": 15.767824952981215
-        },
-        {
-          "keyword": "division 2 raid guide",
-          "clicks": 5,
-          "impressions": 44,
-          "ctr": 0.019352925533737145,
-          "position": 2.4222462767368236
-        },
-        {
-          "keyword": "division 2 loot tracker",
-          "clicks": 3,
-          "impressions": 33,
-          "ctr": 0.046446933328064724,
-          "position": 7.226697825978805
-        },
-        {
-          "keyword": "division 2 global events",
-          "clicks": 5,
-          "impressions": 23,
-          "ctr": 0.022811352547698872,
-          "position": 43.087057395692504
-        },
-        {
-          "keyword": "division 2 new york DLC",
-          "clicks": 2,
-          "impressions": 30,
-          "ctr": 0.006857853457100072,
-          "position": 8.206577360859315
-        },
-        {
-          "keyword": "the division 2 wiki",
-          "clicks": 1,
-          "impressions": 128,
-          "ctr": 0.07850929686636383,
-          "position": 21.29597867368678
-        }
-      ]
-    },
-    {
-      "date": "2026-09-17T02:29:41.258005",
-      "results": [
-        {
-          "keyword": "division 2 targeted loot",
-          "clicks": 0,
-          "impressions": 2,
-          "ctr": 0,
-          "position": 8
-        },
-        {
-          "keyword": "division 2 dark hours raid",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 iron horse raid",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 gear sets 2026",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 best builds",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 exotic weapons",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 exotic armor",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 patch notes",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 title update 19",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 season 2026",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 summit guide",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 countdown guide",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 conflict guide",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 dz guide",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 builds 2026",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 raid guide",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 loot tracker",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 global events",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 new york DLC",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "the division 2 wiki",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        }
-      ]
-    },
-    {
-      "date": "2026-09-21T15:27:13.610131",
-      "results": [
-        {
-          "keyword": "division 2 targeted loot",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 dark hours raid",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 iron horse raid",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 gear sets 2026",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 best builds",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 exotic weapons",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 exotic armor",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 patch notes",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 title update 19",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 season 2026",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 summit guide",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 countdown guide",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 conflict guide",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 dz guide",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 builds 2026",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 raid guide",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 loot tracker",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 global events",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "division 2 new york DLC",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        },
-        {
-          "keyword": "the division 2 wiki",
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": 0
-        }
-      ]
-    },
-    {
       "date": "2026-09-28T17:08:50.163913",
       "results": [
         {
@@ -2467,6 +1742,151 @@
     },
     {
       "date": "2026-12-15T06:11:54.904532",
+      "results": [
+        {
+          "keyword": "division 2 targeted loot",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 dark hours raid",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 iron horse raid",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 gear sets 2026",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 best builds",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 exotic weapons",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 exotic armor",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 patch notes",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 title update 19",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 season 2026",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 summit guide",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 countdown guide",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 conflict guide",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 dz guide",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 builds 2026",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 raid guide",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 loot tracker",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 global events",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "division 2 new york DLC",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        },
+        {
+          "keyword": "the division 2 wiki",
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T18:21:40.433023",
       "results": [
         {
           "keyword": "division 2 targeted loot",
