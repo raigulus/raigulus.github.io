@@ -1,48 +1,48 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "rotation": "Weekly Escalation Rotation",
   "missions": [
     {
       "mission": "Pathway Park",
-      "loot": "Concentrated Company"
+      "loot": "Aegis"
     },
     {
       "mission": "Camp White Oak",
-      "loot": "Hunters Fury"
+      "loot": "Eclipse Protocol"
     },
     {
       "mission": "Grand Washington Hotel",
-      "loot": "Lengmo"
+      "loot": "Wyvern Wear"
     },
     {
       "mission": "Jefferson Trade Center",
-      "loot": "Unit Alloys"
+      "loot": "Belstone Armory"
     },
     {
       "mission": "Federal Emergency Bunker",
-      "loot": "Kneepad"
+      "loot": "Measured Assembly"
     }
   ],
   "vendor_caches": [
     {
       "type": "Weapons",
-      "item": "Shotguns"
+      "item": "Assault Rifles"
     },
     {
       "type": "Gear",
-      "item": "Chest Pieces"
+      "item": "Masks"
     }
   ],
-  "last_updated": "2026-12-20 09:01",
-  "last_checked": "2026-12-21 07:05 UTC",
-  "parsed_at": "2026-12-21T07:05:20.054458+00:00",
+  "last_updated": "2026-12-21 09:01",
+  "last_checked": "2026-12-21 08:05 UTC",
+  "parsed_at": "2026-12-21T08:05:12.789222+00:00",
   "status": "ok",
-  "fetched_at": "2026-12-21T07:05:20.054458+00:00",
+  "fetched_at": "2026-12-21T08:05:12.789222+00:00",
   "next_expected_update": "After 08:00 UTC, when the source publishes",
   "snapshot_note": "This snapshot matches the current daily loot rotation.",
   "vendor_highlights": [],
   "vendor_highlights_status": "pending",
-  "vendor_highlights_checked": "2026-12-21 07:05 UTC",
+  "vendor_highlights_checked": "2026-12-21 08:05 UTC",
   "vendor_highlights_date": "",
   "vendor_highlights_note": "Waiting for the first dated vendor highlight snapshot."
 }
