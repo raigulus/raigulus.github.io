@@ -52,7 +52,7 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install tzdata
-          python -m unittest scripts.test_gsc_report
+          python -m unittest scripts.test_gsc_report scripts.test_keyword_tracker
       
       - name: Run Site Audit
         if: ${{ github.event.inputs.action == 'full' || github.event.inputs.action == 'audit-only' || github.event_name == 'schedule' }}
@@ -66,6 +66,7 @@ jobs:
         continue-on-error: true
       
       - name: Track Keywords
+        id: keyword_tracking
         if: ${{ github.event.inputs.action == 'full' || github.event.inputs.action == 'keywords-only' || github.event_name == 'schedule' }}
         env:
           GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
@@ -73,7 +74,7 @@ jobs:
           GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
         run: |
           echo "Tracking keywords..."
-          python scripts/seo/keyword_tracker.py track --days 7
+          python scripts/seo/keyword_tracker.py track --days 7 &&
           python scripts/seo/keyword_tracker.py report
         continue-on-error: true
       
@@ -159,3 +160,11 @@ jobs:
             git fetch origin "refs/heads/$GITHUB_REF_NAME"
             git rebase FETCH_HEAD
           done
+
+      # Independent audits can finish, but a failed keyword collection must
+      # make the workflow visibly fail (no failed rankings snapshot is written).
+      - name: Fail workflow if keyword tracking failed
+        if: ${{ always() && steps.keyword_tracking.outcome == 'failure' }}
+        run: |
+          echo "::error::Keyword tracking failed; inspect the Track Keywords logs."
+          exit 1
