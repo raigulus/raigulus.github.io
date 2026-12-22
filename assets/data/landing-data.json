@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-22T19:05:17Z",
+  "generated_at": "2026-12-22T20:05:22Z",
   "stats": {
-    "total_guides": 574,
+    "total_guides": 575,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "GTA 3 Bomb Da Base: Act I Walkthrough | 4K60 No Commentary",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-bomb-da-base-act-i-walkthrough-4k60-no-comme/",
+      "youtube_url": "https://www.youtube.com/watch?v=6EmRUGc2cbc",
+      "thumbnail": "/assets/img/yt/6EmRUGc2cbc-hqdefault.jpg",
+      "published_date": "2026-12-22",
+      "cluster": "Grand Theft Auto",
+      "summary": "GTA 3 Bomb Da Base: Act I mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
+    },
     {
       "title": "GTA 3 Cutting the Grass Walkthrough | 4K60 No Commentary",
       "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-cutting-the-grass-walkthrough-4k60-no-commen/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-21",
       "cluster": "escalation run",
       "summary": "I ran Camp White Oak four times on Tier 4 Escalation with Big Alejandro and four pieces of Negotiator’s Dilemma. None of my six armor slots had prototype gear.…"
-    },
-    {
-      "title": "GTA 3 Her Lover Walkthrough | 4K60 No Commentary",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-her-lover-walkthrough-4k60-no-commentary/",
-      "youtube_url": "https://www.youtube.com/watch?v=39djTg2EQFU",
-      "thumbnail": "/assets/img/yt/39djTg2EQFU-hqdefault.jpg",
-      "published_date": "2026-12-20",
-      "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 Her Lover mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-22 19:05 UTC"
+    "last_checked": "2026-12-22 20:05 UTC"
   },
   "discord_members": 82,
   "next_reset_utc": "2026-12-23T08:00:00Z"
