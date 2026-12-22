@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-21T23:05:18Z",
+  "generated_at": "2026-12-22T00:05:23Z",
   "stats": {
-    "total_guides": 572,
+    "total_guides": 573,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "GTA 3 Cutting the Grass Walkthrough | 4K60 No Commentary",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-cutting-the-grass-walkthrough-4k60-no-commen/",
+      "youtube_url": "https://www.youtube.com/watch?v=FsZBp_fi3ac",
+      "thumbnail": "/assets/img/yt/FsZBp_fi3ac-hqdefault.jpg",
+      "published_date": "2026-12-21",
+      "cluster": "Grand Theft Auto",
+      "summary": "GTA 3 Cutting the Grass mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
+    },
     {
       "title": "Division 2 Negotiator’s Dilemma Build",
       "url": "https://raigulus.github.io/division-2/videos/division-2-negotiator-s-dilemma-build-tier-4-escal/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-20",
       "cluster": "Grand Theft Auto",
       "summary": "GTA 3 Her Lover mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
-    },
-    {
-      "title": "GTA 3 Big ’N’ Veiny Walkthrough | 4K60 No Commentary",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-big-n-veiny-walkthrough-4k60-no-commentary/",
-      "youtube_url": "https://www.youtube.com/watch?v=zZnHBF1JMj0",
-      "thumbnail": "/assets/img/yt/zZnHBF1JMj0-hqdefault.jpg",
-      "published_date": "2026-12-19",
-      "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 Big ’N’ Veiny mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-21 23:05 UTC"
+    "last_checked": "2026-12-22 00:05 UTC"
   },
   "discord_members": 81,
   "next_reset_utc": "2026-12-22T08:00:00Z"
