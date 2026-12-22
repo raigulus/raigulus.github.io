@@ -725,7 +725,8 @@
   "2026-12-22 04:05": "ooo",
   "2026-12-22 05:05": "ooo",
   "2026-12-22 06:05": "ooo",
-  "2026-12-22 07:05": "ooo"
+  "2026-12-22 07:05": "ooo",
+  "2026-12-22 08:05": "ooo"
  },
  "loot": {
   "2026-11-23": [
@@ -1364,6 +1365,28 @@
    [
     "Federal Emergency Bunker",
     "Measured Assembly"
+   ]
+  ],
+  "2026-12-22": [
+   [
+    "Liberty Island",
+    "China Light Industries"
+   ],
+   [
+    "Potomac Event Center",
+    "Mask"
+   ],
+   [
+    "American History Museum",
+    "Douglas & Harding"
+   ],
+   [
+    "Jefferson Plaza",
+    "True Patriot"
+   ],
+   [
+    "Air & Space Museum",
+    "Golan Gear Ltd"
    ]
   ]
  }
