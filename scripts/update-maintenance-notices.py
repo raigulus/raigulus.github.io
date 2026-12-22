@@ -16,6 +16,7 @@ Copyright rules enforced here (do not weaken):
 """
 
 import html
+import re
 import json
 import urllib.request
 from datetime import datetime, timezone
@@ -64,6 +65,22 @@ def latest_notice(items):
         if best is None or it.get("date", 0) > best.get("date", 0):
             best = it
     return best
+
+
+def confirmed_return(notice):
+    """Only accept one explicit dated UTC end, never infer from posting time."""
+    if not notice:
+        return None
+    text = html.unescape(re.sub('<[^>]*>', ' ', notice.get('contents') or ''))
+    matches = re.findall(r'\b(?:ends? at|ends? on|end time|scheduled end|maintenance ends?)\s*:?\s*(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d)\s*UTC\b', text, re.I)
+    if len(matches) == 1:
+        try:
+            dt = datetime.fromisoformat('T'.join(matches[0])).replace(tzinfo=timezone.utc)
+            if 0 < dt.timestamp() - notice.get('date', 0) <= 14*86400:
+                return dt.isoformat()
+        except ValueError:
+            pass
+    return None
 
 
 def fmt_date(epoch):
@@ -124,6 +141,7 @@ def main():
     record = {
         "appid": APPID,
         "gid": gid,
+        "end_utc": confirmed_return(notice),
         "title": notice.get("title") if notice else None,
         "date": fmt_date(notice.get("date", 0)) if notice else None,
         "url": notice.get("url") if notice else None,

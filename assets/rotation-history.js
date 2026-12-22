@@ -48,6 +48,16 @@
     });
     node('p', cutoff + ' → ' + day(now) + ' UTC · Each day shows the most severe observation.');
     node('small','· Normal   M Maintenance   P Problems   X Outage   ? No data');
+    for (const [i,name] of ['PC','PlayStation','Xbox'].entries()) {
+      let outages=0, last=0, samples=0;
+      for (const [stamp,codes] of rows) {
+        const ms=Date.parse(stamp.replace(' ','T')+'Z');
+        if (/^[ompx]$/.test(codes[i])) samples++;
+        if (codes[i]==='x' && (!last || ms-last>1.5*hour)) outages++;
+        last=codes[i]==='x' ? ms : 0;
+      }
+      node('p',name+' · '+(samples ? outages+' observed outage periods across '+samples+' checks' : 'No verified checks'));
+    }
     const periods = [];
     for (const [stamp, codes] of rows) {
       const ms = Date.parse(stamp.replace(' ','T')+'Z');

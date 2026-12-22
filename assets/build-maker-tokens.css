@@ -819,3 +819,15 @@
 @media (max-width: 600px) {
   .bm-workbench .bm-discord-share { min-height: 40px; }
 }
+
+.bm-starters [hidden]{display:none!important}
+.bm-starters{grid-template-columns:minmax(0,1fr)}
+.rg-tools,#rg-sheet{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.bm-starters :is(select,button){border:1px solid var(--bm-rule);border-radius:6px;color:var(--rg-text-primary);background:var(--rg-bg-surface);padding:6px;cursor:pointer;font:inherit;font-size:13px}
+.bm-starters .bm-preset button{margin-left:5px;font-size:18px;border:0;background:transparent}
+.bm-starters .bm-preset button[aria-pressed=true]{color:var(--action-bg)}
+#rg-sheet table select{width:100%}
+#rg-sheet > select{width:calc(50% - 4px);min-width:0}
+#rg-sheet table{width:100%;table-layout:fixed;font-size:13px;text-align:left}
+#rg-sheet :is(td,th){border-bottom:1px solid var(--bm-rule);padding:5px;overflow-wrap:anywhere;white-space:normal}
+#rg-sheet th{width:21%}

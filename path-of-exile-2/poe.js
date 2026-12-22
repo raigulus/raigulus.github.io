@@ -112,9 +112,13 @@ load('journey','runs',rows=>{
 
 load('videos','clips',clips=>{
  if(clips.length)el('clips').replaceChildren();
- for(const r of clips.slice(0,10)){
+ const replay = ['x6wWvmPn3cY','25l6FHvsY1c','wvpiQFNggFA'];
+ const day = {xWjFK1Dha2g:1,uYsj048DkE4:1,vTe3Yfm_B14:1,ygK_pXo4GqM:1,'0agUQewTOAk':1,M2QtpFoKevo:1,R8Z9o8NsYOY:1,OZxLcRoX6nA:1,FcIncMpbmkc:1,rjDafALsUYQ:1,O1YzVbeMg4M:2,'4TEs3KrERSE':3,Hf6eg30lA0g:3};
+ for(const r of clips.filter(r=>!r.title.includes('LIVE |')).slice(0,10)){
   const row=add(el('clips'),'div','','row');
-  link(row,r.title,'https://youtu.be/'+r.id);add(row,'small',r.published);
+  link(row,r.title,'https://youtu.be/'+r.id);const note=add(row,'small',r.published+' · ');
+  const d=day[r.id];
+  link(note,d?'Day '+d+' full run':'Browse replays',d?'https://youtu.be/'+replay[d-1]:'/path-of-exile-2/journey/');
  }
 });
 if(el('find')){

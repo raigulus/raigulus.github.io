@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="/assets/styles-critical.css">
   <link rel="stylesheet" href="/assets/styles-deferred.css" media="print" data-defer-css>
   <noscript><link rel="stylesheet" href="/assets/styles-deferred.css"></noscript>
-  <link rel="stylesheet" href="/assets/build-maker-tokens.css?v=4">
+  <link rel="stylesheet" href="/assets/build-maker-tokens.css?v=5">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/assets/search.js" defer></script>
@@ -115,7 +115,12 @@
         <h1>Division 2 Build Maker &amp; Loadout Planner</h1>
         <p class="bm-lede">Pick a slot to start. Your stats update as you swap pieces. Need a starting point? Browse the <a href="/division-2/builds/">builds I’ve tested</a>.</p>
         <div class="bm-starters">
-          <h2>Run presets</h2>
+          <h2 id="run-library">Run presets</h2>
+          <div class="rg-tools" hidden>
+            <label>Show <select id="rg-filter"><option value="">All runs</option><option>PvE</option><option>Solo</option><option>Group</option><option>No Prototype</option><option>PvP</option><option>Favorites</option></select></label>
+            <button type="button" id="rg-compare">Compare two</button>
+            <small id="rg-result" role="status"></small>
+          </div>
           <div class="bm-preset-grid">
             <div class="bm-preset">
               <a href="/division-2/build-maker/#eyJtIjoiUm95YWwgV29ya3MgTWFzayIsImMiOiJSb3lhbCBXb3JrcyBDaGVzdCIsImIiOiJMZW5nbW8gQmFja3BhY2siLCJnIjoiQ29udHJhY3RvcidzIEdsb3ZlcyIsImgiOiJMZW5nbW8gSG9sc3RlciIsImsiOiJGb3gncyBQcmF5ZXIiLCJ3MSI6IkJsdWVzY3JlZW4ifQ" target="_blank" rel="noopener" aria-label="Open DCD Bluescreen preset"><strong>Bluescreen</strong><small>DCD Headquarters · Tier 4</small><span aria-hidden="true">↗</span></a>
@@ -137,9 +142,14 @@
               <a href="/division-2/build-maker/#eyJtIjoiU3RyaWtlcidzIEJhdHRsZWdlYXIgTWFzayIsImciOiJTdHJpa2VyJ3MgQmF0dGxlZ2VhciBHbG92ZXMiLCJoIjoiU3RyaWtlcidzIEJhdHRsZWdlYXIgSG9sc3RlciIsImsiOiJTdHJpa2VyJ3MgQmF0dGxlZ2VhciBLbmVlcGFkcyJ9" target="_blank" rel="noopener"><strong>Striker’s Battlegear</strong><small>DCD · Solo starting point</small><span aria-hidden="true">↗</span></a>
               <a class="bm-preset-run" href="/division-2/videos/the-division-2-dcd-headquarters-tier-10-solo-clear-striker-frenzy/">Watch run</a>
             </div>
+            <div class="bm-preset" data-guide="true">
+              <a href="/division-2/videos/the-division-2-conflict-pvp-liberty-perfection-build-4v4-skirmish/"><strong>Liberty Perfection</strong><small>Conflict · PvP video only</small><span aria-hidden="true">↗</span></a>
+            </div>
           </div>
+          <div id="rg-sheet" hidden></div>
           <details class="bm-preset-details">
             <summary>What’s in the presets</summary>
+            <p>Stars mark favorites on this device. Compare the suggested pieces before opening a run. Open slots are yours to fill. Use Copy link in the planner and <a href="/discord/">join Discord</a> to post in <a href="https://discord.com/channels/1170714894509805680/1539617856101023795">#d2-builds</a>.</p>
             <p><strong>Negotiator’s vs. Striker.</strong> Both start with four pieces and two free slots. Use Negotiator’s for groups of targets and test Striker when you can keep landing shots on one enemy. The planner shows gear stats. Compare real clear times separately.</p>
             <p><strong>Bluescreen support.</strong> The hotel trio ran two supports. Check the inventory in the recording for exact slot placement and rolls.</p>
             <p><strong>Bluescreen.</strong> Two Royal Works, two Lengmo, Contractor’s Gloves and Fox’s Prayer. Redline Overdrive was active in the run.</p>
@@ -285,5 +295,6 @@
     <p class="meta site-search-footnote">Press <kbd>/</kbd> to open, <kbd>Esc</kbd> to close.</p>
   </div>
 </div>
+<script defer src="/assets/run-library.js"></script>
 </body>
 </html>
