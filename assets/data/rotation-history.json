@@ -721,7 +721,8 @@
   "2026-12-23 04:05": "ooo",
   "2026-12-23 05:05": "ooo",
   "2026-12-23 06:05": "ooo",
-  "2026-12-23 07:05": "ooo"
+  "2026-12-23 07:05": "ooo",
+  "2026-12-23 08:05": "ooo"
  },
  "loot": {
   "2026-11-24": [
@@ -1360,6 +1361,28 @@
    [
     "Air & Space Museum",
     "Golan Gear Ltd"
+   ]
+  ],
+  "2026-12-23": [
+   [
+    "Liberty Island",
+    "Gear Mods"
+   ],
+   [
+    "Potomac Event Center",
+    "Brazos de Arcabuz"
+   ],
+   [
+    "American History Museum",
+    "Aegis"
+   ],
+   [
+    "Jefferson Plaza",
+    "Unit Alloys"
+   ],
+   [
+    "Air & Space Museum",
+    "Sokolov Concern"
    ]
   ]
  }
