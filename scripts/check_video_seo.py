@@ -6,7 +6,7 @@ import re
 import subprocess
 from collections import Counter
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,9 +18,18 @@ def previous(path):
     return json.loads(subprocess.check_output(["git", "show", "HEAD:" + path], cwd=ROOT))
 
 
+def youtube_id(url):
+    parsed = urlsplit(url)
+    if parsed.path == "/watch":
+        return parse_qs(parsed.query).get("v", [""])[0]
+    if parsed.path.startswith(("/shorts/", "/live/")) or parsed.hostname == "youtu.be":
+        return parsed.path.rstrip("/").split("/")[-1]
+    return ""
+
+
 def check_page(record, page, sitemap):
     url, title = record["url"], record["title"].strip()
-    video_id = record["youtube_url"].split("v=")[-1].split("&")[0]
+    video_id = youtube_id(record["youtube_url"])
     errors = []
     for tag in ("title", "h1"):
         values = re.findall(fr"<{tag}[^>]*>(.*?)</{tag}>", page, re.S | re.I)
@@ -62,7 +71,7 @@ def main():
     checked = set()
     failures = []
     for r in records:
-        vid = r["youtube_url"].split("v=")[-1].split("&")[0]
+        vid = youtube_id(r["youtube_url"])
         prior = old.get(r["youtube_url"])
         changed = not prior or any(prior.get(k) != r.get(k) for k in ("title", "url", "summary", "cluster", "tags"))
         if not changed and vid not in args.check_id:

@@ -52,6 +52,10 @@ def clean_summary(text):
             line.strip() for line in paragraph.splitlines()
             if line.strip() and not line.lstrip().startswith(("#", "http://", "https://"))
         ]
+        lines = [line for line in lines if not re.search(
+            r"(?i)^(?:welcome back,?\s*agents!?\W*|(?:today['’]s loot|reset countdown|server status|full guide[^:]*)\s*:?\s*https?://.*)$|\[build / loadout\]",
+            line,
+        )]
         if lines:
             return re.sub(r"\*\*([^*]+)\*\*", r"\1", " ".join(lines))
     return ""

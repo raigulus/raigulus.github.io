@@ -5,6 +5,14 @@ from discover_youtube import channel_durations, description_chapters
 
 
 class VideoMetadataTest(unittest.TestCase):
+    def test_short_url_and_intro(self):
+        from check_video_seo import youtube_id
+        from discover_youtube import clean_summary
+        for path in ("shorts/KVlvh-RCkms?feature=share", "watch?v=KVlvh-RCkms&t=20", "live/KVlvh-RCkms"):
+            self.assertEqual(youtube_id("https://www.youtube.com/" + path), "KVlvh-RCkms")
+        for intro in ("Welcome back, Agents! 🧡", "Today's Loot: https://example.org/", "PvP [build / loadout]"):
+            self.assertEqual(clean_summary(intro + "\n\nFull run here."), "Full run here.")
+
     def test_poe_replay_identity(self):
         from discover_youtube import site_title, detect_game, is_live_stream
         title = "Path of Exile 2 LIVE | Can My Deadeye Hit 50 Without Dying? (Day 6)"
