@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T21:05:36Z",
+  "generated_at": "2026-12-23T22:05:20Z",
   "stats": {
-    "total_guides": 575,
+    "total_guides": 576,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "GTA 3 Bomb Da Base: Act II Walkthrough | 4K60 No Commentary",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-bomb-da-base-act-ii-walkthrough-4k60-no-comm/",
+      "youtube_url": "https://www.youtube.com/watch?v=IYb-IFtqVDA",
+      "thumbnail": "/assets/img/yt/IYb-IFtqVDA-hqdefault.jpg",
+      "published_date": "2026-12-23",
+      "cluster": "Grand Theft Auto",
+      "summary": "GTA 3 Bomb Da Base: Act II mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
+    },
     {
       "title": "GTA 3 Bomb Da Base: Act I Walkthrough | 4K60 No Commentary",
       "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-bomb-da-base-act-i-walkthrough-4k60-no-comme/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-21",
       "cluster": "Grand Theft Auto",
       "summary": "GTA 3 Cutting the Grass mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
-    },
-    {
-      "title": "Division 2 Negotiator’s Dilemma Build | Tier 4, 0 Prototypes",
-      "url": "https://raigulus.github.io/division-2/videos/division-2-negotiator-s-dilemma-build-tier-4-escal/",
-      "youtube_url": "https://www.youtube.com/watch?v=a3GPprVwoqQ",
-      "thumbnail": "/assets/img/yt/a3GPprVwoqQ-hqdefault.jpg",
-      "published_date": "2026-12-21",
-      "cluster": "escalation run",
-      "summary": "I ran Camp White Oak four times on Tier 4 Escalation with Big Alejandro and four pieces of Negotiator’s Dilemma. None of my six armor slots had prototype gear.…"
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-23 21:05 UTC"
+    "last_checked": "2026-12-23 22:05 UTC"
   },
   "discord_members": 82,
   "next_reset_utc": "2026-12-24T08:00:00Z"
