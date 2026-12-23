@@ -1,4 +1,4 @@
-"""Check new video pages before the YouTube import workflow commits them."""
+"""Check new and retitled video pages before the YouTube import workflow commits them."""
 import argparse
 import html
 import json
@@ -55,7 +55,7 @@ def main():
     parser.add_argument("--check-id", action="append", default=[])
     args = parser.parse_args()
     records = json.loads((ROOT / VIDEOS).read_text(encoding="utf8"))
-    old = {r["youtube_url"] for r in previous(VIDEOS)}
+    old = {r["youtube_url"]: r for r in previous(VIDEOS)}
     titles = Counter(r["title"].strip().casefold() for r in records)
     summaries = Counter(r.get("summary", "").strip().casefold() for r in records)
     sitemap = Counter(e.text for e in ElementTree.parse(ROOT / "sitemap-all.xml").iterfind(".//{*}loc"))
@@ -63,7 +63,9 @@ def main():
     failures = []
     for r in records:
         vid = r["youtube_url"].split("v=")[-1].split("&")[0]
-        if r["youtube_url"] in old and vid not in args.check_id:
+        prior = old.get(r["youtube_url"])
+        changed = not prior or any(prior.get(k) != r.get(k) for k in ("title", "url", "summary", "cluster", "tags"))
+        if not changed and vid not in args.check_id:
             continue
         path = urlsplit(r["url"]).path.strip("/")
         page = (ROOT / path / "index.html").read_text(encoding="utf8")
