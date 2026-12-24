@@ -42,5 +42,4 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-Sitemap: https://raigulus.github.io/sitemap-all.xml
-Sitemap: https://raigulus.github.io/sitemap-guides.xml
+Sitemap: https://raigulus.github.io/sitemap.xml

@@ -171,7 +171,7 @@ def update_hub(title: str, slug: str, url: str, date: str) -> None:
 
 def update_lists(url: str, date: str) -> None:
     today = datetime.now(timezone.utc).date().isoformat()
-    for rel, priority in (("sitemap-all.xml", False), ("sitemap.xml", True)):
+    for rel, priority in (("scripts/url-inventory.xml", True),):
         p = ROOT / rel
         s = p.read_text(encoding="utf-8")
         if url in s:

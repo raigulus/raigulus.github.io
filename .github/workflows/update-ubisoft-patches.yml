@@ -30,6 +30,9 @@ jobs:
       - name: Humanize generated copy
         run: python3 scripts/humanize_copy.py
 
+      - name: Refresh sitemap groups
+        run: python3 scripts/build_sitemap_all.py
+
       - name: Commit changes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,7 +42,7 @@ jobs:
             assets/data/landing-data.json \
             division-2/patches \
             index.html \
-            sitemap.xml sitemap.txt sitemap-all.xml llms.txt
+            sitemap.xml sitemap.txt sitemap-all.xml sitemap-lore.xml sitemap-videos.xml scripts/url-inventory.xml llms.txt
           if git diff --cached --quiet; then
             echo "No new Ubisoft patch notes."
             exit 0

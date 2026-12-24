@@ -2,7 +2,7 @@
 """Generate landing-data.json for the Raigulus landing page.
 
 Scans the repo to produce a single JSON blob the front-end fetches:
-  - Total guide count (from sitemap.xml)
+  - Total guide count (from scripts/url-inventory.xml)
   - Exotics count (from division-2/exotics/)
   - Patches count (from division-2/patches/)
   - Latest patch version + title
@@ -29,7 +29,7 @@ DISCORD_LOOT_CHANNEL_ID = "1528506012900917268"
 
 
 def count_sitemap_urls() -> int:
-    sitemap = ROOT / "sitemap.xml"
+    sitemap = ROOT / "scripts/url-inventory.xml"
     if not sitemap.exists():
         return 0
     text = sitemap.read_text(encoding="utf-8")

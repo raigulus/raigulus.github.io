@@ -811,7 +811,7 @@ def update_sitemaps(entries, editorial_pages):
 
     desired = dict(urls)
 
-    xml_path = ROOT / "sitemap.xml"
+    xml_path = ROOT / "scripts/url-inventory.xml"
     xml_lines = xml_path.read_text(encoding="utf-8").splitlines(keepends=True)
     node_pattern = re.compile(
         rf"^  <url><loc>{re.escape(BASE_URL)}(?P<path>/lore/[^<]*)</loc>"

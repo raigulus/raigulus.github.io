@@ -7,13 +7,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://web3forms.com https://js.hcaptcha.com https://giscus.app https://widget.gleamjs.io; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' https: data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://api.web3forms.com https://api.web3forms.com https://giscus.app; frame-src 'self' https://player.twitch.tv https://www.youtube-nocookie.com https://www.youtube.com https://giscus.app https://discord.com https://hcaptcha.com https://*.hcaptcha.com https://gleam.io; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
   <meta name="theme-color" content="#0b0d11">
   <meta name="author" content="Raigulus">
-  <title>Raigulus: The Division 2 Guides &amp; PvP Archive</title>
-  <meta name="description" content="Raigulus: clean, no-commentary Division 2 mission guides, legendary clears, builds, raids, PvP clips, and lore.">
+  <title>The Division 2 Builds, Targeted Loot &amp; Guides | Raigulus</title>
+  <meta name="description" content="Check today’s targeted loot, compare Division 2 builds and watch the runs behind them. Find reset times, raid routes and solo mission walkthroughs.">
   <meta name="blogarama-site-verification" content="blogarama-e6104966-f8b0-49ea-803a-101ddc0264b6">
   <link rel="canonical" href="https://raigulus.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Raigulus Division 2 video feed" href="https://raigulus.github.io/feed.xml">
-  <meta property="og:title" content="Raigulus: The Division 2 Archive">
-  <meta property="og:description" content="Raigulus: mission routes, legendary clears, build tests, PvP, raids, and lore. Run it clean.">
+  <meta property="og:title" content="The Division 2 Builds, Targeted Loot &amp; Guides | Raigulus">
+  <meta property="og:description" content="Compare Division 2 loadouts, find today’s loot and watch four Tier 4 runs with Negotiator’s Dilemma.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://raigulus.github.io/">
   <meta name="twitter:card" content="summary_large_image">
@@ -193,20 +193,6 @@
     .discord-btn:hover{background:var(--action-hover);transform:translateY(-1px)}
     .discord-btn:focus-visible{outline:2px solid var(--home-focus);outline-offset:3px}
 
-    /* GIVEAWAY */
-    .home-giveaway{max-width:var(--home-max);margin:72px auto 0;padding:0 var(--home-gutter)}
-    .giveaway-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,540px);align-items:start;gap:32px;padding:32px;border:1px solid var(--home-border-strong);border-radius:var(--home-radius);background:var(--home-s2)}
-    .giveaway-copy .section-label{color:var(--home-meta)}
-    .giveaway-copy .section-title{margin:0 0 16px}
-    .giveaway-lead{max-width:56ch;font-size:14px;line-height:1.6;color:var(--home-muted);margin:0 0 20px}
-    .giveaway-facts{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
-    .giveaway-facts li{font-size:13px;line-height:1.5;color:var(--home-muted)}
-    .giveaway-facts strong{display:inline-block;min-width:78px;font-weight:600;color:var(--home-text)}
-    .giveaway-copy .btn-primary{width:auto;min-height:44px}
-    .giveaway-copy .btn-primary:focus-visible{outline:2px solid var(--home-focus);outline-offset:2px}
-    .giveaway-note{font-size:11px;line-height:1.5;color:var(--home-meta);margin:12px 0 0}
-    .giveaway-widget{min-width:0}
-    .giveaway-widget .e-widget-wrapper{max-width:540px;margin:0 auto}
 
     /* FOOTER */
     .site-footer{max-width:var(--home-max);margin:72px auto 0;padding:28px var(--home-gutter);border-top:1px solid var(--home-border);display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -247,8 +233,6 @@
       .discord-inner{flex-direction:column;text-align:center;padding:24px var(--home-gutter)}
       .discord-btn{width:100%}
       .home-discord{padding:0 var(--home-gutter);margin:48px auto 0}
-      .giveaway-inner{grid-template-columns:1fr;padding:24px var(--home-gutter);gap:24px}
-      .giveaway-copy .btn-primary{width:100%}
       .site-footer{flex-direction:column;gap:16px;text-align:center;padding:24px var(--home-gutter);margin:48px auto 0}
       .footer-left,.footer-right{justify-content:center}
     }
@@ -331,11 +315,11 @@
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-hero-copy">
         <p class="home-kicker">The Division 2 <span aria-hidden="true">/</span> <span data-dynamic="version">Y8S4</span></p>
-        <h1 id="home-title">Run it <span>clean.</span></h1>
-        <p class="home-hero-desc">See the route I took, the build I ran, and where to farm for the pieces.</p>
+        <h1 id="home-title">Builds <span>&amp; loot</span></h1>
+        <p class="home-hero-desc">I ran Camp White Oak four times with Negotiator’s Dilemma and no prototype armor. Watch how I marked groups, then try the loadout or find today’s drops.</p>
         <div class="home-hero-actions">
-          <a class="btn-primary" href="/division-2/">Browse archive</a>
-          <a class="btn-secondary" href="#latest">Latest guides</a>
+          <a class="btn-primary" href="/division-2/build-maker/#run-library">Compare builds</a>
+          <a class="btn-secondary" href="/division-2/loot/">Today’s loot</a>
         </div>
         <form class="home-search" data-guide-search action="/search/" method="get" role="search" toolname="searchRaigulusArchive" tooldescription="Search the Raigulus archive for a guide, mission, build, or lore article." toolautosubmit>
           <label class="sr-only" for="home-search">Search the Raigulus archive</label>
@@ -358,12 +342,12 @@
         </div>
       </aside>
       <script defer src="/assets/live-stream-status.js?v=day4"></script>
-      <a class="home-feature" href="/division-2/videos/fastest-way-to-finish-spearfall-scout-1-the-divisi/">
+      <a class="home-feature" href="/division-2/videos/division-2-negotiator-s-dilemma-build-tier-4-escal/">
         <span class="home-feature-media"><img src="/assets/img/raigulus-division-2-gameplay.webp" srcset="/assets/img/raigulus-division-2-gameplay-640.webp 640w, /assets/img/raigulus-division-2-gameplay.webp 1280w" sizes="(max-width:768px) calc(100vw - 32px), (max-width:1200px) 48vw, 564px" alt="The Division 2 agent on an overgrown Washington, D.C. road" width="1280" height="720" fetchpriority="high" decoding="async"></span>
         <span class="home-feature-caption">
           <span>
-            <span class="home-feature-label">Featured guide</span>
-            <strong class="home-feature-title">Spearfall Scout 1 Walkthrough</strong>
+            <span class="home-feature-label">Camp White Oak / Tier 4</span>
+            <strong class="home-feature-title">Negotiator’s Dilemma with Big Alejandro</strong>
           </span>
           <span class="home-feature-arrow" aria-hidden="true">↗</span>
         </span>
@@ -570,27 +554,11 @@
       </div>
     </section>
 
-    <section class="home-giveaway" id="giveaway">
-      <div class="giveaway-inner">
-        <div class="giveaway-copy">
-          <span class="section-label">Community / Giveaway</span>
-          <h2 class="section-title">Holiday Giveaway 2026</h2>
-          <p class="giveaway-lead">Four $10 Steam Digital Gift Cards are up for grabs. Free to enter, no purchase needed, and the winner draw runs live on stream on December 22.</p>
-          <ul class="giveaway-facts">
-            <li><strong>Prize</strong> 4 × $10 Steam Digital Gift Card</li>
-            <li><strong>Winners</strong> 4</li>
-            <li><strong>Deadline</strong> December 22, 2026, 23:59 (UTC+3)</li>
-            <li><strong>Draw</strong> Live on stream - watching is not required to win</li>
-            <li><strong>Entry</strong> 12 ways in, each adds one chance</li>
-          </ul>
-          <a class="btn-primary" href="https://gleam.io/FpMgz/raigulus-holiday-giveaway-2026" rel="nofollow">Open the giveaway ↗</a>
-          <p class="giveaway-note">Unofficial fan giveaway hosted on Gleam. No purchase necessary; void where prohibited.</p>
-        </div>
-        <div class="giveaway-widget">
-          <a class="e-widget e-dark" href="https://gleam.io/FpMgz/raigulus-holiday-giveaway-2026" rel="nofollow">Raigulus Holiday Giveaway 2026</a>
-          <script type="text/javascript" src="https://widget.gleamjs.io/e.js" async="true"></script>
-        </div>
-      </div>
+    <section class="home-tools" id="giveaway" aria-labelledby="field-title">
+      <h2 class="section-title" id="field-title">How I test a build</h2>
+      <p>I keep the mission and difficulty the same when I repeat a run. Group size, active modifiers and the role I play can change the result. That’s why I include the footage alongside the gear.</p>
+      <p><a href="/division-2/videos/division-2-bluescreen-support-build-tier-4-no-prot/">Watch a three-player support run</a> · <a href="/division-2/builds/">Browse tested loadouts</a> · <a href="/about/">About Raigulus</a></p>
+      <small>The December 22 Steam giveaway has ended.</small>
     </section>
 
     <section class="home-discord">

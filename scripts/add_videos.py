@@ -576,7 +576,7 @@ def update_sitemaps(records_new: list[dict]) -> None:
         lines[last_video + 1:last_video + 1] = urls
         txt_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    xml_path = ROOT / "sitemap.xml"
+    xml_path = ROOT / "scripts/url-inventory.xml"
     content = xml_path.read_text(encoding="utf-8")
     existing_xml = set(re.findall(r"<loc>(.*?)</loc>", content))
     entries = "".join(

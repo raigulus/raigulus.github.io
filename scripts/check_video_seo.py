@@ -67,7 +67,7 @@ def main():
     old = {r["youtube_url"]: r for r in previous(VIDEOS)}
     titles = Counter(r["title"].strip().casefold() for r in records)
     summaries = Counter(r.get("summary", "").strip().casefold() for r in records)
-    sitemap = Counter(e.text for e in ElementTree.parse(ROOT / "sitemap-all.xml").iterfind(".//{*}loc"))
+    sitemap = Counter(e.text for name in ("all", "lore", "videos") for e in ElementTree.parse(ROOT / f"sitemap-{name}.xml").iterfind(".//{*}loc"))
     checked = set()
     failures = []
     for r in records:

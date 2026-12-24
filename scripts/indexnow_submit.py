@@ -26,7 +26,7 @@ MAX_URLS = 10_000
 
 
 def sitemap_urls(days: int | None) -> list[str]:
-    text = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    text = (ROOT / "scripts/url-inventory.xml").read_text(encoding="utf-8")
     entries = re.findall(r"<url>\s*<loc>(.*?)</loc>(.*?)</url>", text, re.S)
     cutoff = None if days is None else dt.date.today() - dt.timedelta(days=days)
     urls: list[str] = []

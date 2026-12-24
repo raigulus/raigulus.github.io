@@ -152,6 +152,32 @@
       } else node('p','No earlier match in the recorded rotations.');
     }
     input.value = (new URLSearchParams(location.search).get('target') || '').slice(0,80);
+    const saved = root.querySelector('.farm-save');
+    if (saved) {
+      const key = 'rg-farm-target';
+      const message = saved.querySelector('span');
+      const clear = saved.querySelector('#clear-target');
+      const show = value => {
+        message.textContent = value ? 'Saved on this device: ' + value : '';
+        clear.hidden = !value;
+      };
+      try {
+        const previous = (localStorage.getItem(key) || '').slice(0,80);
+        if (!location.search.includes('target=') && previous) input.value = previous;
+        show(previous);
+        saved.hidden = false;
+        saved.querySelector('#save-target').onclick = () => {
+          const value = input.value.trim().slice(0,80);
+          if (!norm(value)) { input.focus(); return; }
+          try { localStorage.setItem(key, value); show(value); }
+          catch { message.textContent = 'Storage unavailable in this browser.'; }
+        };
+        clear.onclick = () => {
+          try { localStorage.removeItem(key); show(''); input.value = ''; search(); }
+          catch { message.textContent = 'Could not remove the saved target.'; }
+        };
+      } catch { saved.hidden = true; }
+    }
     input.disabled = false;
     input.addEventListener('input',search);
     document.addEventListener('rg-loot', ({detail}) => {

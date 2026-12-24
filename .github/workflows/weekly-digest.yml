@@ -29,7 +29,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add division-2/this-week sitemap.txt sitemap.xml sitemap-all.xml
+          git add division-2/this-week sitemap.txt sitemap.xml sitemap-all.xml sitemap-lore.xml sitemap-videos.xml scripts/url-inventory.xml
           if git diff --cached --quiet; then
             echo "No digest changes."
             exit 0

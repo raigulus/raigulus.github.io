@@ -20,6 +20,10 @@ on:
       - "llms.txt"
       - "scripts/sync_site_metadata.py"
       - "sitemap.xml"
+      - "scripts/url-inventory.xml"
+      - "scripts/build_sitemap_all.py"
+      - "scripts/test_sitemaps.py"
+      - "sitemap-*.xml"
       - "sitemap.txt"
   workflow_dispatch:
   schedule:
@@ -42,10 +46,12 @@ jobs:
         run: python3 scripts/validate_lore.py --strict-site-inventory
 
       - name: Run lore guardrail tests
-        run: python3 -m unittest scripts/test_validate_lore.py
+        run: python3 -m unittest scripts/test_validate_lore.py scripts/test_sitemaps.py
 
       - name: Rebuild lore pages
-        run: python3 scripts/build_lore.py
+        run: |
+          python3 scripts/build_lore.py
+          python3 scripts/build_sitemap_all.py
 
       - name: Check generated pages
         run: python3 scripts/check_lore_pages.py
@@ -54,4 +60,4 @@ jobs:
         run: python3 scripts/sync_site_metadata.py --check
 
       - name: Confirm generated pages are current
-        run: git diff --exit-code -- lore sitemap.xml sitemap.txt
+        run: git diff --exit-code -- lore sitemap.xml sitemap.txt sitemap-*.xml scripts/url-inventory.xml

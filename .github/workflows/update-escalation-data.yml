@@ -108,10 +108,10 @@ jobs:
             division-2/builds/index.html \
             division-2/index.html \
             index.html \
-            sitemap.xml sitemap-all.xml sitemap.txt llms.txt feed.xml; do
+            sitemap.xml sitemap-all.xml sitemap-lore.xml sitemap-videos.xml scripts/url-inventory.xml sitemap.txt llms.txt feed.xml; do
             [ -f "$f" ] && git add "$f" || true
           done
-          git add sitemap-all.xml
+          git add sitemap-all.xml sitemap-lore.xml sitemap-videos.xml scripts/url-inventory.xml
           if git diff --cached --quiet; then
             echo "No guide data changes."
             gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

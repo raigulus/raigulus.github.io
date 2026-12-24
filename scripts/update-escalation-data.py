@@ -899,7 +899,7 @@ def update_status_page(site_dir, data):
 
 
 def update_sitemap(site_dir):
-    sitemap = site_dir / "sitemap.xml"
+    sitemap = site_dir / "scripts/url-inventory.xml"
     if not sitemap.exists():
         return False
     today = utc_now().date().isoformat()

@@ -11,3 +11,6 @@
 .rh-grid [data-state=m]{background:#ffc56b;color:#281906}
 .rh-grid :is([data-state=x],[data-state=p]){background:#932e39;color:white}
 @media(max-width:600px){.rh-grid{grid-template-columns:repeat(15,minmax(0,1fr))}}
+
+#rotation-history .farm-save:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.5rem 0;font-size:.9rem;overflow-wrap:anywhere}
+.farm-save button{background:transparent;color:inherit;border:1px solid currentColor;padding:.5rem .75rem;border-radius:.6rem;cursor:pointer;font:inherit}

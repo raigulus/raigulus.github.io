@@ -216,7 +216,7 @@ def write_archive_index():
     txt = txt_path.read_text(encoding="utf-8") if txt_path.exists() else ""
     if loc not in txt.splitlines():
         txt_path.write_text(txt.rstrip("\n") + "\n" + loc + "\n", encoding="utf-8")
-    xml_path = ROOT / "sitemap.xml"
+    xml_path = ROOT / "scripts/url-inventory.xml"
     xml = xml_path.read_text(encoding="utf-8") if xml_path.exists() else ""
     if f"<loc>{loc}</loc>" not in xml:
         entry = f"  <url><loc>{loc}</loc><lastmod>{newest}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>\n"
@@ -422,7 +422,7 @@ def main():
     txt = txt_path.read_text(encoding="utf-8") if txt_path.exists() else ""
     if loc not in txt:
         txt_path.write_text(txt.rstrip("\n") + "\n" + loc + "\n", encoding="utf-8")
-    xml_path = ROOT / "sitemap.xml"
+    xml_path = ROOT / "scripts/url-inventory.xml"
     xml = xml_path.read_text(encoding="utf-8") if xml_path.exists() else ""
     if loc not in xml:
         entry = f"  <url><loc>{loc}</loc><lastmod>{slug}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>\n"

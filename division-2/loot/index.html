@@ -37,8 +37,8 @@
   <link rel="stylesheet" href="/assets/loot-dashboard.css?v=4">
   <link rel="stylesheet" href="/assets/tracker-layout.css?v=1">
   <script src="/assets/reset-timer.js" defer></script>
-  <link rel="stylesheet" href="/assets/rotation-history.css">
-  <script defer src="/assets/rotation-history.js"></script>
+  <link rel="stylesheet" href="/assets/rotation-history.css?v=24">
+  <script defer src="/assets/rotation-history.js?v=24"></script>
 </head>
 <body>
   <header class="site-header">
@@ -124,6 +124,7 @@
           <p>Search by gear set, weapon type, mission or a listed exotic. Targets improve your odds without guaranteeing a drop. Past rotations from <a href="https://prototrack.gg/target-loot/target-loot.php">ProtoTrack</a>.</p>
           <label>Search the last 30 days<input type="search" list="farm-targets" placeholder="Try Memento, Hard Wired or DCD" disabled></label>
           <datalist id="farm-targets"></datalist>
+          <div class="farm-save" hidden><button type="button" id="save-target">Remember target</button> <button type="button" id="clear-target">Forget target</button><span role="status"></span></div>
           <div data-results aria-live="polite">See the mission list below for the latest targets.</div>
         </section>
         <!-- loot-live-start -->
