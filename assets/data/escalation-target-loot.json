@@ -1,48 +1,48 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "rotation": "Weekly Escalation Rotation",
   "missions": [
     {
       "mission": "Liberty Island",
-      "loot": "Gear Mods"
+      "loot": "Rigger"
     },
     {
       "mission": "Potomac Event Center",
-      "loot": "Brazos de Arcabuz"
+      "loot": "Habsburg Guard"
     },
     {
       "mission": "American History Museum",
-      "loot": "Aegis"
+      "loot": "Sokolov Concern"
     },
     {
       "mission": "Jefferson Plaza",
-      "loot": "Unit Alloys"
+      "loot": "Gloves"
     },
     {
       "mission": "Air & Space Museum",
-      "loot": "Sokolov Concern"
+      "loot": "Aces & Eights"
     }
   ],
   "vendor_caches": [
     {
       "type": "Weapons",
-      "item": "Rifles"
+      "item": "Shotguns"
     },
     {
       "type": "Gear",
       "item": "Chest Pieces"
     }
   ],
-  "last_updated": "2026-12-23 09:01",
-  "last_checked": "2026-12-24 07:05 UTC",
-  "parsed_at": "2026-12-24T07:05:14.031209+00:00",
+  "last_updated": "2026-12-24 09:02",
+  "last_checked": "2026-12-24 08:05 UTC",
+  "parsed_at": "2026-12-24T08:05:15.985962+00:00",
   "status": "ok",
-  "fetched_at": "2026-12-24T07:05:14.031209+00:00",
+  "fetched_at": "2026-12-24T08:05:15.985962+00:00",
   "next_expected_update": "After 08:00 UTC, when the source publishes",
   "snapshot_note": "This snapshot matches the current daily loot rotation.",
   "vendor_highlights": [],
   "vendor_highlights_status": "pending",
-  "vendor_highlights_checked": "2026-12-24 07:05 UTC",
+  "vendor_highlights_checked": "2026-12-24 08:05 UTC",
   "vendor_highlights_date": "",
   "vendor_highlights_note": "Waiting for the first dated vendor highlight snapshot."
 }

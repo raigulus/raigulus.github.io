@@ -715,7 +715,8 @@
   "2026-12-24 04:05": "ooo",
   "2026-12-24 05:05": "ooo",
   "2026-12-24 06:05": "ooo",
-  "2026-12-24 07:05": "ooo"
+  "2026-12-24 07:05": "ooo",
+  "2026-12-24 08:05": "ooo"
  },
  "loot": {
   "2026-11-25": [
@@ -1354,6 +1355,28 @@
    [
     "Air & Space Museum",
     "Sokolov Concern"
+   ]
+  ],
+  "2026-12-24": [
+   [
+    "Liberty Island",
+    "Rigger"
+   ],
+   [
+    "Potomac Event Center",
+    "Habsburg Guard"
+   ],
+   [
+    "American History Museum",
+    "Sokolov Concern"
+   ],
+   [
+    "Jefferson Plaza",
+    "Gloves"
+   ],
+   [
+    "Air & Space Museum",
+    "Aces & Eights"
    ]
   ]
  }
