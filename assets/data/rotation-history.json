@@ -710,7 +710,8 @@
   "2026-12-25 04:05": "ooo",
   "2026-12-25 05:05": "ooo",
   "2026-12-25 06:05": "ooo",
-  "2026-12-25 07:05": "ooo"
+  "2026-12-25 07:05": "ooo",
+  "2026-12-25 08:05": "ooo"
  },
  "loot": {
   "2026-11-26": [
@@ -1349,6 +1350,28 @@
    [
     "Air & Space Museum",
     "Aces & Eights"
+   ]
+  ],
+  "2026-12-25": [
+   [
+    "Liberty Island",
+    "Concentrated Company"
+   ],
+   [
+    "Potomac Event Center",
+    "Core Strength"
+   ],
+   [
+    "American History Museum",
+    "Uzina Getica"
+   ],
+   [
+    "Jefferson Plaza",
+    "Lengmo"
+   ],
+   [
+    "Air & Space Museum",
+    "Heartbreaker"
    ]
   ]
  }
