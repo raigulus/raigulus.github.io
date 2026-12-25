@@ -35,3 +35,25 @@ class SitemapTests(unittest.TestCase):
         for path in ("division-2/loot/", "division-2/reset/", "division-2/build-maker/", "destiny-2/lost-sector-tracker/"):
             self.assertIn(HOST + path, locations("sitemap-all.xml"))
             self.assertIn(HOST + path, sample)
+    def test_robots_exposes_index_and_children(self):
+        directives = {line.split(': ', 1)[1] for line in
+                      (ROOT / 'robots.txt').read_text().splitlines()
+                      if line.startswith('Sitemap: ')}
+        self.assertTrue({HOST + 'sitemap.xml', *locations('sitemap.xml')} <= directives)
+
+    def test_reset_calendars(self):
+        from datetime import datetime
+        folder = ROOT / 'division-2/reset'
+        page = (folder / 'index.html').read_text(encoding='utf8')
+        for name, rule in [('loot', 'DAILY'), ('vendors', 'WEEKLY;BYDAY=TU')]:
+            self.assertIn(f'href="/division-2/reset/{name}.ics"', page)
+            data = (folder / (name + '.ics')).read_bytes()
+            lines = data.decode('ascii').splitlines()
+            self.assertEqual(data.count(b'\r\n'), len(lines))
+            self.assertEqual(lines[-1], 'END:VCALENDAR')
+            self.assertIn('RRULE:FREQ=' + rule, lines)
+            date = next(x.split(':')[1] for x in lines if x.startswith('DTSTART:'))
+            start = datetime.strptime(date, '%Y%m%dT%H%M%SZ')
+            self.assertEqual((start.hour, start.minute), (8, 0))
+            if name == 'vendors':
+                self.assertEqual(start.weekday(), 1)
