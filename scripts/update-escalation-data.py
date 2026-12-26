@@ -644,16 +644,49 @@ NYC_CHAPTERS = {
 }
 
 
-def loot_mission_media(site_dir):
+# Canonical rotation names only. Avoid fuzzy matches on gear or boss names.
+ROTATION_NAMES = {mission_key(name) for name, _ in LOOT_RUNS.values()} | {
+    mission_key(name) for name in NYC_CHAPTERS
+} | {"the art museum", "manning national zoo", "bank headquarters",
+     "space administration hq", "federal emergency bunker", "coney island ballpark"}
+ALIASES = {"dua": "district union arena", "dcd hq": "dcd headquarters",
+           "darpa": "darpa research labs", "pentagon": "the pentagon",
+           "art museum": "the art museum", "view point museum": "viewpoint museum",
+           "air space museum": "air and space museum", "gwh": "grand washington hotel"}
+
+
+def detect_loot_run(record):
+    if record.get("game", "division-2") != "division-2" or record.get("cluster") not in (
+            "escalation run", "escalation", "side activity", "mission"):
+        return None
+    text = " ".join((record.get("title") or "", record.get("summary") or ""))
+    duration = str(record.get("duration") or "")
+    if not duration.isdecimal() or int(duration) <= 180 or re.search(
+            r"(?i)\b(shorts?|live|pts|trailer|preview|highlights?|teaser)\b", text):
+        return None
+    tiers = set(re.findall(r"(?i)\b(?:tier|t)[ -]*(\d+)\b", text))
+    if tiers not in ({"4"}, {"10"}) and (tiers or not re.search(r"(?i)\bescalation\b", text)):
+        return None
+    normalized = " " + re.sub(r"[^a-z0-9]+", " ", mission_key(text)).strip() + " "
+    matches = {ALIASES.get(n, n) for n in ROTATION_NAMES.union(ALIASES)
+               if f" {n} " in normalized}
+    if len(matches) == 1:
+        return matches.pop(), int(next(iter(tiers))) if tiers else None
+    return None
+
+
+def loot_mission_media(site_dir, catalog=None):
     records = site_dir / "assets" / "data" / "videos.json"
-    if not records.is_file():
-        return {}
+    if catalog is None:
+        if not records.is_file():
+            return {}
+        catalog = json.loads(records.read_text(encoding="utf-8"))
     media = {}
     ranked = {}
     kinds = {"legendary mission": (2, "Legendary walkthrough"),
              "mission": (3, "Walkthrough"), "invaded mission": (4, "Invaded walkthrough")}
     campaign = None
-    for record in sorted(json.loads(records.read_text(encoding="utf-8")), key=lambda r: r.get("published_date") or "", reverse=True):
+    for record in sorted(catalog, key=lambda r: r.get("published_date") or "", reverse=True):
         mission = record.get("mission")
         kind = record.get("cluster")
         url = record.get("url") or ""
@@ -671,11 +704,12 @@ def loot_mission_media(site_dir):
         if video_id == "Xg-NuR9l9F8":
             campaign = entry
             continue
-        if video_id in LOOT_RUNS:
-            mission, tier = LOOT_RUNS[video_id]
-            rank = 0 if tier == 4 else 1
+        run = LOOT_RUNS.get(video_id) or detect_loot_run(record)
+        if run and image:
+            mission, tier = run
+            rank = 0 if tier == 4 else 1 if tier == 10 else 1.5
             label = f"Watch Tier {tier} run" if tier else "Watch Escalation run"
-        elif kind in kinds and mission:
+        elif kind in kinds and mission and mission_key(mission) in ROTATION_NAMES and image:
             rank, label = kinds[kind]
         else:
             continue
@@ -886,6 +920,10 @@ def update_page_block(site_dir, relative_page, marker, html_block):
 
 
 def update_pages(site_dir, data):
+    media = loot_mission_media(site_dir)
+    if media:
+        (site_dir / "assets/data/loot-videos.json").write_text(
+            json.dumps({"missions": media}, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     blocks = [
         (
             Path("division-2/escalation/index.html"),
@@ -909,7 +947,7 @@ def update_pages(site_dir, data):
                 "Daily loot snapshot for players checking Division 2 loot today, targeted loot, loot map context, and farming routes.",
                 "Current Targeted Loot Snapshot",
                 "Current Escalation Requisition Vendor Caches",
-                loot_mission_media(site_dir),
+                media,
             ),
         ),
         (
