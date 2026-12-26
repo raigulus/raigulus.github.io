@@ -613,44 +613,87 @@ def mission_key(name):
     return " ".join(name.lower().replace("&", " and ").split())
 
 
+# Explicit IDs for runs whose feed mission field often contains the title.
+LOOT_RUNS = {
+    "a3GPprVwoqQ": ("Camp White Oak", 4),
+    "D2EGVGueNU0": ("Grand Washington Hotel", 4),
+    "T-Vo7tP92-s": ("Roosevelt Island", 4),
+    "o6EkKZIKrTc": ("DCD Headquarters", 4),
+    "ymxUNppZtlw": ("American History Museum", None),
+    "4cYwkzsqwRk": ("Capitol Building", 10),
+    "83CYbmmZsDE": ("Jefferson Plaza", 10),
+    "dtNy18blIRE": ("The Pentagon", 10),
+    "ekHjwNG_Nek": ("DARPA Research Labs", 10),
+    "YmgA61X9ZO0": ("Air & Space Museum", 10),
+    "DyJGnwudu0E": ("Stranded Tanker", 10),
+    "q59T4hf3mvU": ("Jefferson Trade Center", 10),
+    "gHtiXAsHDMk": ("ViewPoint Museum", 10),
+    "V8Sh0om4K6c": ("Lincoln Memorial", 10),
+    "ldg9R3FiyLc": ("Potomac Event Center", 10),
+    "-Owb6zkllYI": ("Coney Island Amusement Park", 10),
+    "T3AhrnaeS9I": ("DCD Headquarters", 10),
+    "cEu49vMwAFI": ("Grand Washington Hotel", 10),
+    "VFooSrB0Whc": ("Roosevelt Island", 10),
+    "1azg0lsQNHs": ("District Union Arena", 10),
+}
+NYC_CHAPTERS = {
+    "Pathway Park": "42:40",
+    "The Tombs": "1:39:53",
+    "Wall Street": "5:24:11",
+    "Liberty Island": "8:12:18",
+}
+
+
 def loot_mission_media(site_dir):
     records = site_dir / "assets" / "data" / "videos.json"
     if not records.is_file():
         return {}
     media = {}
     ranked = {}
-    kinds = {"mission": "Walkthrough", "legendary mission": "Legendary walkthrough", "invaded mission": "Invaded walkthrough"}
-    priorities = {kind: index for index, kind in enumerate(kinds)}
+    kinds = {"legendary mission": (2, "Legendary walkthrough"),
+             "mission": (3, "Walkthrough"), "invaded mission": (4, "Invaded walkthrough")}
+    campaign = None
     for record in sorted(json.loads(records.read_text(encoding="utf-8")), key=lambda r: r.get("published_date") or "", reverse=True):
         mission = record.get("mission")
         kind = record.get("cluster")
         url = record.get("url") or ""
-        if not mission or kind not in kinds or not url.startswith(BASE_URL + "/division-2/videos/"):
+        if not url.startswith(BASE_URL + "/division-2/videos/"):
             continue
         path = url.removeprefix(BASE_URL)
         if not (site_dir / path.strip("/") / "index.html").is_file():
             continue
+        video_id = urllib.parse.parse_qs(urllib.parse.urlsplit(record.get("youtube_url") or "").query).get("v", [""])[0]
+        if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+            continue
+        image = next((f"/assets/img/yt/{video_id}-{size}.jpg" for size in ("hqdefault", "mqdefault")
+                      if (site_dir / "assets/img/yt" / f"{video_id}-{size}.jpg").is_file()), "")
+        entry = {"url": path, "image": image, "video": f"https://youtu.be/{video_id}"}
+        if video_id == "Xg-NuR9l9F8":
+            campaign = entry
+            continue
+        if video_id in LOOT_RUNS:
+            mission, tier = LOOT_RUNS[video_id]
+            rank = 0 if tier == 4 else 1
+            label = f"Watch Tier {tier} run" if tier else "Watch Escalation run"
+        elif kind in kinds and mission:
+            rank, label = kinds[kind]
+        else:
+            continue
         key = mission_key(mission)
-        rank = priorities[kind]
-        if key in ranked and ranked[key] <= rank:
+        if ranked.get(key, 99) <= rank:
             continue
         ranked[key] = rank
-        video_id = urllib.parse.parse_qs(urllib.parse.urlsplit(record.get("youtube_url") or "").query).get("v", [""])[0]
-        image = f"/assets/img/yt/{video_id}-mqdefault.jpg"
-        if not (site_dir / image.lstrip("/")).is_file():
-            image = ""
-        media[key] = {"url": path, "image": image, "label": kinds[kind]}
-    campaign = media.get("warlords of new york")
+        media[key] = {**entry, "label": label}
+        if video_id == "o6EkKZIKrTc":
+            media[key]["build_url"] = "/division-2/build-maker/#eyJtIjoiUm95YWwgV29ya3MgTWFzayIsImMiOiJSb3lhbCBXb3JrcyBDaGVzdCIsImIiOiJMZW5nbW8gQmFja3BhY2siLCJnIjoiQ29udHJhY3RvcidzIEdsb3ZlcyIsImgiOiJMZW5nbW8gSG9sc3RlciIsImsiOiJGb3gncyBQcmF5ZXIiLCJ3MSI6IkJsdWVzY3JlZW4ifQ"
     if campaign:
-        media["wall street"] = {**campaign, "label": "Campaign recording"}
-    dcd_run = "/division-2/videos/dcd-headquarters-tier-4-escalation-with-bluescreen/"
-    if (site_dir / dcd_run.strip("/") / "index.html").is_file():
-        media["dcd headquarters"] = {
-            "url": dcd_run,
-            "image": "/assets/img/yt/o6EkKZIKrTc-hqdefault.jpg",
-            "label": "Watch Tier 4 run",
-            "build_url": "/division-2/build-maker/#eyJtIjoiUm95YWwgV29ya3MgTWFzayIsImMiOiJSb3lhbCBXb3JrcyBDaGVzdCIsImIiOiJMZW5nbW8gQmFja3BhY2siLCJnIjoiQ29udHJhY3RvcidzIEdsb3ZlcyIsImgiOiJMZW5nbW8gSG9sc3RlciIsImsiOiJGb3gncyBQcmF5ZXIiLCJ3MSI6IkJsdWVzY3JlZW4ifQ",
-        }
+        for mission, stamp in NYC_CHAPTERS.items():
+            seconds = 0
+            for component in stamp.split(":"):
+                seconds = 60 * seconds + int(component)
+            link = f"{campaign['video']}?t={seconds}"
+            media.setdefault(mission_key(mission), {**campaign, "url": link, "video": link,
+                                                    "label": f"Campaign at {stamp}"})
     return media
 
 
