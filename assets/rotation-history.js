@@ -203,25 +203,54 @@
         norm(r.mission).includes(query) || norm(r.item).includes(query));
     }
     const field=root.querySelector('#edi-list'),copy=root.querySelector('#edi-copy'),status=root.querySelector('#edi-state');
+    const picks=root.querySelector('#edi-picks'),preview=root.querySelector('#edi-preview');
+    let previousList;
     function discordList(){
       if(!field)return;
+      const signature=JSON.stringify([today,savedItems,rows.length]);
+      if(previousList===signature)return;
+      previousList=signature;
+      field.hidden=true;
+      picks.replaceChildren();
+      preview.replaceChildren();
+      {
+        for(const target of ['Memento','Assault Rifle','DCD Headquarters']){
+          if(savedItems.some(v=>norm(v)===norm(target)))continue;
+          const quick=node('button','+ '+target,picks);
+          quick.type='button';
+          quick.onclick=()=>save([...savedItems,target]);
+        }
+      }
       const names=new Set(rows.flatMap(r=>[r.item,r.mission]));
       const result=new Set(),unknown=[];
       for(const v of savedItems){
         const {query}=resolve(v,false);
         const exact=[...names].find(n=>norm(n)===query);
         const partial=[...names].filter(n=>norm(n).includes(query));
-        if(exact)result.add(exact);
-        else if(partial.length===1)result.add(partial[0]);
+        const resolved=exact||(partial.length===1?partial[0]:null);
+        if(resolved)result.add(resolved);
         else unknown.push(v);
+        const row=node('div',resolved?(resolved===v?v:v+' → '+resolved):v+' · Choose a more specific target above',preview);
+        const remove=node('button','×',row);
+        remove.setAttribute('aria-label','Remove '+v+' from watchlist');
+        remove.onclick=()=>save(savedItems.filter(item=>item!==v));
       }
       field.value=[...result].join(' | ');
       copy.disabled=!!unknown.length||!result.size||result.size>25;
-      status.textContent=unknown.length?'Use exact targets for: '+unknown.join(', '):result.size>25?'Choose at most 25 targets.':!result.size?'Add a target above first.':'Review these categories and missions before subscribing.';
+      copy.textContent=result.size?'Copy '+result.size+' target'+(result.size===1?'':'s'):'Copy targets';
+      status.textContent=unknown.length?'Resolve unmatched entries before copying.':result.size>25?'Choose at most 25 targets.':!result.size?'Pick a suggestion or add a favorite above.':'Named gear alerts match the category, not a guaranteed drop.';
     }
     if(copy)copy.onclick=async()=>{
-      try {await navigator.clipboard.writeText(field.value);status.textContent='Copied. Paste in the targets option of /loot-alert.'}
-      catch {field.select();status.textContent='Copy the selected targets manually.'}
+      const value=field.value;
+      try {
+        await navigator.clipboard.writeText(value);
+        if(field.value!==value)return;
+        copy.textContent='Copied ✓';
+        status.textContent='One more step. Submit /loot-alert in Discord to activate this list.';
+      } catch {
+        field.hidden=false;field.focus();field.select();
+        status.textContent='Copy the selected text manually, then continue in Discord.';
+      }
     };
     period.onchange=search;
     add.onclick=()=>save([...savedItems,input.value.trim().slice(0,80)]);

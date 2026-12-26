@@ -38,8 +38,8 @@
   <link rel="stylesheet" href="/assets/tracker-layout.css?v=1">
   <script src="/assets/reset-timer.js" defer></script>
   <link rel="stylesheet" href="/assets/rotation-history.css?v=24">
-  <script defer src="/assets/rotation-history.js?v=26"></script>
-  <link rel="stylesheet" href="/assets/rg-tools.css">
+  <script defer src="/assets/rotation-history.js?v=27"></script>
+  <link rel="stylesheet" href="/assets/rg-tools.css?v=27">
 </head>
 <body>
   <header class="site-header">
@@ -116,6 +116,7 @@
         <p>Pick an Escalation mission by its targeted loot or check the Requisition Vendor for available caches. The daily rotation changes at <strong>08:00 UTC</strong>.</p>
         <div class="tracker-actions">
           <a class="tracker-button" href="#loot-today">Mission drops</a>
+          <a class="tracker-button" href="#edi-alerts">Private loot alerts</a>
           <a class="tracker-button" href="#requisition-caches">Vendor caches</a>
           <a class="tracker-button" href="https://discord.gg/MdxVHkNsJ8" aria-describedby="loot-discord-note">Get loot updates on Discord</a>
           <p class="meta" id="loot-discord-note">Choose <strong>The Division 2</strong> in Channels &amp; Roles, then open <a href="https://discord.com/channels/1170714894509805680/1528506012900917268">#loot-today</a>.</p>
@@ -131,14 +132,32 @@
             <button id="rg-add" type="button">Add to watchlist</button>
             <small>Saved in this browser. Choose a target to see its missions. Frequency counts days with matches, not drop odds. <a href="https://prototrack.gg/target-loot/target-loot.php">ProtoTrack</a> rotations reset at 08:00 UTC.</small>
             <div id="rg-stars" aria-live="polite"></div>
-            <details id="edi-alerts">
-              <summary>Get private Discord alerts from EDI</summary>
-              <p>Choose The Division 2 in Channels &amp; Roles and allow server DMs. Copy your list, then select <strong>/loot-alert</strong> in <a href="https://discord.com/channels/1170714894509805680/1528506012900917268">Raigulus</a>. Paste it into <strong>targets</strong> and submit. Never post your list as a chat message.</p>
-              <label>Discord targets<input id="edi-list" readonly></label>
-              <button type="button" id="edi-copy">Copy targets</button>
-              <small id="edi-state" role="status"></small>
-              <p>EDI stores your Discord ID, targets and last alert date. Receive one DM on matching rotation days. Named items use their category. Repeat to replace the list after edits. To delete your subscription, run <strong>/loot-alert</strong> with <strong>off</strong>. EDI does not read or answer DM replies.</p>
-            </details>
+            <section id="edi-alerts" aria-labelledby="edi-title">
+              <h3 id="edi-title">Private loot alerts</h3>
+              <small>One DM from EDI on days your targets appear. No matches, no message.</small>
+              <div class="edi-grid">
+                <div>
+                  <strong>1. Choose your targets</strong>
+                  <div id="edi-picks"></div>
+                  <a href="#rotation-history">Search all targets</a>
+                  <div id="edi-preview"></div>
+                  <input id="edi-list" aria-label="Discord targets" readonly hidden>
+                  <button type="button" id="edi-copy" disabled>Copy targets</button>
+                  <small id="edi-state" role="status"></small>
+                </div>
+                <div>
+                  <strong>2. Confirm in Discord</strong>
+                  <p>Select <code>/loot-alert</code>, paste into <code>targets</code> and press Enter. Only you see the confirmation.</p>
+                  <a class="edi-link" href="https://discord.com/channels/1170714894509805680/1528506012900917268" target="_blank" rel="noopener">Open #loot-today ↗</a>
+                  <small>New here? <a href="https://discord.gg/MdxVHkNsJ8" target="_blank" rel="noopener">Join Raigulus</a> and choose The Division 2 in Channels &amp; Roles. Allow server DMs.</small>
+                </div>
+              </div>
+              <details>
+                <summary>Change or stop alerts</summary>
+                <p>Site edits stay on this device. Repeat both steps to replace your Discord list. To unsubscribe, select <code>/loot-alert</code> and enter <code>off</code> in <code>targets</code>. Clearing this browser won’t cancel alerts.</p>
+                <small>EDI stores your Discord ID, targets and last alert date until you unsubscribe. It does not read or answer DMs.</small>
+              </details>
+            </section>
           </div>
           <div class="farm-save" hidden><button type="button" id="save-target">Remember target</button> <button type="button" id="clear-target">Forget target</button><span role="status"></span></div>
           <div data-results aria-live="polite">See the mission list below for the latest targets.</div>

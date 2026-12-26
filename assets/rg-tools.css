@@ -16,3 +16,15 @@
 #rg-stars span{flex:1 1 12rem}
 .rg-tool button:disabled{opacity:.6;cursor:default}
 .rg-tool button[aria-pressed=true]{border-color:currentColor;font-weight:700}
+
+#edi-alerts{scroll-margin-top:90px;border-top:1px solid var(--border);margin-top:1rem;padding-top:.75rem}
+#edi-alerts .edi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:12px}
+.edi-grid>div{padding:14px;background:color-mix(in srgb,currentColor 4%,transparent);border-radius:10px;min-width:0}
+.edi-grid strong{display:block;margin-bottom:.5rem}
+#edi-picks button{border-radius:20px;font-size:.9rem}
+#edi-alerts [hidden]{display:none}
+#edi-preview{margin-block:.4rem;font-size:.92rem}
+#edi-alerts :is(#edi-copy,.edi-link){display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:8px;min-height:44px;padding:8px 14px;color:inherit;font-weight:600;text-decoration:none}
+#edi-alerts small{line-height:1.5}
+#edi-alerts details[open]{max-height:none}
+#edi-preview>div{display:flex;align-items:center;justify-content:space-between;gap:8px}#edi-preview button{flex:0 0 40px;font-size:1.2rem}
