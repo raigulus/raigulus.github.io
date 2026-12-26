@@ -1,0 +1,4 @@
+# Keep iCalendar files RFC 5545-compatible when editing.
+[*.ics]
+end_of_line = crlf
+insert_final_newline = true

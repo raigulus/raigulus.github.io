@@ -560,6 +560,31 @@ def directory(section, entries, records):
     return ''.join(blocks)
 
 
+# Keep contextual navigation in the generator so archive rebuilds retain it.
+EVIDENCE_NAV_LINKS = {
+    "copyright": "Copyright and Quotation Policy",
+    "evidence-intake": "Collectible Evidence Intake",
+    "review-queue": "Lore Review Queue",
+    "sources": "Lore Source Registry",
+}
+
+
+def render_context_navigation(slug):
+    if slug == "collectibles":
+        heading = "Navy Hill footage"
+        links = [(
+            "/division-2/videos/what-is-the-g-phillips-protocol-the-division-2/",
+            "Watch the G. Phillips Protocol investigation",
+        )]
+    elif slug in EVIDENCE_NAV_LINKS:
+        heading = "How the archive handles evidence"
+        links = [(f"/lore/{target}/", label) for target, label in EVIDENCE_NAV_LINKS.items() if target != slug]
+    else:
+        return ""
+    items = "".join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for url, label in links)
+    return f'<nav class="section" aria-label="{esc(heading)}"><div class="content"><h2>{esc(heading)}</h2><ul>{items}</ul></div></nav>\n'
+
+
 def render_section_index(section, entries, records):
     label = section_label(section)
     title = SECTION_SEO.get(section, f"The Division 2 {label} Lore")
@@ -579,7 +604,7 @@ def render_section_index(section, entries, records):
     <h2>See Also</h2>
     <ul><li><a href="/lore/">Lore Archive</a></li><li><a href="/lore/reading-order/">Reading Order</a></li><li><a href="/lore/coverage/">Source Coverage</a></li><li><a href="/lore/methodology/">Methodology</a></li></ul>
   </section>
-<section class="section">
+{render_context_navigation(section)}<section class="section">
   <div class="content">
     <h2>Comments</h2>
     <button type="button" class="giscus-facade-button" data-giscus-facade>Load comments</button>
@@ -617,7 +642,7 @@ def render_editorial_page(page):
     <header class="lore-hero"><p class="eyebrow">{esc(page['eyebrow'])}</p><h1>{esc(page['title'])}</h1><p class="lede">{esc(page['description'])}</p>{action}</header>
     {''.join(sections)}
   </article>
-<section class="section">
+{render_context_navigation(page["slug"])}<section class="section">
   <div class="content">
     <h2>Comments</h2>
     <button type="button" class="giscus-facade-button" data-giscus-facade>Load comments</button>
@@ -720,7 +745,7 @@ def render_review_queue(entries, inventories):
     <section class="lore-section"><h2>Records awaiting approval</h2><ul class="review-queue">{entry_items or '<li>No records currently await review.</li>'}</ul></section>
     <section class="lore-section"><h2>Coverage still being inventoried</h2><ul class="review-queue">{inventory_items or '<li>All inventories are reconciled.</li>'}</ul></section>
   </article>
-<section class="section">
+{render_context_navigation("review-queue")}<section class="section">
   <div class="content">
     <h2>Comments</h2>
     <button type="button" class="giscus-facade-button" data-giscus-facade>Load comments</button>
@@ -878,7 +903,7 @@ def render_sources(sources):
     <header class="lore-hero"><p class="eyebrow">Provenance</p><h1>Lore Source Registry</h1><p class="lede">Every source used by a published lore claim is registered here with its authority and scope.</p></header>
     <section class="lore-section"><div class="table-scroll"><table class="comparison-table"><thead><tr><th>Source</th><th>Publisher</th><th>Type</th><th>Scope</th><th>Accessed</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></section>
   </article>
-<section class="section">
+{render_context_navigation("sources")}<section class="section">
   <div class="content">
     <h2>Comments</h2>
     <button type="button" class="giscus-facade-button" data-giscus-facade>Load comments</button>
