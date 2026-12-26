@@ -7,7 +7,7 @@
   "title": "TD1 Phone Recordings: Creep",
   "slug": "td1-phone-recordings-creep",
   "section": "collectibles",
-  "summary": "A collection of 3 phone recordings from The Division universe, including Phone Harassment 1, Phone Harassment 2, Phone Harassment 3. 3 entries include full audio transcripts; 3 have known map locations.",
+  "summary": "Phone Harassment 1 · Phone Harassment 2 · Phone Harassment 3.",
   "canon_status": "game-canon",
   "connection_status": "not-applicable",
   "spoiler_level": "minor",
@@ -85,7 +85,7 @@
     "status": "draft",
     "last_reviewed": "2026-08-19",
     "human_reviewed": false,
-    "notes": "Source: The Division Fandom Wiki. Full transcript available at: https://thedivision.fandom.com/wiki/Phone_Recordings/Creep. This entry contains paraphrased summaries only; no copyrighted dialogue text is stored.",
+    "notes": "Source directory and recording references are linked below. This archive does not host full transcripts.",
     "source_url": "https://thedivision.fandom.com/wiki/Phone_Recordings/Creep",
     "additional_source_ids": [
       "ubisoft-division2-story-factions"

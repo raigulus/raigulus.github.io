@@ -7,7 +7,7 @@
   "title": "TD1 Phone Recordings: Lucky Girl",
   "slug": "td1-phone-recordings-lucky-girl",
   "section": "collectibles",
-  "summary": "A collection of 2 phone recordings from The Division universe, including Competition, Winner. 2 entries include full audio transcripts; 2 have known map locations.",
+  "summary": "Competition · Winner.",
   "canon_status": "game-canon",
   "connection_status": "not-applicable",
   "spoiler_level": "minor",
@@ -64,7 +64,7 @@
     "status": "draft",
     "last_reviewed": "2026-08-19",
     "human_reviewed": false,
-    "notes": "Source: The Division Fandom Wiki. Full transcript available at: https://thedivision.fandom.com/wiki/Phone_Recordings/Lucky_Girl. This entry contains paraphrased summaries only; no copyrighted dialogue text is stored.",
+    "notes": "Source directory and recording references are linked below. This archive does not host full transcripts.",
     "source_url": "https://thedivision.fandom.com/wiki/Phone_Recordings/Lucky_Girl",
     "additional_source_ids": [
       "ubisoft-division2-story-factions"

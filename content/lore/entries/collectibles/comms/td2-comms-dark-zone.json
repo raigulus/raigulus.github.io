@@ -7,7 +7,7 @@
   "title": "TD2 Comms: Dark Zone",
   "slug": "td2-comms-dark-zone",
   "section": "collectibles",
-  "summary": "A collection of 10 comms from The Division universe, including Guard Duty, DC-62, Evacuate, and 7 more. 10 entries include full audio transcripts; 10 have known map locations.",
+  "summary": "Guard Duty · DC-62 · Evacuate and 7 more.",
   "canon_status": "game-canon",
   "connection_status": "not-applicable",
   "spoiler_level": "minor",
@@ -232,7 +232,7 @@
     "status": "draft",
     "last_reviewed": "2026-08-19",
     "human_reviewed": false,
-    "notes": "Source: The Division Fandom Wiki. Full transcript available at: https://thedivision.fandom.com/wiki/Comms/Dark_Zone. This entry contains paraphrased summaries only; no copyrighted dialogue text is stored.",
+    "notes": "Source directory and recording references are linked below. This archive does not host full transcripts.",
     "source_url": "https://thedivision.fandom.com/wiki/Comms/Dark_Zone",
     "additional_source_ids": [
       "ubisoft-division2-story-factions",

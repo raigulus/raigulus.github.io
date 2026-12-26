@@ -7,12 +7,12 @@
   "title": "TD2 Comms: Manhunt - Broken Wings",
   "slug": "td2-comms-manhunt-broken-wings",
   "section": "collectibles",
-  "summary": "A collection of 44 comms from The Division universe, including Debrief, Reassigned, Check-in, and 41 more. 44 entries include full audio transcripts; 0 have known map locations.",
+  "summary": "Debrief · Reassigned · Check-in and 23 more.",
   "canon_status": "game-canon",
   "connection_status": "not-applicable",
   "spoiler_level": "minor",
   "collectible_subtype": "comms",
-  "total_entries": 44,
+  "total_entries": 26,
   "claims": [
     {
       "id": "td2-comms-manhunt-broken-wings-comm-1",
@@ -143,102 +143,6 @@
       ]
     },
     {
-      "id": "td2-comms-manhunt-broken-wings-comm-17",
-      "text": "Comm \"MITCHELL BILLINGS: How are you feeling today, \"Wally\"?\": WALLY\": Good. Weird. But good.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-18",
-      "text": "Comm \"MITCHELL BILLINGS: It's gonna take time to adjust and find you role in this community.\": WALLY\": Oh, I've already got a job, and I'm not alone, I've got Fred.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-19",
-      "text": "Comm \"MITCHELL BILLINGS: That's good. Is he your boyfriend?\": WALLY\": Oh god no. Fred? We're just friends. He couldn't handle this. Besides, I'm pretty sure he's still broken after the bullshit his ex put him through.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-20",
-      "text": "Comm \"MITCHELL BILLINGS: Well, I'm glad to see you haven't lose your sense of humor.\": WALLY\": When you're not laughing you're crying and if you're crying, you're dying.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-21",
-      "text": "Comm \"MITCHELL BILLINGS: You've been through a lot haven't you.\": WALLY\": You wouldn't believe it. No one ever believes the truth.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-22",
-      "text": "Comm \"MITCHELL BILLINGS: You know, I find sometimes people surprise you, if you let them.\": WALLY\": That's hard, doc. To let people in, if you never let them in, they can never disappoint you.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-23",
-      "text": "Comm \"MITCHELL BILLINGS: You know, sometimes people use their strength and humor as a shield.\": WALLY\": Or a weapon.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-24",
-      "text": "Comm \"MITCHELL BILLINGS: Exactly, this is a safe place, you don't have to protect yourself anymore. You can put down the armor.\": WALLY\": Dammit, you're good, doc.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-25",
-      "text": "Comm \"MITCHELL BILLINGS: Why did you join the True Sons?\": WALLY\": Shit. Guess we're diving deep today. It seemed like a good idea at the time.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-26",
-      "text": "Comm \"MITCHELL BILLINGS: Even with what happened at Roosevelt Island?\": WALLY\": I didn't know fuck all about that. My job was keeping the lights on. You focus on the job, you can lose sight of a lot of fucked up shit.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-27",
-      "text": "Comm \"MITCHELL BILLINGS: Do you think Ridgeway kept you in the dark on purpose?\": WALLY\": I think everyone does that. There's no way for anyone to know everything, so people only tell what you need to know to get the job done, that's leadership and chain of command. You follow orders and trust they are for a reason.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-28",
-      "text": "Comm \"MITCHELL BILLINGS: In the end, you decided to stop following orders, what changed?\": WALLY\": We did. Ridgeway wanted to cut our losses. We all know about acceptable loss. We know about collateral damage, but Anderson, he was chasing danger. He was courting loss. He wasn't trying to stop the hemorrhaging. With Ridgeway, we were doing what we had to, to save the most people. With Anderson, he just wanted power, how else do you explain him partnering with Sokolova?",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
       "id": "td2-comms-manhunt-broken-wings-comm-29",
       "text": "Comm \"Fred Session\": Mitchell Billings has a session with Captain Lewis",
       "assessment": "confirmed",
@@ -297,54 +201,6 @@
     {
       "id": "td2-comms-manhunt-broken-wings-comm-36",
       "text": "Comm \"Washington, D.C.\": WALLY\": Oh my god, did you try the fish tacos? They are so freaking good.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-37",
-      "text": "Comm \"CAPTAIN LEWIS: Right? If they lead with this, we could have overthrown the Black Tusk.\": WALLY\": Hindsight. I'm glad you made it out.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-38",
-      "text": "Comm \"CAPTAIN LEWIS: Me too. I wish more of us made it.\": WALLY\": Nope, stop. We can't go there. If we start crying we'll never stop.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-39",
-      "text": "Comm \"MANNY ORTEGA: We're not public.\": WALLY\": Shit, Mari have you tried this ceviche?",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-40",
-      "text": "Comm \"MARI SINGH: Of course.\": WALLY\": You gotta have some.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-41",
-      "text": "Comm \"MARI SINGH: I'm good.\": WALLY\": You're missing out.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-broken-wings"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-broken-wings-comm-42",
-      "text": "Comm \"MANNY ORTEGA: Okay, I think it's time for bed.\": WALLY\": I'll take care of our boy, go get your girl.",
       "assessment": "confirmed",
       "source_ids": [
         "wiki-comms-manhunt-broken-wings"
@@ -627,138 +483,6 @@
       "audio_url": "https://thedivision.fandom.com/wiki/File:Broken_Wings_-_Wally_Session.ogg"
     },
     {
-      "heading": "MITCHELL BILLINGS: How are you feeling today, \"Wally\"?",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Good. Weird. But good.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-17"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MITCHELL BILLINGS: It's gonna take time to adjust and find you role in this community.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Oh, I've already got a job, and I'm not alone, I've got Fred.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-18"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MITCHELL BILLINGS: That's good. Is he your boyfriend?",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Oh god no. Fred? We're just friends. He couldn't handle this. Besides, I'm pretty sure he's still broken after the bullshit his ex put him through.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-19"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MITCHELL BILLINGS: Well, I'm glad to see you haven't lose your sense of humor.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": When you're not laughing you're crying and if you're crying, you're dying.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-20"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MITCHELL BILLINGS: You've been through a lot haven't you.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": You wouldn't believe it. No one ever believes the truth.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-21"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MITCHELL BILLINGS: You know, I find sometimes people surprise you, if you let them.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": That's hard, doc. To let people in, if you never let them in, they can never disappoint you.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-22"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MITCHELL BILLINGS: You know, sometimes people use their strength and humor as a shield.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Or a weapon.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-23"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MITCHELL BILLINGS: Exactly, this is a safe place, you don't have to protect yourself anymore. You can put down the armor.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Dammit, you're good, doc.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-24"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MITCHELL BILLINGS: Why did you join the True Sons?",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Shit. Guess we're diving deep today. It seemed like a good idea at the time.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-25"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MITCHELL BILLINGS: Even with what happened at Roosevelt Island?",
-      "paragraphs": [
-        {
-          "text": "WALLY\": I didn't know fuck all about that. My job was keeping the lights on. You focus on the job, you can lose sight of a lot of fucked up shit.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-26"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MITCHELL BILLINGS: Do you think Ridgeway kept you in the dark on purpose?",
-      "paragraphs": [
-        {
-          "text": "WALLY\": I think everyone does that. There's no way for anyone to know everything, so people only tell what you need to know to get the job done, that's leadership and chain of command. You follow orders and trust they are for a reason.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-27"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MITCHELL BILLINGS: In the end, you decided to stop following orders, what changed?",
-      "paragraphs": [
-        {
-          "text": "WALLY\": We did. Ridgeway wanted to cut our losses. We all know about acceptable loss. We know about collateral damage, but Anderson, he was chasing danger. He was courting loss. He wasn't trying to stop the hemorrhaging. With Ridgeway, we were doing what we had to, to save the most people. With Anderson, he just wanted power, how else do you explain him partnering with Sokolova?",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-28"
-          ]
-        }
-      ]
-    },
-    {
       "heading": "Fred Session",
       "paragraphs": [
         {
@@ -902,72 +626,6 @@
       ]
     },
     {
-      "heading": "CAPTAIN LEWIS: Right? If they lead with this, we could have overthrown the Black Tusk.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Hindsight. I'm glad you made it out.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-37"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "CAPTAIN LEWIS: Me too. I wish more of us made it.",
-      "paragraphs": [
-        {
-          "text": "Me too. I wish more of us made it.\": WALLY\": Nope, stop. We can't go there. If we start crying we'll never stop. Features CAPTAIN LEWIS, MANNY ORTEGA. Contains 3 dialogue exchanges.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-38"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MANNY ORTEGA: We're not public.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Shit, Mari have you tried this ceviche?",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-39"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MARI SINGH: Of course.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": You gotta have some.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-40"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MARI SINGH: I'm good.",
-      "paragraphs": [
-        {
-          "text": "I'm good.\": WALLY\": You're missing out. Features CAPTAIN LEWIS, MANNY ORTEGA, MARI SINGH. Contains 8 dialogue exchanges.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-41"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "MANNY ORTEGA: Okay, I think it's time for bed.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": I'll take care of our boy, go get your girl.",
-          "claim_ids": [
-            "td2-comms-manhunt-broken-wings-comm-42"
-          ]
-        }
-      ]
-    },
-    {
       "heading": "Positive",
       "paragraphs": [
         {
@@ -1028,7 +686,7 @@
     "status": "draft",
     "last_reviewed": "2026-08-19",
     "human_reviewed": false,
-    "notes": "Source: The Division Fandom Wiki. Full transcript available at: https://thedivision.fandom.com/wiki/Comms/Manhunt_-_Broken_Wings. This entry contains paraphrased summaries only; no copyrighted dialogue text is stored.",
+    "notes": "Source directory and recording references are linked below. This archive does not host full transcripts.",
     "source_url": "https://thedivision.fandom.com/wiki/Comms/Manhunt_-_Broken_Wings",
     "additional_source_ids": [
       "ubisoft-division2-story-factions",

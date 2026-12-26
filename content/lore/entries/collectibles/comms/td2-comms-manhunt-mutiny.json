@@ -7,7 +7,7 @@
   "title": "TD2 Comms: Manhunt - Mutiny",
   "slug": "td2-comms-manhunt-mutiny",
   "section": "collectibles",
-  "summary": "A collection of 14 comms from The Division universe, including Crackdown, Reaching Out, The Informant, and 11 more. 14 entries include full audio transcripts; 0 have known map locations.",
+  "summary": "Crackdown · Reaching Out · The Informant and 11 more.",
   "canon_status": "game-canon",
   "connection_status": "not-applicable",
   "spoiler_level": "minor",
@@ -64,8 +64,8 @@
     },
     {
       "id": "td2-comms-manhunt-mutiny-comm-7",
-      "text": "Comm \"Waking Up\": xxxxxxxxxxxxxxxxxxx",
-      "assessment": "confirmed",
+      "text": "Waking Up is listed without a usable summary.",
+      "assessment": "unknown",
       "source_ids": [
         "wiki-comms-manhunt-mutiny"
       ]
@@ -210,7 +210,7 @@
       "heading": "Waking Up",
       "paragraphs": [
         {
-          "text": "xxxxxxxxxxxxxxxxxxx Features TRUE SONS 1, TRUE SONS 2. Contains 10 dialogue exchanges.",
+          "text": "Recording summary pending review.",
           "claim_ids": [
             "td2-comms-manhunt-mutiny-comm-7"
           ]
@@ -335,7 +335,7 @@
     "status": "draft",
     "last_reviewed": "2026-08-19",
     "human_reviewed": false,
-    "notes": "Source: The Division Fandom Wiki. Full transcript available at: https://thedivision.fandom.com/wiki/Comms/Manhunt_-_Mutiny. This entry contains paraphrased summaries only; no copyrighted dialogue text is stored.",
+    "notes": "Source directory and recording references are linked below. This archive does not host full transcripts.",
     "source_url": "https://thedivision.fandom.com/wiki/Comms/Manhunt_-_Mutiny",
     "additional_source_ids": [
       "ubisoft-division2-story-factions",

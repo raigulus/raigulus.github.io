@@ -7,12 +7,12 @@
   "title": "TD2 Comms: Manhunt - Puppeteers",
   "slug": "td2-comms-manhunt-puppeteers",
   "section": "collectibles",
-  "summary": "A collection of 35 comms from The Division universe, including Coney Debrief, Coping, Reassigned, and 32 more. 35 entries include full audio transcripts; 0 have known map locations.",
+  "summary": "Coney Debrief · Coping · Reassigned and 26 more.",
   "canon_status": "game-canon",
   "connection_status": "not-applicable",
   "spoiler_level": "minor",
   "collectible_subtype": "comms",
-  "total_entries": 35,
+  "total_entries": 29,
   "claims": [
     {
       "id": "td2-comms-manhunt-puppeteers-comm-1",
@@ -41,54 +41,6 @@
     {
       "id": "td2-comms-manhunt-puppeteers-comm-4",
       "text": "Comm \"Wally\": Manny Ortega introduces Cindy McAllister to Candace \"Wally\" Wallace",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-puppeteers"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-puppeteers-comm-5",
-      "text": "Comm \"CINDY MCALLISTER: Nice to meet you, \"Wally\". Any special skills I should know about for job placement.\": WALLY\": Are you serious?",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-puppeteers"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-puppeteers-comm-6",
-      "text": "Comm \"CINDY MCALLISTER: Yes.\": WALLY\": Okay, um, engineer, computers, helped run a nuclear power plant for the last six months. So, infrastructure and power.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-puppeteers"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-puppeteers-comm-7",
-      "text": "Comm \"CINDY MCALLISTER: How are you at puzzles?\": WALLY\": Great. Love them. The more impossible to solve the better.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-puppeteers"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-puppeteers-comm-8",
-      "text": "Comm \"CINDY MCALLISTER: I recovered this encrypted file from a Hunter drone, haven't been able to break the encryption, maybe you could take a stab at it.\": WALLY\": Oh, sure. Is that my job, now?",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-puppeteers"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-puppeteers-comm-9",
-      "text": "Comm \"CINDY MCALLISTER: If you can crack the encryption.\": WALLY\": Sweet. I was a little worried you were gonna put me to work shucking corn or some bullshit.",
-      "assessment": "confirmed",
-      "source_ids": [
-        "wiki-comms-manhunt-puppeteers"
-      ]
-    },
-    {
-      "id": "td2-comms-manhunt-puppeteers-comm-10",
-      "text": "Comm \"CINDY MCALLISTER: You're an engineer. If you're going into food production I'd put you on the aquaponics system.\": WALLY\": You got a fish farm?",
       "assessment": "confirmed",
       "source_ids": [
         "wiki-comms-manhunt-puppeteers"
@@ -361,72 +313,6 @@
         }
       ],
       "audio_url": "https://thedivision.fandom.com/wiki/File:Puppeteers_-_Wally.ogg"
-    },
-    {
-      "heading": "CINDY MCALLISTER: Nice to meet you, \"Wally\". Any special skills I should know about for job placement.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Are you serious?",
-          "claim_ids": [
-            "td2-comms-manhunt-puppeteers-comm-5"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "CINDY MCALLISTER: Yes.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Okay, um, engineer, computers, helped run a nuclear power plant for the last six months. So, infrastructure and power.",
-          "claim_ids": [
-            "td2-comms-manhunt-puppeteers-comm-6"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "CINDY MCALLISTER: How are you at puzzles?",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Great. Love them. The more impossible to solve the better.",
-          "claim_ids": [
-            "td2-comms-manhunt-puppeteers-comm-7"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "CINDY MCALLISTER: I recovered this encrypted file from a Hunter drone, haven't been able to break the encryption, maybe you could take a stab at it.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Oh, sure. Is that my job, now?",
-          "claim_ids": [
-            "td2-comms-manhunt-puppeteers-comm-8"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "CINDY MCALLISTER: If you can crack the encryption.",
-      "paragraphs": [
-        {
-          "text": "WALLY\": Sweet. I was a little worried you were gonna put me to work shucking corn or some bullshit.",
-          "claim_ids": [
-            "td2-comms-manhunt-puppeteers-comm-9"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "CINDY MCALLISTER: You're an engineer. If you're going into food production I'd put you on the aquaponics system.",
-      "paragraphs": [
-        {
-          "text": "You're an engineer. If you're going into food production I'd put you on the aquaponics system.\": WALLY\": You got a fish farm? Features CINDY MCALLISTER. Contains 1 dialogue exchanges.",
-          "claim_ids": [
-            "td2-comms-manhunt-puppeteers-comm-10"
-          ]
-        }
-      ]
     },
     {
       "heading": "Cindy",
@@ -877,7 +763,7 @@
     "status": "draft",
     "last_reviewed": "2026-08-19",
     "human_reviewed": false,
-    "notes": "Source: The Division Fandom Wiki. Full transcript available at: https://thedivision.fandom.com/wiki/Comms/Manhunt_-_Puppeteers. This entry contains paraphrased summaries only; no copyrighted dialogue text is stored.",
+    "notes": "Source directory and recording references are linked below. This archive does not host full transcripts.",
     "source_url": "https://thedivision.fandom.com/wiki/Comms/Manhunt_-_Puppeteers",
     "additional_source_ids": [
       "ubisoft-division2-story-factions",

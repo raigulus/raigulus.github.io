@@ -221,13 +221,6 @@ def footer():
 </footer>'''
 
 
-COLLECTION_HINTS = {
-    "td2-comms-manhunt-rise-up": "Rise Up has one transcribed recording in this archive. Check the words against the End of Watch recording if you are tracing what changed between manhunts. Neither transcript gives you a verified pickup route.",
-    "td2-comms-brooklyn-bridge": "All seven Brooklyn Bridge recordings have transcripts. Compare the names in the dialogue to work out which calls belong together. The archive has no confirmed coordinates for these pickups yet.",
-    "td2-comms-manhunt-end-of-watch": "This record covers the single End of Watch call currently transcribed here. Use the speaker’s own words when comparing the manhunt with Rise Up. The collection count describes this archive’s coverage."
-}
-
-
 def render_entry(entry, entries_by_id, sources_by_id):
     claim_map = {claim["id"]: claim for claim in entry["claims"]}
     used_source_ids = []
@@ -333,7 +326,7 @@ def render_entry(entry, entries_by_id, sources_by_id):
       <p class="eyebrow">{esc(entry['type'].replace('-', ' '))}</p>
       <h1>{esc(heading)}</h1>
       <p class="lede">{esc(entry['summary'])}</p>
-      {f'<p>{esc(hint)}</p>' if (hint := COLLECTION_HINTS.get(entry["slug"])) else ''}{aliases}
+      {'<a href="/lore/corrections/">Submit a correction</a>' if entry.get("total_entries") == 0 else ''}{aliases}
       <div class="evidence-strip">
         <span><strong>Connection</strong>{esc(entry['connection_status'].replace('-', ' '))}</span>
         <span><strong>Continuity</strong>{esc(entry['continuity'].replace('-', ' '))}</span>
@@ -382,6 +375,7 @@ def render_entry_card(entry):
 
 
 SECTION_SEO = {
+    "collectibles": "Division Collectible Tracker | TD1 and TD2",
     "diseases": "The Division 2 Diseases & Lore",
     "events": "The Division 2 Story Events & Timeline",
     "factions": "The Division 2 Factions & Lore",
@@ -401,14 +395,9 @@ def render_index(entries):
     group_blocks = []
     for section in sorted(grouped, key=lambda value: section_label(value)):
         record_word = "record" if len(grouped[section]) == 1 else "records"
-        cards = "".join(
-            render_entry_card(entry)
-            for entry in sorted(grouped[section], key=lambda item: item["title"])
-        )
-        group_blocks.append(f'''<section class="archive-group">
-  <div class="section-heading"><div><p class="eyebrow">{len(grouped[section])} {record_word}</p><h2><a href="/lore/{esc(section)}/">{esc(section_label(section))}</a></h2></div><p>Structured, source-linked records in this category.</p></div>
-  <div class="lore-grid">{cards}</div>
-</section>''')
+        links = ''.join(f'<li><a href="{page_url(e)}">{esc(e["title"])}</a></li>' for e in sorted(grouped[section], key=lambda x:x["title"]))
+        label = "Collectible tracker" if section == "collectibles" else section_label(section)
+        group_blocks.append(f'<section class="lore-card" data-search-card data-search="{esc(label+" "+" ".join(e["title"] for e in grouped[section]))}"><h2><a href="/lore/{esc(section)}/">{esc(label)}</a></h2><details><summary>Browse {len(grouped[section])} {record_word}</summary><ul>{links}</ul></details></section>')
     title = "The Division 2 Lore & Story Archive"
     description = "Explore The Division 2 lore and story: characters, factions, missions, Warlords of New York, timeline and licensed transmedia, with sources."
     status_counts = Counter(entry["verification"]["status"] for entry in entries)
@@ -425,7 +414,7 @@ def render_index(entries):
     <h1>{esc(title)}</h1>
     <p>{esc(description)}</p>
     <p class="lore-intent-copy">Follow the <a href="/lore/timeline/">The Division 2 story timeline</a>, use the <a href="/lore/reading-order/">spoiler-aware reading and play order</a>, or explore source-linked characters, missions and factions across the wider Division universe.</p>
-    <p>Try following one conversation across the archive. Start with a <a href="/lore/collectibles/td2-comms-brooklyn-bridge/">Brooklyn Bridge transcript</a>, look up a speaker under People, then check the timeline before reading later missions for spoilers.</p>
+    <p>Try following one conversation across the archive. Start with a <a href="/lore/collectibles/td2-comms-aaron-keener/">Keener recording</a>, look up a speaker under People, then check the timeline before reading later missions for spoilers.</p>
     <div class="archive-principles"><span>No source, no claim</span><span>Canon and theory stay separate</span><span>Every page is versioned</span></div>
     <div class="archive-stats"><span><strong>{len(entries)}</strong>structured records</span>{status_summary}</div>
   </section>
@@ -442,7 +431,7 @@ def render_index(entries):
       <a href="/lore/sources/"><strong>Sources</strong><span>Shared provenance registry</span></a>
     </div>
     <div class="guide-search" data-guide-search><input type="search" data-guide-search-input placeholder="Search the lore archive" aria-label="Search the lore archive"><span data-guide-search-count></span></div>
-    {''.join(group_blocks)}
+    <div class="lore-grid">{''.join(group_blocks)}</div>
   </section>
 <section class="section">
   <div class="content">
@@ -460,7 +449,7 @@ def render_index(entries):
 
 
 SECTION_GUIDES = {
-    "collectibles": "Looking for a recording you missed? Start with the collection name in your in-game menu. The Brooklyn Bridge set has seven transcripts you can compare by speaker even where a map pin is missing.",
+    "collectibles": "Looking for a recording you missed? Start with the collection name in your in-game menu. Mark the recordings you have found or filter by game to see what is missing.",
     "people": "Two people can appear on the same radio call and be working for different sides. Check the speaker and the date of the recording before using their affiliation to place a scene.",
     "locations": "A place name can mean a district, a mission entrance or the setting of a recording. Match the location to the mission objective before using it to reconstruct where a character was last seen.",
     "factions": "Start with the group you fought. Then check who gave the order in the mission dialogue. The people holding a location and the organization behind an operation can be different.",
@@ -473,12 +462,107 @@ SECTION_GUIDES = {
 }
 
 
-def render_section_index(section, entries):
+def directory(section, entries, records):
+    by_id = {e['id']: e for e in records}
+    videos = json.loads((ROOT / 'assets/data/videos.json').read_text(encoding='utf8'))
+    order = {}
+    for group in load_reading_order()['groups']:
+        for item in group['items']:
+            for name in item['title'].split(' → '):
+                order[name.split(': ')[-1]] = (len(order), item.get('spoiler_note', ''))
+    cities = {
+        'New York': ['Coney Island', 'Lower Manhattan', 'Manhattan Dark Zone', 'Midtown Manhattan'],
+        'Washington and nearby sites': ['Washington, D.C.', 'The Pentagon', 'Capitol Hill', 'Tidal Basin', 'Camp White Oak', 'Manning National Zoo'],
+    }
+
+    def area(e):
+        return next((k for k, names in cities.items() if e['title'] in names), 'Other settings')
+
+    def reading(e):
+        return order.get(e['title'].split(': ')[-1], (999, 'See the reading order for context.'))
+
+    def key(e):
+        if section == 'works':
+            return reading(e)[0], e['title']
+        if section == 'locations':
+            return area(e), e['title']
+        return e.get('timeline', {}).get('sequence', 999), e['title']
+
+    blocks = []
+    if section == 'collectibles':
+        blocks.append('''<div class="log-controls">
+<label>Game and type<select id="log-game"><option value="">Both games</option><option value="td1">TD1 · Phone recordings</option><option value="td2">TD2 · Comms</option></select></label>
+<label>Show<select id="log-state"><option value="">All recordings</option><option value="missing">Missing</option><option value="done">Collected</option></select></label>
+<label>Search<input type="search" id="log-query" placeholder="Collection or recording"></label>
+<p id="log-count" aria-live="polite"></p><progress id="log-bar" aria-label="Archive progress" value="0" max="1"></progress>
+<small id="log-status">Progress covers named archive entries only. Saved in this browser.</small>
+<noscript>Enable JavaScript to filter and save progress.</noscript></div>
+<script defer src="/assets/collection-log.js"></script>''')
+    if section == 'works':
+        blocks.append('<p><a href="/lore/reading-order/">Full reading and play order</a></p>')
+    if section == 'events':
+        blocks.append('<p><a href="/lore/timeline/">Open the complete timeline</a></p>')
+    pending = []
+    for e in sorted(entries, key=key):
+        name = esc(e['title'])
+        href = page_url(e)
+        if section == 'collectibles':
+            if e['total_entries'] and any(re.match(r'^(?:[A-Z ]+: |xxxxxx$|Comms$)', h['heading']) for h in e['sections']):
+                raise ValueError(f"Invalid recording title in {name}")
+            if not e['total_entries']:
+                pending.append(f'<li><a href="{href}">{name}</a></li>')
+                continue
+            rows = []
+            for h in e['sections']:
+                cid = h['paragraphs'][0]['claim_ids'][0]
+                rows.append(f'<label><input type="checkbox" disabled data-record="{esc(cid)}"> {esc(h["heading"])}</label>')
+            blocks.append(f'<details class="log-set" data-game="{e["slug"][:3]}"><summary>{name} <small>({len(rows)})</small></summary><a href="{href}">Open collection notes</a>{"".join(rows)}</details>')
+            continue
+        related = {}
+        for r in e['relations']:
+            t = by_id.get(r['target_id'])
+            if t and t['section'] != 'collectibles':
+                related[t['id']] = r['relationship'].replace('-', ' ').capitalize()
+        for t in records:
+            if t['section'] not in ('people', 'missions', 'events', 'locations'):
+                continue
+            for r in t['relations']:
+                if r['target_id'] == e['id']:
+                    if r['relationship'] == 'leader-of':
+                        related[t['id']] = 'Leadership'
+                    else:
+                        related.setdefault(t['id'], section_label(t['section']))
+        links = []
+        for target, role in related.items():
+            t = by_id[target]
+            links.append(f'<li>{esc(role)} · <a href="{page_url(t)}">{esc(t["title"])}</a></li>')
+        extra = '<ul>'+''.join(links)+'</ul>' if links else ''
+        if section == 'missions':
+            for v in videos:
+                if e['title'].lower() in v['title'].lower() and 'walkthrough' in v['url']:
+                    extra += f'<p><a href="{esc(v["url"])}">{esc(v["title"])}</a></p>'
+        label = e.get('timeline', {}).get('label', e['type'])
+        if section == 'works':
+            label = reading(e)[1]
+        if section == 'locations':
+            label = area(e)
+        if section == 'people':
+            label = ' · '.join(r['relationship'].replace('-', ' ') + ' ' + by_id[r['target_id']]['title'] for r in e['relations'] if r['target_id'] in by_id and r['relationship'] in ('member-of','former-member-of','leader-of')) or 'Person'
+        card = f'<p class="eyebrow">{esc(label)}</p><h2><a href="{href}">{name}</a></h2><p>{esc(e["summary"])}</p><div>{extra}</div>'
+        if section == 'events':
+            card = f'<details><summary>{name} · {esc(label)}</summary><p>{esc(e["summary"])}</p><a href="{href}">Event sources</a><div>{extra}</div></details>'
+        blocks.append(f'<article class="lore-card" data-search-card data-search="{esc(e["title"]+" "+label+" "+e["summary"]+" "+" ".join(e.get("aliases", []))+" "+" ".join(by_id[x]["title"] for x in related))}">{card}</article>')
+    if pending:
+        blocks.append('<h2>Awaiting recording lists</h2><p>Excluded from progress until the names are confirmed.</p><ul>'+''.join(pending)+'</ul>')
+    return ''.join(blocks)
+
+
+def render_section_index(section, entries, records):
     label = section_label(section)
     title = SECTION_SEO.get(section, f"The Division 2 {label} Lore")
-    cards = "".join(
-        render_entry_card(entry) for entry in sorted(entries, key=lambda item: item["title"])
-    )
+    cards = directory(section, entries, records)
+    layout = 'record-log' if section in ('events','collectibles') else 'lore-grid'
+    search = '' if section == 'collectibles' else f'<div class="guide-search" data-guide-search><input type="search" data-guide-search-input placeholder="Search {esc(label.lower())}" aria-label="Search {esc(label.lower())}"><span data-guide-search-count></span></div>'
     description = SECTION_GUIDES.get(section, f"Source-linked {label.lower()} for The Division 2 lore and story research, with wider Division-universe context where the record requires it.")
     record_word = "record" if len(entries) == 1 else "records"
     return f'''{head(title, description, BASE_URL + f'/lore/{section}/', 'CollectionPage')}
@@ -487,11 +571,7 @@ def render_section_index(section, entries):
 <main class="lore-shell">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/lore/">Lore</a> / <span>{esc(label)}</span></nav>
   <section class="lore-index-hero category-hero"><p class="eyebrow">Lore category</p><h1>{esc(title)}</h1><p>{esc(description)}</p><div class="archive-stats"><span><strong>{len(entries)}</strong>structured {record_word}</span></div></section>
-  <section class="lore-index-section"><div class="guide-search" data-guide-search><input type="search" data-guide-search-input placeholder="Search {esc(label.lower())}" aria-label="Search {esc(label.lower())}"><span data-guide-search-count></span></div><div class="lore-grid">{cards}</div></section>
-  <section class="lore-section">
-    <h2>How to use this section</h2>
-    <p>Each record below is source-linked and carries a verification status. Open a card for its claim ledger, related records, and full source list. Use the search box to filter this section by name or keyword; it currently holds {len(entries)} structured {record_word}. Records are fan-written research notes, not Ubisoft copy.</p>
-  </section>
+  <section class="lore-index-section">{search}<div class="{layout}">{cards}</div></section>
   <section class="lore-section">
     <h2>See Also</h2>
     <ul><li><a href="/lore/">Lore Archive</a></li><li><a href="/lore/reading-order/">Reading Order</a></li><li><a href="/lore/coverage/">Source Coverage</a></li><li><a href="/lore/methodology/">Methodology</a></li></ul>
@@ -948,7 +1028,7 @@ def main():
     for section, section_entries in grouped_entries.items():
         write_text(
             ROOT / "lore" / section / "index.html",
-            render_section_index(section, section_entries),
+            render_section_index(section, section_entries, entries),
         )
     for page in editorial_pages:
         write_text(ROOT / "lore" / page["slug"] / "index.html", render_editorial_page(page))

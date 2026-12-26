@@ -7,7 +7,7 @@
   "title": "TD2 Comms: Dead Drops",
   "slug": "td2-comms-dead-drops",
   "section": "collectibles",
-  "summary": "A collection of 8 comms from The Division universe, including Warning, Patience, Hometown, and 5 more. 8 entries include full audio transcripts; 8 have known map locations.",
+  "summary": "Warning · Patience · Hometown and 5 more.",
   "canon_status": "game-canon",
   "connection_status": "not-applicable",
   "spoiler_level": "minor",
@@ -199,7 +199,7 @@
     "status": "draft",
     "last_reviewed": "2026-08-19",
     "human_reviewed": false,
-    "notes": "Source: The Division Fandom Wiki. Full transcript available at: https://thedivision.fandom.com/wiki/Comms/Dead_Drops. This entry contains paraphrased summaries only; no copyrighted dialogue text is stored.",
+    "notes": "Source directory and recording references are linked below. This archive does not host full transcripts.",
     "source_url": "https://thedivision.fandom.com/wiki/Comms/Dead_Drops",
     "additional_source_ids": [
       "ubisoft-division2-story-factions",
