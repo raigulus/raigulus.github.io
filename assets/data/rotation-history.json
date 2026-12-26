@@ -714,6 +714,1326 @@
   "2026-12-26 13:05": "ooo"
  },
  "loot": {
+  "2026-09-28": [
+   [
+    "The Art Museum",
+    "Hana-U Corporation"
+   ],
+   [
+    "Manning National Zoo",
+    "Future Initiative"
+   ],
+   [
+    "Camp White Oak",
+    "Core Strength"
+   ],
+   [
+    "The Pentagon",
+    "Brazos de Arcabuz"
+   ],
+   [
+    "DARPA Research Labs",
+    "Pistol"
+   ]
+  ],
+  "2026-09-29": [
+   [
+    "The Art Museum",
+    "Lengmo"
+   ],
+   [
+    "Capitol Building",
+    "Electrique"
+   ],
+   [
+    "Jefferson Plaza",
+    "Heartbreaker"
+   ],
+   [
+    "Lincoln Memorial",
+    "Mask"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Uzina Getica"
+   ]
+  ],
+  "2026-09-30": [
+   [
+    "The Art Museum",
+    "Imminence Armaments"
+   ],
+   [
+    "Capitol Building",
+    "Measured Assembly"
+   ],
+   [
+    "Jefferson Plaza",
+    "Hana-U Corporation"
+   ],
+   [
+    "Lincoln Memorial",
+    "Electrique"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Holster"
+   ]
+  ],
+  "2026-10-01": [
+   [
+    "The Art Museum",
+    "Rigger"
+   ],
+   [
+    "Capitol Building",
+    "Brazos de Arcabuz"
+   ],
+   [
+    "Jefferson Plaza",
+    "Legatus S.p.A."
+   ],
+   [
+    "Lincoln Memorial",
+    "Gear Mods"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Shotgun"
+   ]
+  ],
+  "2026-10-02": [
+   [
+    "The Art Museum",
+    "Unit Alloys"
+   ],
+   [
+    "Capitol Building",
+    "Tipping Scales"
+   ],
+   [
+    "Jefferson Plaza",
+    "Concentrated Company"
+   ],
+   [
+    "Lincoln Memorial",
+    "Skill Mods"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Core Strength"
+   ]
+  ],
+  "2026-10-03": [
+   [
+    "The Art Museum",
+    "Core Strength"
+   ],
+   [
+    "Capitol Building",
+    "Umbra Initiative"
+   ],
+   [
+    "Jefferson Plaza",
+    "Habsburg Guard"
+   ],
+   [
+    "Lincoln Memorial",
+    "Urban Lookout"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Tip of the Spear"
+   ]
+  ],
+  "2026-10-04": [
+   [
+    "The Art Museum",
+    "Assault Rifle"
+   ],
+   [
+    "Capitol Building",
+    "Gear Mods"
+   ],
+   [
+    "Jefferson Plaza",
+    "Hunters Fury"
+   ],
+   [
+    "Lincoln Memorial",
+    "Gila Guard"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Backpack"
+   ]
+  ],
+  "2026-10-05": [
+   [
+    "The Art Museum",
+    "Mask"
+   ],
+   [
+    "Capitol Building",
+    "Negotiators Dilemma"
+   ],
+   [
+    "Jefferson Plaza",
+    "Gear Mods"
+   ],
+   [
+    "Lincoln Memorial",
+    "Hotshot"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Badger Tuff"
+   ]
+  ],
+  "2026-10-06": [
+   [
+    "Pathway Park",
+    "Imminence Armaments"
+   ],
+   [
+    "Camp White Oak",
+    "Heartbreaker"
+   ],
+   [
+    "Grand Washington Hotel",
+    "SMG"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Holster"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Providence Defense"
+   ]
+  ],
+  "2026-10-07": [
+   [
+    "Pathway Park",
+    "Ortiz: Reficere"
+   ],
+   [
+    "Camp White Oak",
+    "True Patriot"
+   ],
+   [
+    "Grand Washington Hotel",
+    "Overlord Armaments"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Tipping Scales"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Foundry Bulwark"
+   ]
+  ],
+  "2026-10-08": [
+   [
+    "Pathway Park",
+    "SMG"
+   ],
+   [
+    "Camp White Oak",
+    "Ongoing Directive"
+   ],
+   [
+    "Grand Washington Hotel",
+    "Electrique"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Providence Defense"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Legatus S.p.A."
+   ]
+  ],
+  "2026-10-09": [
+   [
+    "Pathway Park",
+    "Walker, Harris & Co"
+   ],
+   [
+    "Camp White Oak",
+    "Hana-U Corporation"
+   ],
+   [
+    "Grand Washington Hotel",
+    "Grupo Sombra S.A."
+   ],
+   [
+    "Jefferson Trade Center",
+    "Petrov Defense Group"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Heartbreaker"
+   ]
+  ],
+  "2026-10-10": [
+   [
+    "Pathway Park",
+    "China Light Industries"
+   ],
+   [
+    "Camp White Oak",
+    "Refactor"
+   ],
+   [
+    "Grand Washington Hotel",
+    "Petrov Defense Group"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Tip of the Spear"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Edelweiss GPz"
+   ]
+  ],
+  "2026-10-11": [
+   [
+    "Pathway Park",
+    "Pistol"
+   ],
+   [
+    "Camp White Oak",
+    "Tip of the Spear"
+   ],
+   [
+    "Grand Washington Hotel",
+    "Airaldi Holdings"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Concentrated Company"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Hard Wired"
+   ]
+  ],
+  "2026-10-12": [
+   [
+    "Pathway Park",
+    "5.11 Tactical"
+   ],
+   [
+    "Camp White Oak",
+    "Rifle"
+   ],
+   [
+    "Grand Washington Hotel",
+    "Body Armor"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Overlord Armaments"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Edelweiss GPz"
+   ]
+  ],
+  "2026-10-13": [
+   [
+    "Stranded Tanker",
+    "Walker, Harris & Co"
+   ],
+   [
+    "ViewPoint Museum",
+    "Body Armor"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Imminence Armaments"
+   ],
+   [
+    "Bank Headquarters",
+    "Hard Wired"
+   ],
+   [
+    "DCD Headquarters",
+    "Strikers Battlegear"
+   ]
+  ],
+  "2026-10-14": [
+   [
+    "Stranded Tanker",
+    "Providence Defense"
+   ],
+   [
+    "ViewPoint Museum",
+    "LMG"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Gear Mods"
+   ],
+   [
+    "Bank Headquarters",
+    "Breaking Point"
+   ],
+   [
+    "DCD Headquarters",
+    "Skill Mods"
+   ]
+  ],
+  "2026-10-15": [
+   [
+    "Stranded Tanker",
+    "Negotiators Dilemma"
+   ],
+   [
+    "ViewPoint Museum",
+    "Gloves"
+   ],
+   [
+    "Jefferson Trade Center",
+    "SMG"
+   ],
+   [
+    "Bank Headquarters",
+    "Grupo Sombra S.A."
+   ],
+   [
+    "DCD Headquarters",
+    "Shiny Monkey Gear"
+   ]
+  ],
+  "2026-10-16": [
+   [
+    "Stranded Tanker",
+    "Eclipse Protocol"
+   ],
+   [
+    "ViewPoint Museum",
+    "Belstone Armory"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Future Initiative"
+   ],
+   [
+    "Bank Headquarters",
+    "Richter & Kaiser GmbH"
+   ],
+   [
+    "DCD Headquarters",
+    "Royal Works"
+   ]
+  ],
+  "2026-10-17": [
+   [
+    "Stranded Tanker",
+    "Body Armor"
+   ],
+   [
+    "ViewPoint Museum",
+    "Shiny Monkey Gear"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Kneepad"
+   ],
+   [
+    "Bank Headquarters",
+    "True Patriot"
+   ],
+   [
+    "DCD Headquarters",
+    "Concentrated Company"
+   ]
+  ],
+  "2026-10-18": [
+   [
+    "Stranded Tanker",
+    "Kneepad"
+   ],
+   [
+    "ViewPoint Museum",
+    "Cavalier"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Mask"
+   ],
+   [
+    "Bank Headquarters",
+    "Sokolov Concern"
+   ],
+   [
+    "DCD Headquarters",
+    "Holster"
+   ]
+  ],
+  "2026-10-19": [
+   [
+    "Stranded Tanker",
+    "Petrov Defense Group"
+   ],
+   [
+    "ViewPoint Museum",
+    "Palisade Steelworks"
+   ],
+   [
+    "Jefferson Trade Center",
+    "Virtuoso"
+   ],
+   [
+    "Bank Headquarters",
+    "SMG"
+   ],
+   [
+    "DCD Headquarters",
+    "Breaking Point"
+   ]
+  ],
+  "2026-10-20": [
+   [
+    "Liberty Island",
+    "Petrov Defense Group"
+   ],
+   [
+    "Potomac Event Center",
+    "5.11 Tactical"
+   ],
+   [
+    "American History Museum",
+    "Foundry Bulwark"
+   ],
+   [
+    "Jefferson Plaza",
+    "Gila Guard"
+   ],
+   [
+    "Air & Space Museum",
+    "Heartbreaker"
+   ]
+  ],
+  "2026-10-21": [
+   [
+    "Liberty Island",
+    "Rigger"
+   ],
+   [
+    "Potomac Event Center",
+    "True Patriot"
+   ],
+   [
+    "American History Museum",
+    "Gloves"
+   ],
+   [
+    "Jefferson Plaza",
+    "Future Initiative"
+   ],
+   [
+    "Air & Space Museum",
+    "Aces & Eights"
+   ]
+  ],
+  "2026-10-22": [
+   [
+    "Liberty Island",
+    "Habsburg Guard"
+   ],
+   [
+    "Potomac Event Center",
+    "Ortiz: Reficere"
+   ],
+   [
+    "American History Museum",
+    "Royal Works"
+   ],
+   [
+    "Jefferson Plaza",
+    "5.11 Tactical"
+   ],
+   [
+    "Air & Space Museum",
+    "Breaking Point"
+   ]
+  ],
+  "2026-10-23": [
+   [
+    "Liberty Island",
+    "Future Initiative"
+   ],
+   [
+    "Potomac Event Center",
+    "Badger Tuff"
+   ],
+   [
+    "American History Museum",
+    "Aegis"
+   ],
+   [
+    "Jefferson Plaza",
+    "Imminence Armaments"
+   ],
+   [
+    "Air & Space Museum",
+    "Ceska Vyroba S.R.O."
+   ]
+  ],
+  "2026-10-24": [
+   [
+    "Liberty Island",
+    "Body Armor"
+   ],
+   [
+    "Potomac Event Center",
+    "Habsburg Guard"
+   ],
+   [
+    "American History Museum",
+    "Hard Wired"
+   ],
+   [
+    "Jefferson Plaza",
+    "Electrique"
+   ],
+   [
+    "Air & Space Museum",
+    "Tip of the Spear"
+   ]
+  ],
+  "2026-10-25": [
+   [
+    "Liberty Island",
+    "Ortiz: Reficere"
+   ],
+   [
+    "Potomac Event Center",
+    "Assault Rifle"
+   ],
+   [
+    "American History Museum",
+    "Airaldi Holdings"
+   ],
+   [
+    "Jefferson Plaza",
+    "Negotiators Dilemma"
+   ],
+   [
+    "Air & Space Museum",
+    "Kneepad"
+   ]
+  ],
+  "2026-10-26": [
+   [
+    "Liberty Island",
+    "Ortiz Exuro"
+   ],
+   [
+    "Potomac Event Center",
+    "5.11 Tactical"
+   ],
+   [
+    "American History Museum",
+    "Gila Guard"
+   ],
+   [
+    "Jefferson Plaza",
+    "Concentrated Company"
+   ],
+   [
+    "Air & Space Museum",
+    "Foundry Bulwark"
+   ]
+  ],
+  "2026-10-27": [
+   [
+    "Coney Island Ballpark",
+    "Zwiadowka Sp. z o.o"
+   ],
+   [
+    "Coney Island Amusement Park",
+    "Overlord Armaments"
+   ],
+   [
+    "ViewPoint Museum",
+    "Gila Guard"
+   ],
+   [
+    "Capitol Building",
+    "Grupo Sombra S.A."
+   ],
+   [
+    "Potomac Event Center",
+    "Imminence Armaments"
+   ]
+  ],
+  "2026-10-28": [
+   [
+    "Coney Island Ballpark",
+    "Ortiz: Reficere"
+   ],
+   [
+    "Coney Island Amusement Park",
+    "Holster"
+   ],
+   [
+    "ViewPoint Museum",
+    "Unit Alloys"
+   ],
+   [
+    "Capitol Building",
+    "Alps Summit Armaments"
+   ],
+   [
+    "Potomac Event Center",
+    "Tipping Scales"
+   ]
+  ],
+  "2026-10-29": [
+   [
+    "Coney Island Ballpark",
+    "Ongoing Directive"
+   ],
+   [
+    "Coney Island Amusement Park",
+    "Belstone Armory"
+   ],
+   [
+    "ViewPoint Museum",
+    "Wyvern Wear"
+   ],
+   [
+    "Capitol Building",
+    "Murakami Industries"
+   ],
+   [
+    "Potomac Event Center",
+    "Airaldi Holdings"
+   ]
+  ],
+  "2026-10-30": [
+   [
+    "Coney Island Ballpark",
+    "Rigger"
+   ],
+   [
+    "Coney Island Amusement Park",
+    "Alps Summit Armaments"
+   ],
+   [
+    "ViewPoint Museum",
+    "5.11 Tactical"
+   ],
+   [
+    "Capitol Building",
+    "Providence Defense"
+   ],
+   [
+    "Potomac Event Center",
+    "Tip of the Spear"
+   ]
+  ],
+  "2026-10-31": [
+   [
+    "Coney Island Ballpark",
+    "Eclipse Protocol"
+   ],
+   [
+    "Coney Island Amusement Park",
+    "Umbra Initiative"
+   ],
+   [
+    "ViewPoint Museum",
+    "Aegis"
+   ],
+   [
+    "Capitol Building",
+    "Cavalier"
+   ],
+   [
+    "Potomac Event Center",
+    "Douglas & Harding"
+   ]
+  ],
+  "2026-11-01": [
+   [
+    "Coney Island Ballpark",
+    "Refactor"
+   ],
+   [
+    "Coney Island Amusement Park",
+    "Lengmo"
+   ],
+   [
+    "ViewPoint Museum",
+    "Petrov Defense Group"
+   ],
+   [
+    "Capitol Building",
+    "Urban Lookout"
+   ],
+   [
+    "Potomac Event Center",
+    "Concentrated Company"
+   ]
+  ],
+  "2026-11-02": [
+   [
+    "Coney Island Ballpark",
+    "Ortiz Exuro"
+   ],
+   [
+    "Coney Island Amusement Park",
+    "Shotgun"
+   ],
+   [
+    "ViewPoint Museum",
+    "Providence Defense"
+   ],
+   [
+    "Capitol Building",
+    "Future Initiative"
+   ],
+   [
+    "Potomac Event Center",
+    "Ortiz: Reficere"
+   ]
+  ],
+  "2026-11-03": [
+   [
+    "The Art Museum",
+    "Overlord Armaments"
+   ],
+   [
+    "Manning National Zoo",
+    "Ortiz: Reficere"
+   ],
+   [
+    "Camp White Oak",
+    "Pistol"
+   ],
+   [
+    "The Pentagon",
+    "Hard Wired"
+   ],
+   [
+    "DARPA Research Labs",
+    "Cavalier"
+   ]
+  ],
+  "2026-11-04": [
+   [
+    "The Art Museum",
+    "Umbra Initiative"
+   ],
+   [
+    "Manning National Zoo",
+    "Sokolov Concern"
+   ],
+   [
+    "Camp White Oak",
+    "Body Armor"
+   ],
+   [
+    "The Pentagon",
+    "Hunters Fury"
+   ],
+   [
+    "DARPA Research Labs",
+    "Refactor"
+   ]
+  ],
+  "2026-11-05": [
+   [
+    "The Art Museum",
+    "Edelweiss GPz"
+   ],
+   [
+    "Manning National Zoo",
+    "Gloves"
+   ],
+   [
+    "Camp White Oak",
+    "Backpack"
+   ],
+   [
+    "The Pentagon",
+    "Marksman Rifle"
+   ],
+   [
+    "DARPA Research Labs",
+    "Virtuoso"
+   ]
+  ],
+  "2026-11-06": [
+   [
+    "The Art Museum",
+    "Legatus S.p.A."
+   ],
+   [
+    "Manning National Zoo",
+    "Shiny Monkey Gear"
+   ],
+   [
+    "Camp White Oak",
+    "Concentrated Company"
+   ],
+   [
+    "The Pentagon",
+    "Refactor"
+   ],
+   [
+    "DARPA Research Labs",
+    "Imminence Armaments"
+   ]
+  ],
+  "2026-11-07": [
+   [
+    "The Art Museum",
+    "Unit Alloys"
+   ],
+   [
+    "Manning National Zoo",
+    "Holster"
+   ],
+   [
+    "Camp White Oak",
+    "Wyvern Wear"
+   ],
+   [
+    "The Pentagon",
+    "Negotiators Dilemma"
+   ],
+   [
+    "DARPA Research Labs",
+    "Douglas & Harding"
+   ]
+  ],
+  "2026-11-08": [
+   [
+    "The Art Museum",
+    "Legatus S.p.A."
+   ],
+   [
+    "Manning National Zoo",
+    "Kneepad"
+   ],
+   [
+    "Camp White Oak",
+    "LMG"
+   ],
+   [
+    "The Pentagon",
+    "Alps Summit Armaments"
+   ],
+   [
+    "DARPA Research Labs",
+    "Cavalier"
+   ]
+  ],
+  "2026-11-09": [
+   [
+    "The Art Museum",
+    "Golan Gear Ltd"
+   ],
+   [
+    "Manning National Zoo",
+    "Assault Rifle"
+   ],
+   [
+    "Camp White Oak",
+    "Ember Engine"
+   ],
+   [
+    "The Pentagon",
+    "Gear Mods"
+   ],
+   [
+    "DARPA Research Labs",
+    "Pistol"
+   ]
+  ],
+  "2026-11-10": [
+   [
+    "The Tombs",
+    "Electrique"
+   ],
+   [
+    "Manning National Zoo",
+    "Airaldi Holdings"
+   ],
+   [
+    "Bank Headquarters",
+    "True Patriot"
+   ],
+   [
+    "American History Museum",
+    "Zwiadowka Sp. z o.o"
+   ],
+   [
+    "Space Administration HQ",
+    "Tip of the Spear"
+   ]
+  ],
+  "2026-11-11": [
+   [
+    "The Tombs",
+    "Foundry Bulwark"
+   ],
+   [
+    "Manning National Zoo",
+    "Alps Summit Armaments"
+   ],
+   [
+    "Bank Headquarters",
+    "Lengmo"
+   ],
+   [
+    "American History Museum",
+    "Belstone Armory"
+   ],
+   [
+    "Space Administration HQ",
+    "Aces & Eights"
+   ]
+  ],
+  "2026-11-12": [
+   [
+    "The Tombs",
+    "Uzina Getica"
+   ],
+   [
+    "Manning National Zoo",
+    "Pistol"
+   ],
+   [
+    "Bank Headquarters",
+    "Ortiz Exuro"
+   ],
+   [
+    "American History Museum",
+    "Measured Assembly"
+   ],
+   [
+    "Space Administration HQ",
+    "Rifle"
+   ]
+  ],
+  "2026-11-13": [
+   [
+    "The Tombs",
+    "Shiny Monkey Gear"
+   ],
+   [
+    "Manning National Zoo",
+    "Belstone Armory"
+   ],
+   [
+    "Bank Headquarters",
+    "Gloves"
+   ],
+   [
+    "American History Museum",
+    "Assault Rifle"
+   ],
+   [
+    "Space Administration HQ",
+    "Rigger"
+   ]
+  ],
+  "2026-11-14": [
+   [
+    "The Tombs",
+    "Empress International"
+   ],
+   [
+    "Manning National Zoo",
+    "Holster"
+   ],
+   [
+    "Bank Headquarters",
+    "Strikers Battlegear"
+   ],
+   [
+    "American History Museum",
+    "Skill Mods"
+   ],
+   [
+    "Space Administration HQ",
+    "Future Initiative"
+   ]
+  ],
+  "2026-11-15": [
+   [
+    "The Tombs",
+    "Holster"
+   ],
+   [
+    "Manning National Zoo",
+    "Kneepad"
+   ],
+   [
+    "Bank Headquarters",
+    "Hunters Fury"
+   ],
+   [
+    "American History Museum",
+    "Uzina Getica"
+   ],
+   [
+    "Space Administration HQ",
+    "Virtuoso"
+   ]
+  ],
+  "2026-11-16": [
+   [
+    "The Tombs",
+    "Hunters Fury"
+   ],
+   [
+    "Manning National Zoo",
+    "Zwiadowka Sp. z o.o"
+   ],
+   [
+    "Bank Headquarters",
+    "Mask"
+   ],
+   [
+    "American History Museum",
+    "Wyvern Wear"
+   ],
+   [
+    "Space Administration HQ",
+    "Ortiz: Reficere"
+   ]
+  ],
+  "2026-11-17": [
+   [
+    "The Art Museum",
+    "Gloves"
+   ],
+   [
+    "Capitol Building",
+    "Kneepad"
+   ],
+   [
+    "Jefferson Plaza",
+    "Mask"
+   ],
+   [
+    "Lincoln Memorial",
+    "Overlord Armaments"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Hard Wired"
+   ]
+  ],
+  "2026-11-18": [
+   [
+    "The Art Museum",
+    "Body Armor"
+   ],
+   [
+    "Capitol Building",
+    "Future Initiative"
+   ],
+   [
+    "Jefferson Plaza",
+    "Ortiz: Reficere"
+   ],
+   [
+    "Lincoln Memorial",
+    "Fenris Group AB"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Gear Mods"
+   ]
+  ],
+  "2026-11-19": [
+   [
+    "The Art Museum",
+    "Gila Guard"
+   ],
+   [
+    "Capitol Building",
+    "Hana-U Corporation"
+   ],
+   [
+    "Jefferson Plaza",
+    "Uzina Getica"
+   ],
+   [
+    "Lincoln Memorial",
+    "Concentrated Company"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Grupo Sombra S.A."
+   ]
+  ],
+  "2026-11-20": [
+   [
+    "The Art Museum",
+    "Ortiz: Reficere"
+   ],
+   [
+    "Capitol Building",
+    "Breaking Point"
+   ],
+   [
+    "Jefferson Plaza",
+    "Aces & Eights"
+   ],
+   [
+    "Lincoln Memorial",
+    "Empress International"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Rifle"
+   ]
+  ],
+  "2026-11-21": [
+   [
+    "The Art Museum",
+    "Core Strength"
+   ],
+   [
+    "Capitol Building",
+    "Shotgun"
+   ],
+   [
+    "Jefferson Plaza",
+    "Foundry Bulwark"
+   ],
+   [
+    "Lincoln Memorial",
+    "Measured Assembly"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Alps Summit Armaments"
+   ]
+  ],
+  "2026-11-22": [
+   [
+    "The Art Museum",
+    "Umbra Initiative"
+   ],
+   [
+    "Capitol Building",
+    "Future Initiative"
+   ],
+   [
+    "Jefferson Plaza",
+    "Alps Summit Armaments"
+   ],
+   [
+    "Lincoln Memorial",
+    "Electrique"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Grupo Sombra S.A."
+   ]
+  ],
+  "2026-11-23": [
+   [
+    "The Art Museum",
+    "Fenris Group AB"
+   ],
+   [
+    "Capitol Building",
+    "Overlord Armaments"
+   ],
+   [
+    "Jefferson Plaza",
+    "Tip of the Spear"
+   ],
+   [
+    "Lincoln Memorial",
+    "Ongoing Directive"
+   ],
+   [
+    "Federal Emergency Bunker",
+    "Aces & Eights"
+   ]
+  ],
+  "2026-11-24": [
+   [
+    "The Pentagon",
+    "China Light Industries"
+   ],
+   [
+    "DARPA Research Labs",
+    "Petrov Defense Group"
+   ],
+   [
+    "District Union Arena",
+    "Fenris Group AB"
+   ],
+   [
+    "Roosevelt Island",
+    "Grupo Sombra S.A."
+   ],
+   [
+    "Space Administration HQ",
+    "Body Armor"
+   ]
+  ],
+  "2026-11-25": [
+   [
+    "The Pentagon",
+    "Virtuoso"
+   ],
+   [
+    "DARPA Research Labs",
+    "Heartbreaker"
+   ],
+   [
+    "District Union Arena",
+    "Measured Assembly"
+   ],
+   [
+    "Roosevelt Island",
+    "Walker, Harris & Co"
+   ],
+   [
+    "Space Administration HQ",
+    "Concentrated Company"
+   ]
+  ],
+  "2026-11-26": [
+   [
+    "The Pentagon",
+    "Gila Guard"
+   ],
+   [
+    "DARPA Research Labs",
+    "Tipping Scales"
+   ],
+   [
+    "District Union Arena",
+    "Grupo Sombra S.A."
+   ],
+   [
+    "Roosevelt Island",
+    "Cavalier"
+   ],
+   [
+    "Space Administration HQ",
+    "Habsburg Guard"
+   ]
+  ],
   "2026-11-27": [
    [
     "The Pentagon",

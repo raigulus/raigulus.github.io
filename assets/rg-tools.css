@@ -1,0 +1,18 @@
+.rg-tool{margin:1rem 0;padding:clamp(12px,2vw,22px);border:1px solid var(--border);border-radius:12px;scroll-margin-top:90px;overflow-wrap:anywhere}
+.rg-tool :is(input,select,button),.rg-star{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--border);border-radius:7px;max-width:100%;padding:8px;min-height:40px}
+.rg-tool :is(select,input){width:100%;display:block}
+.rg-tool :is(button,a),.rg-star{cursor:pointer;color:var(--accent)}
+.rg-tool h2,.rg-tool h3{margin:.4rem 0}
+.rg-cols,.rg-fields{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rg-fields{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));margin:10px 0}
+.rg-tool label,.rg-tool small{font-size:.88rem;display:block;min-width:0}
+.rg-tool dl{margin:.7rem 0}.rg-tool dt{font-size:.8rem;opacity:.8}.rg-tool dd{margin:0 0 .45rem;font-variant-numeric:tabular-nums}
+.rg-tool summary{cursor:pointer;font-weight:700}.rg-tool a{display:inline-block;margin:.32rem .6rem .32rem 0}
+.rg-tool button{margin:4px 6px 4px 0}
+.rg-result{padding:.6rem 0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.rg-cols{grid-template-columns:minmax(0,1fr)}.rg-tool :is(select,input){font-size:16px}}
+
+#rg-stars>div{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;border-top:1px solid var(--border);padding-block:.3rem}
+#rg-stars span{flex:1 1 12rem}
+.rg-tool button:disabled{opacity:.6;cursor:default}
+.rg-tool button[aria-pressed=true]{border-color:currentColor;font-weight:700}

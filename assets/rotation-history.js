@@ -127,7 +127,7 @@
     let current = live && live.status === 'ok' && live.date === today;
     const input = root.querySelector('input');
     if (current) loot[today] = live.missions.map(m => [m.mission,m.loot]);
-    const rows = Object.entries(loot).filter(([d]) => d >= cutoff && d <= today)
+    const rows = Object.entries(loot).filter(([d]) => d >= day(Date.parse(today)-89*24*hour) && d <= today)
       .sort().reverse().flatMap(([d,pairs]) => pairs.map(([mission,item]) => ({d,mission,item})));
     const itemTypes = {
       "Acosta's Go-Bag": "Backpack",
@@ -178,15 +178,46 @@
     const targets = [...new Set(rows.map(r=>r.item))].sort();
     [...targets,...Object.keys(itemTypes)].sort().forEach(t => node('option',t,root.querySelector('datalist')).value=t);
     const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-    function search() {
-      output.replaceChildren();
-      const key = norm(input.value);
+    const period=root.querySelector('#rg-window'),stars=root.querySelector('#rg-stars'),add=root.querySelector('#rg-add');
+    const watchKey='rg-watch-v1';
+    let savedItems=[],sample=[];
+    try {
+      const raw=JSON.parse(localStorage.getItem(watchKey));
+      if(Array.isArray(raw))savedItems=raw.filter(v=>typeof v==='string'&&norm(v));
+    } catch {}
+    function save(items){
+      try {localStorage.setItem(watchKey,JSON.stringify(items));savedItems=items;search()}
+      catch {stars.textContent='Storage unavailable in this browser.'}
+    }
+    function find(value,explain){
+      const key = norm(value);
       const named = Object.keys(itemTypes).find(n=>norm(n) === key);
-      if (named) node("p", named+" · Match by category: "+itemTypes[named]+". Individual drops are random.");
+      if (named && explain) node("p", named+" · Match by category: "+itemTypes[named]+". Individual drops are random.");
       const query = named ? norm(itemTypes[named]) : ({ar:'assaultrifle',mmr:'marksmanrifle',kneepads:'kneepad',chest:'bodyarmor'})[key] || key;
       const exact = targets.some(t => norm(t) === query);
-      const matches = rows.filter(r => exact ? norm(r.item) === query :
+      return sample.filter(r => exact ? norm(r.item) === query :
         norm(r.mission).includes(query) || norm(r.item).includes(query));
+    }
+    period.onchange=search;
+    add.onclick=()=>save([...savedItems,input.value.trim().slice(0,80)]);
+    function search() {
+      output.replaceChildren();
+      const start=day(Date.parse(today)-(+period.value-1)*24*hour);
+      sample=rows.filter(r=>r.d>=start&&(r.d<today||current));
+      const days=a=>new Set(a.map(r=>r.d)).size;
+      const count=a=>days(a)+' of '+days(sample)+' recorded days';
+      const key=norm(input.value.trim().slice(0,80));
+      add.disabled=!key||savedItems.some(v=>norm(v)===key);
+      stars.replaceChildren();
+      for(const item of savedItems){
+        const found=find(item,false),last=found[0];
+        const row=node('div','',stars);
+        node('button',item,row).onclick=()=>{input.value=item;search()};
+        node('span',count(found)+' · '+(!last?'No match':last.d===today?'Today: '+found.filter(r=>r.d===today).map(r=>r.mission).join(', '):'Last seen '+last.d),row);
+        node('button','Remove '+item,row).onclick=()=>save(savedItems.filter(v=>v!==item));
+      }
+      const matches=find(input.value,true);
+      if(key)node('p',count(matches));
       const active = matches.filter(r => current && r.d === today);
       const older = matches.filter(r => r.d < today);
       node('strong', !current ? 'Today’s rotation is unconfirmed.' : active.length ?

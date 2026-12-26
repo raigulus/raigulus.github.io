@@ -38,7 +38,8 @@
   <link rel="stylesheet" href="/assets/tracker-layout.css?v=1">
   <script src="/assets/reset-timer.js" defer></script>
   <link rel="stylesheet" href="/assets/rotation-history.css?v=24">
-  <script defer src="/assets/rotation-history.js?v=24"></script>
+  <script defer src="/assets/rotation-history.js?v=25"></script>
+  <link rel="stylesheet" href="/assets/rg-tools.css">
 </head>
 <body>
   <header class="site-header">
@@ -123,8 +124,14 @@
           <h2>Where can I farm it?</h2>
           <p>Planning a loadout? <a href="/division-2/build-maker/">Compare gear and stats in Build Maker</a> or check <a href="/division-2/exotics/#farm-plan">the Exotic Farming Planner</a> before farming.</p>
           <p>Search by gear set, weapon type, mission or a listed exotic. Targets improve your odds without guaranteeing a drop. Past rotations from <a href="https://prototrack.gg/target-loot/target-loot.php">ProtoTrack</a>.</p>
-          <label>Search the last 30 days<input type="search" list="farm-targets" placeholder="Try Memento, Hard Wired or DCD" disabled></label>
+          <label>Search recorded rotations<input type="search" list="farm-targets" placeholder="Try Memento, Hard Wired or DCD" disabled></label>
           <datalist id="farm-targets"></datalist>
+          <div class="rg-tool">
+            <label>History window<select id="rg-window"><option value="30">30 days</option><option value="90">90 days</option></select></label>
+            <button id="rg-add" type="button">Add to watchlist</button>
+            <small>Saved in this browser. Choose a target to see its missions. Frequency counts days with matches, not drop odds. <a href="https://prototrack.gg/target-loot/target-loot.php">ProtoTrack</a> rotations reset at 08:00 UTC.</small>
+            <div id="rg-stars" aria-live="polite"></div>
+          </div>
           <div class="farm-save" hidden><button type="button" id="save-target">Remember target</button> <button type="button" id="clear-target">Forget target</button><span role="status"></span></div>
           <div data-results aria-live="polite">See the mission list below for the latest targets.</div>
         </section>
