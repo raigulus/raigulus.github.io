@@ -95,7 +95,7 @@
     .home-kicker{margin:0 0 16px;font-family:var(--font-body);font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--home-muted)}
     .home-hero h1{font-family:'Barlow Condensed','Barlow Condensed Fallback',Inter,'Inter Fallback',system-ui,sans-serif;font-size:clamp(52px,7.5vw,104px);font-weight:700;line-height:.92;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 20px;color:var(--home-text);max-width:100%}
     .home-hero-desc{max-width:62ch;font-family:var(--font-body);font-size:16px;line-height:1.65;color:var(--home-muted);margin:0 0 28px}
-    .home-hero-actions{display:flex;align-items:center;gap:12px;margin:0 0 28px;flex-wrap:wrap}
+    .home-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px}
     .btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px 20px;border-radius:var(--home-radius-sm);font-family:var(--font-body);font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
     .btn-primary{background:var(--home-accent);color:var(--home-accent-ink);border:1px solid var(--home-accent)}
     .btn-primary:hover{background:var(--action-hover);border-color:var(--action-hover)}
@@ -320,6 +320,8 @@
         <div class="home-hero-actions">
           <a class="btn-primary" href="/division-2/build-maker/#run-library">Compare builds</a>
           <a class="btn-secondary" href="/division-2/loot/">Today’s loot</a>
+          <a class="btn-secondary" href="/division-2/escalation/">Tier 4 Escalation</a>
+          <a class="btn-secondary" href="/division-2/reset/">Reset times</a>
         </div>
         <form class="home-search" data-guide-search action="/search/" method="get" role="search" toolname="searchRaigulusArchive" tooldescription="Search the Raigulus archive for a guide, mission, build, or lore article." toolautosubmit>
           <label class="sr-only" for="home-search">Search the Raigulus archive</label>
@@ -388,7 +390,7 @@
             </div>
             <div class="tool-card-arrow" aria-hidden="true">→</div>
           </div>
-          <p>Plan, compare and share your loadouts.</p>
+          <p>Compare gear bonuses and share a link to your build.</p>
         </a>
         <a class="tool-card" href="/lore/collectibles/">
             <div class="tool-card-header"><h3>Collectible Tracker</h3><span class="tool-card-arrow" aria-hidden="true">→</span></div>
