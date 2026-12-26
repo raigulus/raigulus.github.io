@@ -189,15 +189,40 @@
       try {localStorage.setItem(watchKey,JSON.stringify(items));savedItems=items;search()}
       catch {stars.textContent='Storage unavailable in this browser.'}
     }
-    function find(value,explain){
+    function resolve(value,explain){
       const key = norm(value);
       const named = Object.keys(itemTypes).find(n=>norm(n) === key);
       if (named && explain) node("p", named+" · Match by category: "+itemTypes[named]+". Individual drops are random.");
       const query = named ? norm(itemTypes[named]) : ({ar:'assaultrifle',mmr:'marksmanrifle',kneepads:'kneepad',chest:'bodyarmor'})[key] || key;
       const exact = targets.some(t => norm(t) === query);
+      return {query,exact};
+    }
+    function find(value,explain){
+      const {query,exact}=resolve(value,explain);
       return sample.filter(r => exact ? norm(r.item) === query :
         norm(r.mission).includes(query) || norm(r.item).includes(query));
     }
+    const field=root.querySelector('#edi-list'),copy=root.querySelector('#edi-copy'),status=root.querySelector('#edi-state');
+    function discordList(){
+      if(!field)return;
+      const names=new Set(rows.flatMap(r=>[r.item,r.mission]));
+      const result=new Set(),unknown=[];
+      for(const v of savedItems){
+        const {query}=resolve(v,false);
+        const exact=[...names].find(n=>norm(n)===query);
+        const partial=[...names].filter(n=>norm(n).includes(query));
+        if(exact)result.add(exact);
+        else if(partial.length===1)result.add(partial[0]);
+        else unknown.push(v);
+      }
+      field.value=[...result].join(' | ');
+      copy.disabled=!!unknown.length||!result.size||result.size>25;
+      status.textContent=unknown.length?'Use exact targets for: '+unknown.join(', '):result.size>25?'Choose at most 25 targets.':!result.size?'Add a target above first.':'Review these categories and missions before subscribing.';
+    }
+    if(copy)copy.onclick=async()=>{
+      try {await navigator.clipboard.writeText(field.value);status.textContent='Copied. Paste in the targets option of /loot-alert.'}
+      catch {field.select();status.textContent='Copy the selected targets manually.'}
+    };
     period.onchange=search;
     add.onclick=()=>save([...savedItems,input.value.trim().slice(0,80)]);
     function search() {
@@ -209,6 +234,7 @@
       const key=norm(input.value.trim().slice(0,80));
       add.disabled=!key||savedItems.some(v=>norm(v)===key);
       stars.replaceChildren();
+      discordList();
       for(const item of savedItems){
         const found=find(item,false),last=found[0];
         const row=node('div','',stars);
