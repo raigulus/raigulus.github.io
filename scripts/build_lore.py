@@ -221,6 +221,13 @@ def footer():
 </footer>'''
 
 
+COLLECTION_HINTS = {
+    "td2-comms-manhunt-rise-up": "Rise Up has one transcribed recording in this archive. Check the words against the End of Watch recording if you are tracing what changed between manhunts. Neither transcript gives you a verified pickup route.",
+    "td2-comms-brooklyn-bridge": "All seven Brooklyn Bridge recordings have transcripts. Compare the names in the dialogue to work out which calls belong together. The archive has no confirmed coordinates for these pickups yet.",
+    "td2-comms-manhunt-end-of-watch": "This record covers the single End of Watch call currently transcribed here. Use the speaker’s own words when comparing the manhunt with Rise Up. The collection count describes this archive’s coverage."
+}
+
+
 def render_entry(entry, entries_by_id, sources_by_id):
     claim_map = {claim["id"]: claim for claim in entry["claims"]}
     used_source_ids = []
@@ -326,7 +333,7 @@ def render_entry(entry, entries_by_id, sources_by_id):
       <p class="eyebrow">{esc(entry['type'].replace('-', ' '))}</p>
       <h1>{esc(heading)}</h1>
       <p class="lede">{esc(entry['summary'])}</p>
-      {aliases}
+      {f'<p>{esc(hint)}</p>' if (hint := COLLECTION_HINTS.get(entry["slug"])) else ''}{aliases}
       <div class="evidence-strip">
         <span><strong>Connection</strong>{esc(entry['connection_status'].replace('-', ' '))}</span>
         <span><strong>Continuity</strong>{esc(entry['continuity'].replace('-', ' '))}</span>
@@ -418,6 +425,7 @@ def render_index(entries):
     <h1>{esc(title)}</h1>
     <p>{esc(description)}</p>
     <p class="lore-intent-copy">Follow the <a href="/lore/timeline/">The Division 2 story timeline</a>, use the <a href="/lore/reading-order/">spoiler-aware reading and play order</a>, or explore source-linked characters, missions and factions across the wider Division universe.</p>
+    <p>Try following one conversation across the archive. Start with a <a href="/lore/collectibles/td2-comms-brooklyn-bridge/">Brooklyn Bridge transcript</a>, look up a speaker under People, then check the timeline before reading later missions for spoilers.</p>
     <div class="archive-principles"><span>No source, no claim</span><span>Canon and theory stay separate</span><span>Every page is versioned</span></div>
     <div class="archive-stats"><span><strong>{len(entries)}</strong>structured records</span>{status_summary}</div>
   </section>
@@ -451,13 +459,27 @@ def render_index(entries):
 '''
 
 
+SECTION_GUIDES = {
+    "collectibles": "Looking for a recording you missed? Start with the collection name in your in-game menu. The Brooklyn Bridge set has seven transcripts you can compare by speaker even where a map pin is missing.",
+    "people": "Two people can appear on the same radio call and be working for different sides. Check the speaker and the date of the recording before using their affiliation to place a scene.",
+    "locations": "A place name can mean a district, a mission entrance or the setting of a recording. Match the location to the mission objective before using it to reconstruct where a character was last seen.",
+    "factions": "Start with the group you fought. Then check who gave the order in the mission dialogue. The people holding a location and the organization behind an operation can be different.",
+    "missions": "Playing a mission again on an invasion week can put a different faction in the same building. Check the objective and enemy names before placing the encounter in the campaign timeline.",
+    "events": "The date you find a recording can be much later than the conversation it contains. Use the event sequence to check what the speakers could have known at that point in the story.",
+    "works": "Following a character from a book into the game? Note the title and chapter where they first appear, then compare that scene with their in-game record. Later references may reveal the ending.",
+    "organizations": "When a recording mentions an acronym, check the organization first. Look for its remit and the chain of command, then compare the faction record to see who actually carried out the operation.",
+    "diseases": "Check whether a medical detail comes from a character, an in-game report or an outside reference. A character’s early explanation of the outbreak may change as the investigation progresses.",
+    "real-world-influences": "A real place or historical event can explain a design choice without settling a plot question. Compare the original source with the exact detail in the game before drawing a connection."
+}
+
+
 def render_section_index(section, entries):
     label = section_label(section)
     title = SECTION_SEO.get(section, f"The Division 2 {label} Lore")
     cards = "".join(
         render_entry_card(entry) for entry in sorted(entries, key=lambda item: item["title"])
     )
-    description = f"Source-linked {label.lower()} for The Division 2 lore and story research, with wider Division-universe context where the record requires it."
+    description = SECTION_GUIDES.get(section, f"Source-linked {label.lower()} for The Division 2 lore and story research, with wider Division-universe context where the record requires it.")
     record_word = "record" if len(entries) == 1 else "records"
     return f'''{head(title, description, BASE_URL + f'/lore/{section}/', 'CollectionPage')}
 <body>
