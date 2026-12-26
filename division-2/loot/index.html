@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://web3forms.com https://js.hcaptcha.com https://giscus.app; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' https: data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://api.web3forms.com https://api.web3forms.com https://giscus.app; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://giscus.app https://discord.com https://hcaptcha.com https://*.hcaptcha.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://web3forms.com https://js.hcaptcha.com https://giscus.app; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' https: data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://api.web3forms.com https://api.web3forms.com https://giscus.app; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://giscus.app https://discord.com https://hcaptcha.com https://*.hcaptcha.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com https://raigulus-loot.barzhooo.workers.dev https://discord.com; upgrade-insecure-requests">
   <meta name="theme-color" content="#0b0d11">
   <meta name="author" content="Raigulus">
   <title>Division 2 Targeted Loot Today | Escalation &amp; Vendor</title>
@@ -38,8 +38,8 @@
   <link rel="stylesheet" href="/assets/tracker-layout.css?v=1">
   <script src="/assets/reset-timer.js" defer></script>
   <link rel="stylesheet" href="/assets/rotation-history.css?v=24">
-  <script defer src="/assets/rotation-history.js?v=27"></script>
-  <link rel="stylesheet" href="/assets/rg-tools.css?v=27">
+  <script defer src="/assets/rotation-history.js?v=28"></script>
+  <link rel="stylesheet" href="/assets/rg-tools.css?v=28">
 </head>
 <body>
   <header class="site-header">
@@ -141,21 +141,32 @@
                   <div id="edi-picks"></div>
                   <a href="#rotation-history">Search all targets</a>
                   <div id="edi-preview"></div>
-                  <input id="edi-list" aria-label="Discord targets" readonly hidden>
-                  <button type="button" id="edi-copy" disabled>Copy targets</button>
                   <small id="edi-state" role="status"></small>
                 </div>
                 <div>
-                  <strong>2. Confirm in Discord</strong>
-                  <p>Select <code>/loot-alert</code>, paste into <code>targets</code> and press Enter. Only you see the confirmation.</p>
-                  <a class="edi-link" href="https://discord.com/channels/1170714894509805680/1528506012900917268" target="_blank" rel="noopener">Open #loot-today ↗</a>
+                  <strong>2. Get alerts from EDI</strong>
+                  <p>Confirm your identity with Discord to save this list. Saving again replaces your previous targets.</p>
+                  <form method="post" action="https://raigulus-loot.barzhooo.workers.dev/start">
+                    <input type="hidden" name="action" value="save">
+                    <input type="hidden" name="targets" id="edi-list">
+                    <button class="edi-link" id="edi-save" type="submit" disabled>Enable or update Discord alerts</button>
+                  </form>
                   <small>New here? <a href="https://discord.gg/MdxVHkNsJ8" target="_blank" rel="noopener">Join Raigulus</a> and choose The Division 2 in Channels &amp; Roles. Allow server DMs.</small>
                 </div>
               </div>
               <details>
                 <summary>Change or stop alerts</summary>
-                <p>Site edits stay on this device. Repeat both steps to replace your Discord list. To unsubscribe, select <code>/loot-alert</code> and enter <code>off</code> in <code>targets</code>. Clearing this browser won’t cancel alerts.</p>
-                <small>EDI stores your Discord ID, targets and last alert date until you unsubscribe. It does not read or answer DMs.</small>
+                <p>Removing favorites here only changes this browser. Save again to update EDI, or stop all alerts below.</p>
+                <form method="post" action="https://raigulus-loot.barzhooo.workers.dev/start">
+                  <input type="hidden" name="action" value="off">
+                  <input type="hidden" name="targets" value="off">
+                  <button type="submit" id="edi-stop">Stop all Discord alerts</button>
+                </form>
+                <small>EDI stores your Discord ID, targets and last alert date until you unsubscribe. It does not read or answer DMs. Cloudflare temporarily handles your selection and Discord sign-in.</small>
+                <p>Prefer Discord? Select <code>/loot-alert</code> in <a href="https://discord.com/channels/1170714894509805680/1528506012900917268">#loot-today</a> and enter your targets or <code>off</code>.</p>
+                <button type="button" id="edi-copy" disabled>Copy targets</button>
+                <input id="edi-manual" aria-label="Discord targets" readonly hidden>
+                <small id="edi-copy-status" role="status"></small>
               </details>
             </section>
           </div>

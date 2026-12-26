@@ -204,13 +204,15 @@
     }
     const field=root.querySelector('#edi-list'),copy=root.querySelector('#edi-copy'),status=root.querySelector('#edi-state');
     const picks=root.querySelector('#edi-picks'),preview=root.querySelector('#edi-preview');
+    const enable=root.querySelector('#edi-save'),manual=root.querySelector('#edi-manual'),feedback=root.querySelector('#edi-copy-status');
     let previousList;
     function discordList(){
       if(!field)return;
       const signature=JSON.stringify([today,savedItems,rows.length]);
       if(previousList===signature)return;
       previousList=signature;
-      field.hidden=true;
+      if(manual)manual.hidden=true;
+      if(feedback)feedback.textContent='';
       picks.replaceChildren();
       preview.replaceChildren();
       {
@@ -237,6 +239,7 @@
       }
       field.value=[...result].join(' | ');
       copy.disabled=!!unknown.length||!result.size||result.size>25;
+      if(enable)enable.disabled=copy.disabled||field.value.length>1000;
       copy.textContent=result.size?'Copy '+result.size+' target'+(result.size===1?'':'s'):'Copy targets';
       status.textContent=unknown.length?'Resolve unmatched entries before copying.':result.size>25?'Choose at most 25 targets.':!result.size?'Pick a suggestion or add a favorite above.':'Named gear alerts match the category, not a guaranteed drop.';
     }
@@ -246,10 +249,10 @@
         await navigator.clipboard.writeText(value);
         if(field.value!==value)return;
         copy.textContent='Copied ✓';
-        status.textContent='One more step. Submit /loot-alert in Discord to activate this list.';
+        feedback.textContent='One more step. Submit /loot-alert in Discord to activate this list.';
       } catch {
-        field.hidden=false;field.focus();field.select();
-        status.textContent='Copy the selected text manually, then continue in Discord.';
+        manual.value=value;manual.hidden=false;manual.focus();manual.select();
+        feedback.textContent='Copy the selected text manually, then continue in Discord.';
       }
     };
     period.onchange=search;

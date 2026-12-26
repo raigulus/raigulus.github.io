@@ -28,3 +28,5 @@
 #edi-alerts small{line-height:1.5}
 #edi-alerts details[open]{max-height:none}
 #edi-preview>div{display:flex;align-items:center;justify-content:space-between;gap:8px}#edi-preview button{flex:0 0 40px;font-size:1.2rem}
+#edi-alerts #edi-save{background:#4853c5;color:white;border-color:transparent;width:100%}
+#edi-alerts #edi-save:enabled:hover{background:#3740a0}
