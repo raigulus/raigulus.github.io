@@ -5,6 +5,17 @@ from discover_youtube import channel_durations, description_chapters
 
 
 class VideoMetadataTest(unittest.TestCase):
+    def test_replays_stay_with_the_game(self):
+        from add_videos import related_cards, resolve_summary
+        current = dict(game="path-of-exile-2", cluster="live stream", mission="Day 6", url="/6/")
+        pool = [current, dict(current, url="/5/", title="Day 5"),
+                dict(current, game="division-2", url="/other/", title="Conflict"),
+                dict(current, cluster="side activity", url="/clip/", title="Short clip")]
+        cards = related_cards(current, pool)
+        self.assertEqual(cards.count("<article"), 1)
+        self.assertIn("Day 5", cards)
+        self.assertIn("Path of Exile 2", resolve_summary(current))
+
     def test_short_url_and_intro(self):
         from check_video_seo import youtube_id
         from discover_youtube import clean_summary

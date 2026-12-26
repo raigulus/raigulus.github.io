@@ -108,7 +108,7 @@ def resolve_summary(spec: dict) -> str:
             "raid/incursion": "Division 2 endgame",
             "side activity": "Division 2 gameplay",
             "Grand Theft Auto": "Grand Theft Auto gameplay",
-            "live stream": "Division 2 stream archive",
+            "live stream": "Path of Exile 2 replay" if video_game(spec) == "path-of-exile-2" else "Division 2 stream archive",
         }.get(spec["cluster"], "Division 2 gameplay")
         summary = f"{spec['mission']} · {activity}."
     return shorten(summary, width=160, placeholder="…")
@@ -133,11 +133,19 @@ def dump_json(path: Path, data) -> None:
 # Page rendering
 # ---------------------------------------------------------------------------
 
+def video_game(record: dict) -> str:
+    if is_gta(record):
+        return "gta"
+    return record.get("game") or "division-2"
+
+
 def related_cards(record: dict, records: list[dict], exclude_self=True) -> str:
     cluster = record["cluster"]
     pool = [
         r for r in records
-        if is_gta(r) == is_gta(record) and (not exclude_self or r.get("url") != record.get("url"))
+        if video_game(r) == video_game(record)
+        and (r.get("cluster") == "live stream") == (cluster == "live stream")
+        and (not exclude_self or r.get("url") != record.get("url"))
     ]
     pool = sorted(
         pool, key=lambda r: (r.get("cluster") == cluster, r.get("published_date", "")), reverse=True
@@ -251,12 +259,14 @@ def render_page(record: dict, records: list[dict]) -> str:
     hub_name = "Live streams" if is_live else ("Grand Theft Auto" if gta else "The Division 2")
     footer_summary = (
         "Raigulus archives Grand Theft Auto III mission walkthroughs and Liberty City gameplay."
-        if gta else "Division 2 runs, builds, and tools by Raigulus."
+        if gta else "Path of Exile 2 playthroughs by Raigulus." if video_game(record) == "path-of-exile-2" else "Division 2 runs, builds, and tools by Raigulus."
     )
     keywords = record["tags"]
     pl_id, pl_name = PLAYLISTS[record["_playlist"]]
     playlist_url = f"https://www.youtube.com/playlist?list={pl_id}" if pl_id else "https://www.youtube.com/@raigulus/videos"
     hub_links = HUB_LINKS[record["cluster"]]
+    if video_game(record) == "path-of-exile-2":
+        hub_links = [("/path-of-exile-2/", "Path of Exile 2 hub"), *hub_links]
     intro = record["_summary"]
     notes = record.get("_guide_summary") or ""
     if notes.startswith(intro.rstrip("…")):
