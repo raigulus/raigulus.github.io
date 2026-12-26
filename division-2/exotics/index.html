@@ -7,13 +7,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://web3forms.com https://js.hcaptcha.com https://giscus.app; style-src 'self' 'unsafe-inline' https://giscus.app; img-src 'self' https: data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://api.web3forms.com https://api.web3forms.com https://giscus.app; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://giscus.app https://discord.com https://hcaptcha.com https://*.hcaptcha.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
   <meta name="theme-color" content="#0b0d11">
   <meta name="author" content="Raigulus">
-  <title>Division 2 Exotics Guide | 79 Weapons &amp; Gear Pieces</title>
-  <meta name="description" content="Find Division 2 exotic weapons and gear by name, talent or source. Compare farming routes, crafting projects, raid rewards and loadout suggestions.">
+  <title>Division 2 Exotics Guide &amp; Farming Planner | 79 Items</title>
+  <meta name="description" content="Plan a Division 2 exotic farm. Pick missing weapons and gear, group them by raid or activity and check today’s Escalation targets across 79 guides.">
   <meta name="blogarama-site-verification" content="blogarama-e6104966-f8b0-49ea-803a-101ddc0264b6">
   <link rel="canonical" href="https://raigulus.github.io/division-2/exotics/">
   <link rel="alternate" type="application/rss+xml" title="Raigulus Division 2 video feed" href="https://raigulus.github.io/feed.xml">
-  <meta property="og:title" content="Division 2 Exotics Guide | 79 Weapons &amp; Gear Pieces">
-  <meta property="og:description" content="Find Division 2 exotic weapons and gear by name, talent or source. Compare farming routes, crafting projects, raid rewards and loadout suggestions.">
+  <meta property="og:title" content="Division 2 Exotics Guide &amp; Farming Planner | 79 Items">
+  <meta property="og:description" content="Plan a Division 2 exotic farm. Pick missing weapons and gear, group them by raid or activity and check today’s Escalation targets across 79 guides.">
   <meta name="twitter:description" content="Find Division 2 exotic weapons and gear by name, talent or source. Compare farming routes, crafting projects, raid rewards and loadout suggestions.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://raigulus.github.io/division-2/exotics/">
@@ -37,6 +37,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://raigulus.github.io/"},{"@type":"ListItem","position":2,"name":"The Division 2","item":"https://raigulus.github.io/division-2/"},{"@type":"ListItem","position":3,"name":"Exotics","item":"https://raigulus.github.io/division-2/exotics/"}]}</script>
     <script src="/assets/analytics-consent.js" defer></script>
   <script src="/assets/click-tracker.js" defer></script>
+  <link rel="stylesheet" href="/assets/farm-plan.css">
+  <script defer src="/assets/farm-plan.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -118,13 +120,24 @@
         </div>
 
                 <p class="meta">Equipment data checked against the <a href="/division-2/build-maker/">Build Maker</a> on 17 December 2026. Original season rewards are marked separately from current farming options.</p>
+        <section id="farm-plan">
+          <h2>Exotic Farming Planner</h2>
+          <p>Save the exotics you still need. Group them by activity and check today’s Escalation targets before you set out. Progress stays in this browser.</p>
+          <div id="farm-controls" hidden>
+            <label>Missing exotic <select id="farm-choice"></select></label>
+            <button type="button" id="farm-add">Add to plan</button>
+          </div>
+          <p id="farm-status" role="status">Open an item guide below to check its unlock requirements.</p>
+          <div id="farm-routes"></div>
+          <small>Daily targets from <a href="https://prototrack.gg/">ProtoTrack</a>. Drops are random. Check first-clear requirements before farming duplicates.</small>
+        </section>
         <h2>Choose a route</h2>
         <p><strong>Targeted loot.</strong> Pick a category in Countdown or The Summit, or check <a href="/division-2/loot/#rotation-history">today’s Escalation missions</a>. A weapon category alone cannot unlock a quest reward.</p>
         <p><strong>Crafting.</strong> Check your parts for <a href="the-chatterbox/">The Chatterbox</a>, <a href="liberty/">Liberty</a> or <a href="nemesis/">Nemesis</a> before replaying missions.</p>
         <p><strong>Group rewards.</strong> Check the <a href="/division-2/incursions-raids/">raid and incursion routes</a> and the weekly chest timer separately from individual boss drops.</p>
         <h2 id="assault-rifles">Assault Rifles</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="St. Elmo&#x27;s Engine Assault Rifle Actum Est Targeted Loot (AR), Countdown, Exotic Caches st elmos engine AR">
+          <article data-route="Targeted Loot (AR), Countdown, Exotic Caches" class="video-card" data-c="special" data-search-card data-search="St. Elmo&#x27;s Engine Assault Rifle Actum Est Targeted Loot (AR), Countdown, Exotic Caches st elmos engine AR">
   <div class="card-body">
     <p class="eyebrow">Exotic AR</p>
     <h3><a href="/division-2/exotics/st-elmos-engine/">St. Elmo's Engine</a></h3>
@@ -132,7 +145,7 @@
     <p class="meta"><a href="/division-2/exotics/st-elmos-engine/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Capacitor Assault Rifle Capacitance Summit Challenges (5 completions), then Targeted Loot (AR) capacitor AR">
+          <article data-route="Summit Challenges (5 completions), then Targeted Loot (AR)" class="video-card" data-c="special" data-search-card data-search="Capacitor Assault Rifle Capacitance Summit Challenges (5 completions), then Targeted Loot (AR) capacitor AR">
   <div class="card-body">
     <p class="eyebrow">Exotic AR</p>
     <h3><a href="/division-2/exotics/capacitor/">Capacitor</a></h3>
@@ -140,7 +153,7 @@
     <p class="meta"><a href="/division-2/exotics/capacitor/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Eagle Bearer Assault Rifle Eagle&#x27;s Strike / Tenacity Operation Dark Hours eagle bearer AR">
+          <article data-route="Operation Dark Hours" class="video-card" data-c="special" data-search-card data-search="Eagle Bearer Assault Rifle Eagle&#x27;s Strike / Tenacity Operation Dark Hours eagle bearer AR">
   <div class="card-body">
     <p class="eyebrow">Exotic AR</p>
     <h3><a href="/division-2/exotics/eagle-bearer/">Eagle Bearer</a></h3>
@@ -148,7 +161,7 @@
     <p class="meta"><a href="/division-2/exotics/eagle-bearer/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Chameleon Assault Rifle Adaptive Instincts Targeted Loot (AR), Exotic Caches chameleon AR">
+          <article data-route="Targeted Loot (AR), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Chameleon Assault Rifle Adaptive Instincts Targeted Loot (AR), Exotic Caches chameleon AR">
   <div class="card-body">
     <p class="eyebrow">Exotic AR</p>
     <h3><a href="/division-2/exotics/chameleon/">Chameleon</a></h3>
@@ -156,7 +169,7 @@
     <p class="meta"><a href="/division-2/exotics/chameleon/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="The Bighorn Assault Rifle Big Game Hunter Legendary Strongholds (Roosevelt Island, Capitol Building, District Union Arena) the bighorn AR">
+          <article data-route="Legendary Strongholds (Roosevelt Island, Capitol Building, District Union Arena)" class="video-card" data-c="special" data-search-card data-search="The Bighorn Assault Rifle Big Game Hunter Legendary Strongholds (Roosevelt Island, Capitol Building, District Union Arena) the bighorn AR">
   <div class="card-body">
     <p class="eyebrow">Exotic AR</p>
     <h3><a href="/division-2/exotics/the-bighorn/">The Bighorn</a></h3>
@@ -164,7 +177,7 @@
     <p class="meta"><a href="/division-2/exotics/the-bighorn/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Strega Assault Rifle Unnerve Targeted Loot (AR), Exotic Caches strega AR">
+          <article data-route="Targeted Loot (AR), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Strega Assault Rifle Unnerve Targeted Loot (AR), Exotic Caches strega AR">
   <div class="card-body">
     <p class="eyebrow">Exotic AR</p>
     <h3><a href="/division-2/exotics/strega/">Strega</a></h3>
@@ -172,7 +185,7 @@
     <p class="meta"><a href="/division-2/exotics/strega/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Agitator Assault Rifle Perturb Y8S1 Season Pass track (original release) agitator AR">
+          <article data-route="Y8S1 Season Pass track (original release)" class="video-card" data-c="special" data-search-card data-search="Agitator Assault Rifle Perturb Y8S1 Season Pass track (original release) agitator AR">
   <div class="card-body">
     <p class="eyebrow">Exotic AR</p>
     <h3><a href="/division-2/exotics/agitator/">Agitator</a></h3>
@@ -180,7 +193,7 @@
     <p class="meta"><a href="/division-2/exotics/agitator/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Caduceus Assault Rifle Caduceus Y8S2 Season Track; assault-rifle targeted loot as of Y8S3 caduceus AR">
+          <article data-route="Y8S2 Season Track; assault-rifle targeted loot as of Y8S3" class="video-card" data-c="special" data-search-card data-search="Caduceus Assault Rifle Caduceus Y8S2 Season Track; assault-rifle targeted loot as of Y8S3 caduceus AR">
   <div class="card-body">
     <p class="eyebrow">Exotic AR</p>
     <h3><a href="/division-2/exotics/caduceus/">Caduceus</a></h3>
@@ -192,7 +205,7 @@
 
         <h2 id="smgs">Submachine Guns</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="Ouroboros SMG Rule Them All Paradise Lost Incursion ouroboros ">
+          <article data-route="Paradise Lost Incursion" class="video-card" data-c="special" data-search-card data-search="Ouroboros SMG Rule Them All Paradise Lost Incursion ouroboros ">
   <div class="card-body">
     <p class="eyebrow">Exotic SMG</p>
     <h3><a href="/division-2/exotics/ouroboros/">Ouroboros</a></h3>
@@ -200,7 +213,7 @@
     <p class="meta"><a href="/division-2/exotics/ouroboros/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Underboss SMG Gangland Hit Zodiac Climax Mission (guaranteed first Master clear) underboss ">
+          <article data-route="Zodiac Climax Mission (guaranteed first Master clear)" class="video-card" data-c="special" data-search-card data-search="Underboss SMG Gangland Hit Zodiac Climax Mission (guaranteed first Master clear) underboss ">
   <div class="card-body">
     <p class="eyebrow">Exotic SMG</p>
     <h3><a href="/division-2/exotics/underboss/">Underboss</a></h3>
@@ -208,7 +221,7 @@
     <p class="meta"><a href="/division-2/exotics/underboss/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Lady Death SMG Breathe Free Targeted Loot (SMG), Exotic Caches lady death ">
+          <article data-route="Targeted Loot (SMG), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Lady Death SMG Breathe Free Targeted Loot (SMG), Exotic Caches lady death ">
   <div class="card-body">
     <p class="eyebrow">Exotic SMG</p>
     <h3><a href="/division-2/exotics/lady-death/">Lady Death</a></h3>
@@ -216,7 +229,7 @@
     <p class="meta"><a href="/division-2/exotics/lady-death/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Backfire SMG Payment in Kind Targeted Loot (SMG), Exotic Caches backfire ">
+          <article data-route="Targeted Loot (SMG), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Backfire SMG Payment in Kind Targeted Loot (SMG), Exotic Caches backfire ">
   <div class="card-body">
     <p class="eyebrow">Exotic SMG</p>
     <h3><a href="/division-2/exotics/backfire/">Backfire</a></h3>
@@ -224,7 +237,7 @@
     <p class="meta"><a href="/division-2/exotics/backfire/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="The Chatterbox SMG Incessant Chatter Hyena caches and Bank Headquarters the chatterbox ">
+          <article data-route="Hyena caches and Bank Headquarters" class="video-card" data-c="special" data-search-card data-search="The Chatterbox SMG Incessant Chatter Hyena caches and Bank Headquarters the chatterbox ">
   <div class="card-body">
     <p class="eyebrow">Exotic SMG</p>
     <h3><a href="/division-2/exotics/the-chatterbox/">The Chatterbox</a></h3>
@@ -232,7 +245,7 @@
     <p class="meta"><a href="/division-2/exotics/the-chatterbox/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Oxpecker SMG Symbiosis Y6S3 Season Track (Rank 69), Targeted Loot (SMG) oxpecker ">
+          <article data-route="Y6S3 Season Track (Rank 69), Targeted Loot (SMG)" class="video-card" data-c="special" data-search-card data-search="Oxpecker SMG Symbiosis Y6S3 Season Track (Rank 69), Targeted Loot (SMG) oxpecker ">
   <div class="card-body">
     <p class="eyebrow">Exotic SMG</p>
     <h3><a href="/division-2/exotics/oxpecker/">Oxpecker</a></h3>
@@ -244,7 +257,7 @@
 
         <h2 id="lmgs">Light Machine Guns</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="Pestilence LMG Plague of the Outcasts Targeted Loot (LMG), Dark Zone drops pestilence ">
+          <article data-route="Targeted Loot (LMG), Dark Zone drops" class="video-card" data-c="special" data-search-card data-search="Pestilence LMG Plague of the Outcasts Targeted Loot (LMG), Dark Zone drops pestilence ">
   <div class="card-body">
     <p class="eyebrow">Exotic LMG</p>
     <h3><a href="/division-2/exotics/pestilence/">Pestilence</a></h3>
@@ -252,7 +265,7 @@
     <p class="meta"><a href="/division-2/exotics/pestilence/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Bluescreen LMG Disruptor Rounds Captain Lewis Manhunt reward bluescreen ">
+          <article data-route="Captain Lewis Manhunt reward" class="video-card" data-c="special" data-search-card data-search="Bluescreen LMG Disruptor Rounds Captain Lewis Manhunt reward bluescreen ">
   <div class="card-body">
     <p class="eyebrow">Exotic LMG</p>
     <h3><a href="/division-2/exotics/bluescreen/">Bluescreen</a></h3>
@@ -260,7 +273,7 @@
     <p class="meta"><a href="/division-2/exotics/bluescreen/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Bullet King LMG Bullet Hell Rikers named boss drops, Targeted Loot (LMG) bullet king ">
+          <article data-route="Rikers named boss drops, Targeted Loot (LMG)" class="video-card" data-c="special" data-search-card data-search="Bullet King LMG Bullet Hell Rikers named boss drops, Targeted Loot (LMG) bullet king ">
   <div class="card-body">
     <p class="eyebrow">Exotic LMG</p>
     <h3><a href="/division-2/exotics/bullet-king/">Bullet King</a></h3>
@@ -268,7 +281,7 @@
     <p class="meta"><a href="/division-2/exotics/bullet-king/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Iron Lung LMG Ardent Targeted Loot (LMG), Exotic Caches iron lung ">
+          <article data-route="Targeted Loot (LMG), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Iron Lung LMG Ardent Targeted Loot (LMG), Exotic Caches iron lung ">
   <div class="card-body">
     <p class="eyebrow">Exotic LMG</p>
     <h3><a href="/division-2/exotics/iron-lung/">Iron Lung</a></h3>
@@ -276,7 +289,7 @@
     <p class="meta"><a href="/division-2/exotics/iron-lung/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Pakhan LMG Pakhan Targeted Loot (LMG), Exotic Caches pakhan ">
+          <article data-route="Targeted Loot (LMG), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Pakhan LMG Pakhan Targeted Loot (LMG), Exotic Caches pakhan ">
   <div class="card-body">
     <p class="eyebrow">Exotic LMG</p>
     <h3><a href="/division-2/exotics/pakhan/">Pakhan</a></h3>
@@ -284,7 +297,7 @@
     <p class="meta"><a href="/division-2/exotics/pakhan/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Big Alejandro LMG Cover Shooter 10th Anniversary Event, Targeted Loot (LMG) big alejandro ">
+          <article data-route="10th Anniversary Event, Targeted Loot (LMG)" class="video-card" data-c="special" data-search-card data-search="Big Alejandro LMG Cover Shooter 10th Anniversary Event, Targeted Loot (LMG) big alejandro ">
   <div class="card-body">
     <p class="eyebrow">Exotic LMG</p>
     <h3><a href="/division-2/exotics/big-alejandro/">Big Alejandro</a></h3>
@@ -292,7 +305,7 @@
     <p class="meta"><a href="/division-2/exotics/big-alejandro/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Vertigo LMG Startling Red Moon Rising (historical event) vertigo ">
+          <article data-route="Red Moon Rising (historical event)" class="video-card" data-c="special" data-search-card data-search="Vertigo LMG Startling Red Moon Rising (historical event) vertigo ">
   <div class="card-body">
     <p class="eyebrow">Exotic LMG</p>
     <h3><a href="/division-2/exotics/vertigo/">Vertigo</a></h3>
@@ -304,7 +317,7 @@
 
         <h2 id="rifles">Rifles</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="The Ravenous Rifle Geri and Freki Operation Iron Horse the ravenous ">
+          <article data-route="Operation Iron Horse" class="video-card" data-c="special" data-search-card data-search="The Ravenous Rifle Geri and Freki Operation Iron Horse the ravenous ">
   <div class="card-body">
     <p class="eyebrow">Exotic Rifle</p>
     <h3><a href="/division-2/exotics/the-ravenous/">The Ravenous</a></h3>
@@ -312,7 +325,7 @@
     <p class="meta"><a href="/division-2/exotics/the-ravenous/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Diamondback Rifle Agonizing Bite Kenly College Expedition first clear diamondback ">
+          <article data-route="Kenly College Expedition first clear" class="video-card" data-c="special" data-search-card data-search="Diamondback Rifle Agonizing Bite Kenly College Expedition first clear diamondback ">
   <div class="card-body">
     <p class="eyebrow">Exotic Rifle</p>
     <h3><a href="/division-2/exotics/diamondback/">Diamondback</a></h3>
@@ -320,7 +333,7 @@
     <p class="meta"><a href="/division-2/exotics/diamondback/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Merciless Rifle Binary Trigger Hyena named boss drops merciless ">
+          <article data-route="Hyena named boss drops" class="video-card" data-c="special" data-search-card data-search="Merciless Rifle Binary Trigger Hyena named boss drops merciless ">
   <div class="card-body">
     <p class="eyebrow">Exotic Rifle</p>
     <h3><a href="/division-2/exotics/merciless/">Merciless</a></h3>
@@ -328,7 +341,7 @@
     <p class="meta"><a href="/division-2/exotics/merciless/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Vindicator Rifle Ortiz Assault Interface Descent NSA Station vindicator ">
+          <article data-route="Descent NSA Station" class="video-card" data-c="special" data-search-card data-search="Vindicator Rifle Ortiz Assault Interface Descent NSA Station vindicator ">
   <div class="card-body">
     <p class="eyebrow">Exotic Rifle</p>
     <h3><a href="/division-2/exotics/vindicator/">Vindicator</a></h3>
@@ -336,7 +349,7 @@
     <p class="meta"><a href="/division-2/exotics/vindicator/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Doctor Home Rifle Doctor Home General Anderson Manhunt reward, Targeted Loot (Rifle) doctor home ">
+          <article data-route="General Anderson Manhunt reward, Targeted Loot (Rifle)" class="video-card" data-c="special" data-search-card data-search="Doctor Home Rifle Doctor Home General Anderson Manhunt reward, Targeted Loot (Rifle) doctor home ">
   <div class="card-body">
     <p class="eyebrow">Exotic Rifle</p>
     <h3><a href="/division-2/exotics/doctor-home/">Doctor Home</a></h3>
@@ -344,7 +357,7 @@
     <p class="meta"><a href="/division-2/exotics/doctor-home/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Steel &amp; Sons ACR Rifle Shakedown Broken Rain Incursion reward steel and sons acr ">
+          <article data-route="Broken Rain Incursion reward" class="video-card" data-c="special" data-search-card data-search="Steel &amp; Sons ACR Rifle Shakedown Broken Rain Incursion reward steel and sons acr ">
   <div class="card-body">
     <p class="eyebrow">Exotic Rifle</p>
     <h3><a href="/division-2/exotics/steel-and-sons-acr/">Steel &amp; Sons ACR</a></h3>
@@ -356,7 +369,7 @@
 
         <h2 id="shotguns">Shotguns</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="Scorpio Shotgun Septic Shock Targeted Loot (Shotgun), Exotic Caches scorpio ">
+          <article data-route="Targeted Loot (Shotgun), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Scorpio Shotgun Septic Shock Targeted Loot (Shotgun), Exotic Caches scorpio ">
   <div class="card-body">
     <p class="eyebrow">Exotic Shotgun</p>
     <h3><a href="/division-2/exotics/scorpio/">Scorpio</a></h3>
@@ -364,7 +377,7 @@
     <p class="meta"><a href="/division-2/exotics/scorpio/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Sweet Dreams Shotgun Sandman Outcast Named Boss Drops, Targeted Loot (Shotgun) sweet dreams ">
+          <article data-route="Outcast Named Boss Drops, Targeted Loot (Shotgun)" class="video-card" data-c="special" data-search-card data-search="Sweet Dreams Shotgun Sandman Outcast Named Boss Drops, Targeted Loot (Shotgun) sweet dreams ">
   <div class="card-body">
     <p class="eyebrow">Exotic Shotgun</p>
     <h3><a href="/division-2/exotics/sweet-dreams/">Sweet Dreams</a></h3>
@@ -372,7 +385,7 @@
     <p class="meta"><a href="/division-2/exotics/sweet-dreams/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Sheriff Shotgun Autentico Y7S3 Manhunt Climax (Master first clear guaranteed) sheriff ">
+          <article data-route="Y7S3 Manhunt Climax (Master first clear guaranteed)" class="video-card" data-c="special" data-search-card data-search="Sheriff Shotgun Autentico Y7S3 Manhunt Climax (Master first clear guaranteed) sheriff ">
   <div class="card-body">
     <p class="eyebrow">Exotic Shotgun</p>
     <h3><a href="/division-2/exotics/sheriff/">Sheriff</a></h3>
@@ -380,7 +393,7 @@
     <p class="meta"><a href="/division-2/exotics/sheriff/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Overlord Shotgun Capitulate Targeted Loot (Shotgun), Exotic Caches overlord ">
+          <article data-route="Targeted Loot (Shotgun), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Overlord Shotgun Capitulate Targeted Loot (Shotgun), Exotic Caches overlord ">
   <div class="card-body">
     <p class="eyebrow">Exotic Shotgun</p>
     <h3><a href="/division-2/exotics/overlord/">Overlord</a></h3>
@@ -388,7 +401,7 @@
     <p class="meta"><a href="/division-2/exotics/overlord/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Fafnir Shotgun Dragon&#x27;s Breath Free Season Pass track (Red Horizon) (original release) fafnir ">
+          <article data-route="Free Season Pass track (Red Horizon) (original release)" class="video-card" data-c="special" data-search-card data-search="Fafnir Shotgun Dragon&#x27;s Breath Free Season Pass track (Red Horizon) (original release) fafnir ">
   <div class="card-body">
     <p class="eyebrow">Exotic Shotgun</p>
     <h3><a href="/division-2/exotics/fafnir/">Fafnir</a></h3>
@@ -400,7 +413,7 @@
 
         <h2 id="mmrs">Marksman Rifles</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="Nemesis Marksman Rifle Electromagnetic Accelerator Invaded missions and the Adrestia SR1 nemesis MMR">
+          <article data-route="Invaded missions and the Adrestia SR1" class="video-card" data-c="special" data-search-card data-search="Nemesis Marksman Rifle Electromagnetic Accelerator Invaded missions and the Adrestia SR1 nemesis MMR">
   <div class="card-body">
     <p class="eyebrow">Exotic MMR</p>
     <h3><a href="/division-2/exotics/nemesis/">Nemesis</a></h3>
@@ -408,7 +421,7 @@
     <p class="meta"><a href="/division-2/exotics/nemesis/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Mantis Marksman Rifle In Plain Sight Targeted Loot (MMR), Exotic Caches mantis MMR">
+          <article data-route="Targeted Loot (MMR), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Mantis Marksman Rifle In Plain Sight Targeted Loot (MMR), Exotic Caches mantis MMR">
   <div class="card-body">
     <p class="eyebrow">Exotic MMR</p>
     <h3><a href="/division-2/exotics/mantis/">Mantis</a></h3>
@@ -416,7 +429,7 @@
     <p class="meta"><a href="/division-2/exotics/mantis/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Shroud Marksman Rifle High Priority Target Targeted Loot (MMR), Exotic Caches shroud MMR">
+          <article data-route="Targeted Loot (MMR), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Shroud Marksman Rifle High Priority Target Targeted Loot (MMR), Exotic Caches shroud MMR">
   <div class="card-body">
     <p class="eyebrow">Exotic MMR</p>
     <h3><a href="/division-2/exotics/shroud/">Shroud</a></h3>
@@ -424,7 +437,7 @@
     <p class="meta"><a href="/division-2/exotics/shroud/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Prima Donna Marksman Rifle You can look...but you can&#x27;t touch Paradise Lost Incursion (weekly lockout) prima donna MMR">
+          <article data-route="Paradise Lost Incursion (weekly lockout)" class="video-card" data-c="special" data-search-card data-search="Prima Donna Marksman Rifle You can look...but you can&#x27;t touch Paradise Lost Incursion (weekly lockout) prima donna MMR">
   <div class="card-body">
     <p class="eyebrow">Exotic MMR</p>
     <h3><a href="/division-2/exotics/prima-donna/">Prima Donna</a></h3>
@@ -432,7 +445,7 @@
     <p class="meta"><a href="/division-2/exotics/prima-donna/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Dread Edict Marksman Rifle Full Stop Targeted Loot (MMR), Exotic Caches dread edict MMR">
+          <article data-route="Targeted Loot (MMR), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Dread Edict Marksman Rifle Full Stop Targeted Loot (MMR), Exotic Caches dread edict MMR">
   <div class="card-body">
     <p class="eyebrow">Exotic MMR</p>
     <h3><a href="/division-2/exotics/dread-edict/">Dread Edict</a></h3>
@@ -440,7 +453,7 @@
     <p class="meta"><a href="/division-2/exotics/dread-edict/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Sacrum Imperium Marksman Rifle The Trap Targeted Loot (MMR), Exotic Caches sacrum imperium MMR">
+          <article data-route="Targeted Loot (MMR), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Sacrum Imperium Marksman Rifle The Trap Targeted Loot (MMR), Exotic Caches sacrum imperium MMR">
   <div class="card-body">
     <p class="eyebrow">Exotic MMR</p>
     <h3><a href="/division-2/exotics/sacrum-imperium/">Sacrum Imperium</a></h3>
@@ -452,7 +465,7 @@
 
         <h2 id="pistols">Pistols</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="Regulus Pistol Regicide Iron Horse projects and crafting regulus ">
+          <article data-route="Iron Horse projects and crafting" class="video-card" data-c="special" data-search-card data-search="Regulus Pistol Regicide Iron Horse projects and crafting regulus ">
   <div class="card-body">
     <p class="eyebrow">Exotic Pistol</p>
     <h3><a href="/division-2/exotics/regulus/">Regulus</a></h3>
@@ -460,7 +473,7 @@
     <p class="meta"><a href="/division-2/exotics/regulus/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Liberty Pistol Liberty or Death Four mission components and a high-end D50 liberty ">
+          <article data-route="Four mission components and a high-end D50" class="video-card" data-c="special" data-search-card data-search="Liberty Pistol Liberty or Death Four mission components and a high-end D50 liberty ">
   <div class="card-body">
     <p class="eyebrow">Exotic Pistol</p>
     <h3><a href="/division-2/exotics/liberty/">Liberty</a></h3>
@@ -468,7 +481,7 @@
     <p class="meta"><a href="/division-2/exotics/liberty/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Busy Little Bee Pistol Busy Little Bee Targeted Loot (Pistol), Exotic Caches. busy little bee ">
+          <article data-route="Targeted Loot (Pistol), Exotic Caches." class="video-card" data-c="special" data-search-card data-search="Busy Little Bee Pistol Busy Little Bee Targeted Loot (Pistol), Exotic Caches. busy little bee ">
   <div class="card-body">
     <p class="eyebrow">Exotic Pistol</p>
     <h3><a href="/division-2/exotics/busy-little-bee/">Busy Little Bee</a></h3>
@@ -476,7 +489,7 @@
     <p class="meta"><a href="/division-2/exotics/busy-little-bee/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Mosquito Pistol Mosquito Song Targeted Loot (Pistol), Exotic Caches. mosquito ">
+          <article data-route="Targeted Loot (Pistol), Exotic Caches." class="video-card" data-c="special" data-search-card data-search="Mosquito Pistol Mosquito Song Targeted Loot (Pistol), Exotic Caches. mosquito ">
   <div class="card-body">
     <p class="eyebrow">Exotic Pistol</p>
     <h3><a href="/division-2/exotics/mosquito/">Mosquito</a></h3>
@@ -484,7 +497,7 @@
     <p class="meta"><a href="/division-2/exotics/mosquito/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Tempest Pistol Restrained Y7S2 Manhunt Climax guaranteed first Master clear. tempest ">
+          <article data-route="Y7S2 Manhunt Climax guaranteed first Master clear." class="video-card" data-c="special" data-search-card data-search="Tempest Pistol Restrained Y7S2 Manhunt Climax guaranteed first Master clear. tempest ">
   <div class="card-body">
     <p class="eyebrow">Exotic Pistol</p>
     <h3><a href="/division-2/exotics/tempest/">Tempest</a></h3>
@@ -492,7 +505,7 @@
     <p class="meta"><a href="/division-2/exotics/tempest/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Whiplash Pistol Faster Than Reloading Pentagon Climax Mission guaranteed first Master clear. whiplash ">
+          <article data-route="Pentagon Climax Mission guaranteed first Master clear." class="video-card" data-c="special" data-search-card data-search="Whiplash Pistol Faster Than Reloading Pentagon Climax Mission guaranteed first Master clear. whiplash ">
   <div class="card-body">
     <p class="eyebrow">Exotic Pistol</p>
     <h3><a href="/division-2/exotics/whiplash/">Whiplash</a></h3>
@@ -504,7 +517,7 @@
 
         <h2 id="armor-masks">Armor: Masks</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="Coyote&#x27;s Mask Mask Pack Instincts Jefferson Trade Center final boss (random drop) coyotes mask ">
+          <article data-route="Jefferson Trade Center final boss (random drop)" class="video-card" data-c="special" data-search-card data-search="Coyote&#x27;s Mask Mask Pack Instincts Jefferson Trade Center final boss (random drop) coyotes mask ">
   <div class="card-body">
     <p class="eyebrow">Exotic Mask</p>
     <h3><a href="/division-2/exotics/coyotes-mask/">Coyote's Mask</a></h3>
@@ -512,7 +525,7 @@
     <p class="meta"><a href="/division-2/exotics/coyotes-mask/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Vile Mask Toxic Delivery Targeted Loot (Mask), Exotic Caches vile ">
+          <article data-route="Targeted Loot (Mask), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Vile Mask Toxic Delivery Targeted Loot (Mask), Exotic Caches vile ">
   <div class="card-body">
     <p class="eyebrow">Exotic Mask</p>
     <h3><a href="/division-2/exotics/vile/">Vile</a></h3>
@@ -520,7 +533,7 @@
     <p class="meta"><a href="/division-2/exotics/vile/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Catharsis Mask Vicious Cycle Exotic Caches catharsis ">
+          <article data-route="Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Catharsis Mask Vicious Cycle Exotic Caches catharsis ">
   <div class="card-body">
     <p class="eyebrow">Exotic Mask</p>
     <h3><a href="/division-2/exotics/catharsis/">Catharsis</a></h3>
@@ -528,7 +541,7 @@
     <p class="meta"><a href="/division-2/exotics/catharsis/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Catalyst Mask Chemical Agent Battle for Brooklyn final mission (random drop) or Brooklyn named bosses the catalyst ">
+          <article data-route="Battle for Brooklyn final mission (random drop) or Brooklyn named bosses" class="video-card" data-c="special" data-search-card data-search="Catalyst Mask Chemical Agent Battle for Brooklyn final mission (random drop) or Brooklyn named bosses the catalyst ">
   <div class="card-body">
     <p class="eyebrow">Exotic Mask</p>
     <h3><a href="/division-2/exotics/the-catalyst/">The Catalyst</a></h3>
@@ -536,7 +549,7 @@
     <p class="meta"><a href="/division-2/exotics/the-catalyst/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Tinkerer Mask Abridged Y7S1 Manhunt Climax guaranteed first Master clear tinkerer ">
+          <article data-route="Y7S1 Manhunt Climax guaranteed first Master clear" class="video-card" data-c="special" data-search-card data-search="Tinkerer Mask Abridged Y7S1 Manhunt Climax guaranteed first Master clear tinkerer ">
   <div class="card-body">
     <p class="eyebrow">Exotic Mask</p>
     <h3><a href="/division-2/exotics/tinkerer/">Tinkerer</a></h3>
@@ -544,7 +557,7 @@
     <p class="meta"><a href="/division-2/exotics/tinkerer/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Investor Mask Slotted Y8S1 Season Track (original release) investor ">
+          <article data-route="Y8S1 Season Track (original release)" class="video-card" data-c="special" data-search-card data-search="Investor Mask Slotted Y8S1 Season Track (original release) investor ">
   <div class="card-body">
     <p class="eyebrow">Exotic Mask</p>
     <h3><a href="/division-2/exotics/investor/">Investor</a></h3>
@@ -556,7 +569,7 @@
 
         <h2 id="armor-backpacks">Armor: Backpacks</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="Memento Backpack Kill Confirmed Targeted Loot (Backpack), Exotic Caches memento ">
+          <article data-route="Targeted Loot (Backpack), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Memento Backpack Kill Confirmed Targeted Loot (Backpack), Exotic Caches memento ">
   <div class="card-body">
     <p class="eyebrow">Exotic Backpack</p>
     <h3><a href="/division-2/exotics/memento/">Memento</a></h3>
@@ -564,7 +577,7 @@
     <p class="meta"><a href="/division-2/exotics/memento/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="NinjaBike Messenger Backpack Backpack Resourceful Targeted Loot (Backpack), Exotic Caches ninjabike messenger bag ">
+          <article data-route="Targeted Loot (Backpack), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="NinjaBike Messenger Backpack Backpack Resourceful Targeted Loot (Backpack), Exotic Caches ninjabike messenger bag ">
   <div class="card-body">
     <p class="eyebrow">Exotic Backpack</p>
     <h3><a href="/division-2/exotics/ninjabike-messenger-bag/">NinjaBike Messenger Bag</a></h3>
@@ -572,7 +585,7 @@
     <p class="meta"><a href="/division-2/exotics/ninjabike-messenger-bag/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Acosta&#x27;s Go-Bag Backpack One in Hand... / ...Two in the Bag Locked faction box drops (random), Targeted Loot (Backpack) acostas go bag ">
+          <article data-route="Locked faction box drops (random), Targeted Loot (Backpack)" class="video-card" data-c="special" data-search-card data-search="Acosta&#x27;s Go-Bag Backpack One in Hand... / ...Two in the Bag Locked faction box drops (random), Targeted Loot (Backpack) acostas go bag ">
   <div class="card-body">
     <p class="eyebrow">Exotic Backpack</p>
     <h3><a href="/division-2/exotics/acostas-go-bag/">Acosta's Go-Bag</a></h3>
@@ -580,7 +593,7 @@
     <p class="meta"><a href="/division-2/exotics/acostas-go-bag/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Birdie&#x27;s Quick Fix Pack Backpack Combat Medic Burden of Truth birdies quick fix ">
+          <article data-route="Burden of Truth Manhunt Climax (Master)" class="video-card" data-c="special" data-search-card data-search="Birdie&#x27;s Quick Fix Pack Backpack Combat Medic Burden of Truth birdies quick fix ">
   <div class="card-body">
     <p class="eyebrow">Exotic Backpack</p>
     <h3><a href="/division-2/exotics/birdies-quick-fix/">Birdie's Quick Fix</a></h3>
@@ -588,7 +601,7 @@
     <p class="meta"><a href="/division-2/exotics/birdies-quick-fix/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Harrier Pride Backpack Rebalance 10th Anniversary Event; Targeted Loot (Backpack) harrier pride ">
+          <article data-route="10th Anniversary Event; Targeted Loot (Backpack)" class="video-card" data-c="special" data-search-card data-search="Harrier Pride Backpack Rebalance 10th Anniversary Event; Targeted Loot (Backpack) harrier pride ">
   <div class="card-body">
     <p class="eyebrow">Exotic Backpack</p>
     <h3><a href="/division-2/exotics/harrier-pride/">Harrier Pride</a></h3>
@@ -596,7 +609,7 @@
     <p class="meta"><a href="/division-2/exotics/harrier-pride/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Sarru Backpack Decoy King Red Moon Rising (historical event) sarru ">
+          <article data-route="Red Moon Rising (historical event)" class="video-card" data-c="special" data-search-card data-search="Sarru Backpack Decoy King Red Moon Rising (historical event) sarru ">
   <div class="card-body">
     <p class="eyebrow">Exotic Backpack</p>
     <h3><a href="/division-2/exotics/sarru/">Sarru</a></h3>
@@ -608,7 +621,7 @@
 
         <h2 id="armor-chests">Armor: Chest Pieces</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="Tardigrade Armor System Body Armor Ablative Nano-Plating True Sons named boss drops; Targeted Loot (Chest) tardigrade armor system chest">
+          <article data-route="True Sons named boss drops; Targeted Loot (Chest)" class="video-card" data-c="special" data-search-card data-search="Tardigrade Armor System Body Armor Ablative Nano-Plating True Sons named boss drops; Targeted Loot (Chest) tardigrade armor system chest">
   <div class="card-body">
     <p class="eyebrow">Exotic Chest</p>
     <h3><a href="/division-2/exotics/tardigrade-armor-system/">Tardigrade Armor System</a></h3>
@@ -616,7 +629,7 @@
     <p class="meta"><a href="/division-2/exotics/tardigrade-armor-system/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Ridgeway&#x27;s Pride Body Armor Bleeding Edge Summit quest (5 parts on floors 1-100) ridgeways pride chest">
+          <article data-route="Summit quest (5 parts on floors 1-100)" class="video-card" data-c="special" data-search-card data-search="Ridgeway&#x27;s Pride Body Armor Bleeding Edge Summit quest (5 parts on floors 1-100) ridgeways pride chest">
   <div class="card-body">
     <p class="eyebrow">Exotic Chest</p>
     <h3><a href="/division-2/exotics/ridgeways-pride/">Ridgeway's Pride</a></h3>
@@ -624,7 +637,7 @@
     <p class="meta"><a href="/division-2/exotics/ridgeways-pride/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Iron Will Body Armor Resolved Y8S3 Season Pass free track (original release) iron will chest">
+          <article data-route="Y8S3 Season Pass free track (original release)" class="video-card" data-c="special" data-search-card data-search="Iron Will Body Armor Resolved Y8S3 Season Pass free track (original release) iron will chest">
   <div class="card-body">
     <p class="eyebrow">Exotic Chest</p>
     <h3><a href="/division-2/exotics/iron-will/">Iron Will</a></h3>
@@ -632,7 +645,7 @@
     <p class="meta"><a href="/division-2/exotics/iron-will/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Provocator Body Armor Challenger Y6S2 Space Admin Theo Parnell Manhunt Climax (first Master clear) provocator chest">
+          <article data-route="Y6S2 Space Admin Theo Parnell Manhunt Climax (first Master clear)" class="video-card" data-c="special" data-search-card data-search="Provocator Body Armor Challenger Y6S2 Space Admin Theo Parnell Manhunt Climax (first Master clear) provocator chest">
   <div class="card-body">
     <p class="eyebrow">Exotic Chest</p>
     <h3><a href="/division-2/exotics/provocator/">Provocator</a></h3>
@@ -640,7 +653,7 @@
     <p class="meta"><a href="/division-2/exotics/provocator/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Beacon Body Armor Bond Targeted Loot (Chest), Exotic Caches beacon chest">
+          <article data-route="Targeted Loot (Chest), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Beacon Body Armor Bond Targeted Loot (Chest), Exotic Caches beacon chest">
   <div class="card-body">
     <p class="eyebrow">Exotic Chest</p>
     <h3><a href="/division-2/exotics/beacon/">Beacon</a></h3>
@@ -648,7 +661,7 @@
     <p class="meta"><a href="/division-2/exotics/beacon/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Collector Body Armor Hoarder Exotic Cache (random) collector chest">
+          <article data-route="Exotic Cache (random)" class="video-card" data-c="special" data-search-card data-search="Collector Body Armor Hoarder Exotic Cache (random) collector chest">
   <div class="card-body">
     <p class="eyebrow">Exotic Chest</p>
     <h3><a href="/division-2/exotics/collector/">Collector</a></h3>
@@ -660,7 +673,7 @@
 
         <h2 id="armor-gloves">Armor: Gloves</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="BTSU Datagloves Gloves Transference Overclock Black Tusk boss drops; Targeted Loot (Gloves) btsu datagloves ">
+          <article data-route="Black Tusk boss drops; Targeted Loot (Gloves)" class="video-card" data-c="special" data-search-card data-search="BTSU Datagloves Gloves Transference Overclock Black Tusk boss drops; Targeted Loot (Gloves) btsu datagloves ">
   <div class="card-body">
     <p class="eyebrow">Exotic Gloves</p>
     <h3><a href="/division-2/exotics/btsu-datagloves/">BTSU Datagloves</a></h3>
@@ -668,7 +681,7 @@
     <p class="meta"><a href="/division-2/exotics/btsu-datagloves/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Loaded for Bear Gloves Afterburn Red Horizon Manhunt Climax loaded for bear ">
+          <article data-route="Red Horizon Manhunt Climax" class="video-card" data-c="special" data-search-card data-search="Loaded for Bear Gloves Afterburn Red Horizon Manhunt Climax loaded for bear ">
   <div class="card-body">
     <p class="eyebrow">Exotic Gloves</p>
     <h3><a href="/division-2/exotics/loaded-for-bear/">Loaded for Bear</a></h3>
@@ -676,7 +689,7 @@
     <p class="meta"><a href="/division-2/exotics/loaded-for-bear/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Overdogs Gloves Weakest Link Targeted Loot (Gloves), Exotic Caches overdogs ">
+          <article data-route="Targeted Loot (Gloves), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Overdogs Gloves Weakest Link Targeted Loot (Gloves), Exotic Caches overdogs ">
   <div class="card-body">
     <p class="eyebrow">Exotic Gloves</p>
     <h3><a href="/division-2/exotics/overdogs/">Overdogs</a></h3>
@@ -684,7 +697,7 @@
     <p class="meta"><a href="/division-2/exotics/overdogs/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Exodus Gloves Gloves Smoke Screen Y6S3 Season Pass (Rank 29); Targeted Loot (Gloves) exodus ">
+          <article data-route="Y6S3 Season Pass (Rank 29); Targeted Loot (Gloves)" class="video-card" data-c="special" data-search-card data-search="Exodus Gloves Gloves Smoke Screen Y6S3 Season Pass (Rank 29); Targeted Loot (Gloves) exodus ">
   <div class="card-body">
     <p class="eyebrow">Exotic Gloves</p>
     <h3><a href="/division-2/exotics/exodus/">Exodus</a></h3>
@@ -692,7 +705,7 @@
     <p class="meta"><a href="/division-2/exotics/exodus/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Rugged Gauntlets Gloves Iron Grip Targeted Loot (Gloves), Exotic Caches rugged gauntlets ">
+          <article data-route="Targeted Loot (Gloves), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Rugged Gauntlets Gloves Iron Grip Targeted Loot (Gloves), Exotic Caches rugged gauntlets ">
   <div class="card-body">
     <p class="eyebrow">Exotic Gloves</p>
     <h3><a href="/division-2/exotics/rugged-gauntlets/">Rugged Gauntlets</a></h3>
@@ -700,7 +713,7 @@
     <p class="meta"><a href="/division-2/exotics/rugged-gauntlets/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Bloody Knuckles Gloves Over the top Targeted Loot (Gloves), Exotic Caches bloody knuckles ">
+          <article data-route="Targeted Loot (Gloves), Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Bloody Knuckles Gloves Over the top Targeted Loot (Gloves), Exotic Caches bloody knuckles ">
   <div class="card-body">
     <p class="eyebrow">Exotic Gloves</p>
     <h3><a href="/division-2/exotics/bloody-knuckles/">Bloody Knuckles</a></h3>
@@ -712,7 +725,7 @@
 
         <h2 id="armor-kneepads">Armor: Kneepads</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="Sawyer&#x27;s Kneepads Kneepad Stand Your Ground Hyena named boss drops; Targeted Loot (Kneepads) sawyers kneepads kneepads">
+          <article data-route="Hyena named boss drops; Targeted Loot (Kneepads)" class="video-card" data-c="special" data-search-card data-search="Sawyer&#x27;s Kneepads Kneepad Stand Your Ground Hyena named boss drops; Targeted Loot (Kneepads) sawyers kneepads kneepads">
   <div class="card-body">
     <p class="eyebrow">Exotic Kneepads</p>
     <h3><a href="/division-2/exotics/sawyers-kneepads/">Sawyer's Kneepads</a></h3>
@@ -720,7 +733,7 @@
     <p class="meta"><a href="/division-2/exotics/sawyers-kneepads/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="NinjaBike Messenger Kneepads Kneepad Parkour! Targeted Loot (Kneepads); Exotic Caches ninjabike messenger kneepads kneepads">
+          <article data-route="Targeted Loot (Kneepads); Exotic Caches" class="video-card" data-c="special" data-search-card data-search="NinjaBike Messenger Kneepads Kneepad Parkour! Targeted Loot (Kneepads); Exotic Caches ninjabike messenger kneepads kneepads">
   <div class="card-body">
     <p class="eyebrow">Exotic Kneepads</p>
     <h3><a href="/division-2/exotics/ninjabike-messenger-kneepads/">NinjaBike Messenger Kneepads</a></h3>
@@ -728,7 +741,7 @@
     <p class="meta"><a href="/division-2/exotics/ninjabike-messenger-kneepads/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Nurse&#x27;s Kneepads Kneepad Impervious Y8S2 Season Track; Targeted Loot (Kneepads) as of Y8S3 nurses kneepads kneepads">
+          <article data-route="Y8S2 Season Track; Targeted Loot (Kneepads) as of Y8S3" class="video-card" data-c="special" data-search-card data-search="Nurse&#x27;s Kneepads Kneepad Impervious Y8S2 Season Track; Targeted Loot (Kneepads) as of Y8S3 nurses kneepads kneepads">
   <div class="card-body">
     <p class="eyebrow">Exotic Kneepads</p>
     <h3><a href="/division-2/exotics/nurses-kneepads/">Nurse's Kneepads</a></h3>
@@ -736,7 +749,7 @@
     <p class="meta"><a href="/division-2/exotics/nurses-kneepads/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Blacklisters Kneepad Ostracize Y7S2 Manhunt Climax guaranteed first Master clear blacklisters kneepads">
+          <article data-route="Y7S2 Manhunt Climax guaranteed first Master clear" class="video-card" data-c="special" data-search-card data-search="Blacklisters Kneepad Ostracize Y7S2 Manhunt Climax guaranteed first Master clear blacklisters kneepads">
   <div class="card-body">
     <p class="eyebrow">Exotic Kneepads</p>
     <h3><a href="/division-2/exotics/blacklisters/">Blacklisters</a></h3>
@@ -744,7 +757,7 @@
     <p class="meta"><a href="/division-2/exotics/blacklisters/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Acosta Kneepads Kneepad Escape Plan Targeted Loot (Kneepads); Exotic Caches acostas kneepads kneepads">
+          <article data-route="Targeted Loot (Kneepads); Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Acosta Kneepads Kneepad Escape Plan Targeted Loot (Kneepads); Exotic Caches acostas kneepads kneepads">
   <div class="card-body">
     <p class="eyebrow">Exotic Kneepads</p>
     <h3><a href="/division-2/exotics/acostas-kneepads/">Acosta's Kneepads</a></h3>
@@ -756,7 +769,7 @@
 
         <h2 id="armor-holsters">Armor: Holsters</h2>
         <div class="grid">
-          <article class="video-card" data-c="special" data-search-card data-search="Dodge City Gunslinger&#x27;s Holster Holster Quick Draw White House holster project dodge city gunslingers holster ">
+          <article data-route="White House holster project" class="video-card" data-c="special" data-search-card data-search="Dodge City Gunslinger&#x27;s Holster Holster Quick Draw White House holster project dodge city gunslingers holster ">
   <div class="card-body">
     <p class="eyebrow">Exotic Holster</p>
     <h3><a href="/division-2/exotics/dodge-city-gunslingers-holster/">Dodge City Gunslinger's Holster</a></h3>
@@ -764,7 +777,7 @@
     <p class="meta"><a href="/division-2/exotics/dodge-city-gunslingers-holster/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Waveform Holster Alternating Current Targeted Loot (Holster); Exotic Caches waveform ">
+          <article data-route="Targeted Loot (Holster); Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Waveform Holster Alternating Current Targeted Loot (Holster); Exotic Caches waveform ">
   <div class="card-body">
     <p class="eyebrow">Exotic Holster</p>
     <h3><a href="/division-2/exotics/waveform/">Waveform</a></h3>
@@ -772,7 +785,7 @@
     <p class="meta"><a href="/division-2/exotics/waveform/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Imperial Dynasty Holster Dragon&#x27;s Glare Cleaner named boss drops; Targeted Loot (Holster) imperial dynasty ">
+          <article data-route="Cleaner named boss drops; Targeted Loot (Holster)" class="video-card" data-c="special" data-search-card data-search="Imperial Dynasty Holster Dragon&#x27;s Glare Cleaner named boss drops; Targeted Loot (Holster) imperial dynasty ">
   <div class="card-body">
     <p class="eyebrow">Exotic Holster</p>
     <h3><a href="/division-2/exotics/imperial-dynasty/">Imperial Dynasty</a></h3>
@@ -780,7 +793,7 @@
     <p class="meta"><a href="/division-2/exotics/imperial-dynasty/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Shocker Punch Holster Defibrillator Targeted Loot (Holster); Exotic Caches shocker punch ">
+          <article data-route="Targeted Loot (Holster); Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Shocker Punch Holster Defibrillator Targeted Loot (Holster); Exotic Caches shocker punch ">
   <div class="card-body">
     <p class="eyebrow">Exotic Holster</p>
     <h3><a href="/division-2/exotics/shocker-punch/">Shocker Punch</a></h3>
@@ -788,7 +801,7 @@
     <p class="meta"><a href="/division-2/exotics/shocker-punch/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Centurion Scabbard Holster Counter Y6S2 Season Pass (Rank 29); Targeted Loot (Holster) centurions scabbard ">
+          <article data-route="Y6S2 Season Pass (Rank 29); Targeted Loot (Holster)" class="video-card" data-c="special" data-search-card data-search="Centurion Scabbard Holster Counter Y6S2 Season Pass (Rank 29); Targeted Loot (Holster) centurions scabbard ">
   <div class="card-body">
     <p class="eyebrow">Exotic Holster</p>
     <h3><a href="/division-2/exotics/centurions-scabbard/">Centurion's Scabbard</a></h3>
@@ -796,7 +809,7 @@
     <p class="meta"><a href="/division-2/exotics/centurions-scabbard/">Open guide</a></p>
   </div>
 </article>
-          <article class="video-card" data-c="special" data-search-card data-search="Nimble Holster Holster Bob and Weave Targeted Loot (Holster); Exotic Caches nimble ">
+          <article data-route="Targeted Loot (Holster); Exotic Caches" class="video-card" data-c="special" data-search-card data-search="Nimble Holster Holster Bob and Weave Targeted Loot (Holster); Exotic Caches nimble ">
   <div class="card-body">
     <p class="eyebrow">Exotic Holster</p>
     <h3><a href="/division-2/exotics/nimble/">Nimble</a></h3>

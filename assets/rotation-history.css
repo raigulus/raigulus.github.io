@@ -14,3 +14,13 @@
 
 #rotation-history .farm-save:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.5rem 0;font-size:.9rem;overflow-wrap:anywhere}
 .farm-save button{background:transparent;color:inherit;border:1px solid currentColor;padding:.5rem .75rem;border-radius:.6rem;cursor:pointer;font:inherit}
+
+.rh-trend label{display:inline-block;margin:6px 14px 8px 0}
+.rh-trend select{padding:7px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:inherit}
+.rh-bars{display:flex;gap:3px;margin:12px 0}
+.rh-bars button{height:98px;min-width:0;flex:1;display:flex;flex-direction:column;gap:0;padding:0;background:color-mix(in srgb,currentColor 10%,transparent);cursor:pointer;border:0;border-radius:4px;overflow:hidden}
+.rh-bars button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+.rh-bars span{width:100%;min-height:2px;background:#429974}
+.rh-bars [data-state=m]{background:#eabb49}
+.rh-bars [data-state=p]{background:#e78033}
+.rh-bars [data-state=x]{background:#d84a51}

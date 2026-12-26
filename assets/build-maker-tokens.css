@@ -831,3 +831,5 @@
 #rg-sheet table{width:100%;table-layout:fixed;font-size:13px;text-align:left}
 #rg-sheet :is(td,th){border-bottom:1px solid var(--bm-rule);padding:5px;overflow-wrap:anywhere;white-space:normal}
 #rg-sheet th{width:21%}
+
+#rg-sheet button{padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:transparent;color:inherit;cursor:pointer}#rg-sheet button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}#rg-sheet tr[hidden]{display:none}#rg-sheet select{max-width:100%;min-width:0}

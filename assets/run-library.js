@@ -51,6 +51,40 @@
     select.onchange=render;
     return select;
   });
+  const baseCount=presets.length;
+  const swap=make(sheet,'button','Swap sides');
+  swap.type='button';
+  swap.onclick=()=>{
+    const left=sides[0].selectedIndex;
+    sides[0].selectedIndex=sides[1].selectedIndex;
+    sides[1].selectedIndex=left;
+    render();
+  };
+  const diff=make(sheet,'button','Differences only');
+  diff.type='button';
+  diff.setAttribute('aria-pressed','false');
+  diff.onclick=()=>{
+    diff.setAttribute('aria-pressed',String(diff.getAttribute('aria-pressed')!=='true'));
+    render();
+  };
+  function includeSaved(){
+    presets.length=baseCount;
+    const indexes=sides.map(s=>s.selectedIndex);
+    sides.forEach(s=>{while(s.options.length>baseCount)s.remove(baseCount);});
+    try{
+      const {builds}=JSON.parse(localStorage.getItem('raigulus-build-library')||'{}');
+      if(!Array.isArray(builds)) return;
+      for(const b of builds.slice(0,24)){
+        if(!b?.state || typeof b.name!=='string')continue;
+        const name='Saved · '+b.name;
+        const link=new URL(location.href);
+        link.hash=btoa(JSON.stringify(b.state)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+        presets.push({name,link,saved:true});
+        sides.forEach(s=>make(s,'option',name));
+      }
+      sides.forEach((s,i)=>{if(indexes[i]<presets.length)s.selectedIndex=indexes[i];});
+    }catch{}
+  }
   const hint=make(sheet,'small','Check pieces you own. Open slots are excluded. Ratings and gear stay in this browser.');
   const table=make(sheet,'table','');
   const owned=new Set();
@@ -71,7 +105,13 @@
       make(tr,'th',name).scope='row';
       for(const value of values) make(tr,'td',value);
     }
-    row('Run',pair.map(e=>e.card.querySelector('small').textContent));
+    row('Run',pair.map(e=>e.saved?'My library':e.card.querySelector('small').textContent));
+    row('Mode',gear.map(g=>g.pv?'PvP':'PvE'));
+    row('SHD',gear.map(g=>String(g.shd||(g.w?1000:0))));
+    row('Spec',gear.map(g=>g.sp||'None'));
+    const fields={m:'Mask',c:'Chest',b:'Pack',g:'Gloves',h:'Holster',k:'Knees',w1:'Primary',w2:'Secondary',s1:'Skill 1',s2:'Skill 2'};
+    const changed=Object.keys(fields).filter(k=>gear[0][k]!==gear[1][k] && (gear[0][k]||gear[1][k]));
+    hint.textContent=changed.length+' different equipment slots. Check items you own. For rolled stats use Set A and Set B in Library.';
     const rating=make(table,'tr','');
     make(rating,'th','My rating');
     for(const e of pair) {
@@ -91,9 +131,11 @@
     const update=()=>totals.forEach((cell,i)=>{
       cell.textContent=checks.filter(c=>c.i===i&&!c.box.checked).length+' to find';
     });
-    for(const [key,label] of Object.entries({m:'Mask',c:'Chest',b:'Pack',g:'Gloves',h:'Holster',k:'Knees',w1:'Primary'}))
+    for(const [key,label] of Object.entries(fields))
     {
+      if(!gear[0][key]&&!gear[1][key])continue;
       const line=make(table,'tr','');
+      line.hidden=diff.getAttribute('aria-pressed')==='true'&&!changed.includes(key);
       make(line,'th',label);
       gear.forEach((g,i)=>{
         const item=g[key], cell=make(line,'td',item?'':'Open');
@@ -131,7 +173,7 @@
   toggle.onclick=()=>{
     sheet.hidden=!sheet.hidden;
     toggle.setAttribute('aria-expanded',String(!sheet.hidden));
-    if(!sheet.hidden) render();
+    if(!sheet.hidden){includeSaved();render();}
   };
   filter.closest('.rg-tools').hidden=false;
   refresh();

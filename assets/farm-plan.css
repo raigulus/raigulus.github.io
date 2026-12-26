@@ -1,0 +1,12 @@
+#farm-plan{margin:1.3rem 0;padding:clamp(12px,2vw,24px);border:1px solid var(--border);border-radius:12px;scroll-margin-top:90px}
+#farm-plan :is(select,button),.farm-pick{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--border);border-radius:7px;max-width:100%;padding:8px;cursor:pointer}
+#farm-plan button,.farm-pick{color:var(--accent)}
+#farm-controls:not([hidden]){display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+#farm-controls label{min-width:0}
+#farm-choice{display:block;width:100%}
+#farm-routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:12px 0}
+#farm-routes section{background:color-mix(in srgb,currentColor 5%,transparent);padding:14px;border-radius:8px;overflow-wrap:anywhere;min-width:0}
+#farm-routes section div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;border-top:1px solid var(--border);margin-top:10px;padding-top:10px}
+#farm-routes small{grid-column:1/-1}
+#farm-routes h3{margin:0}
+.farm-pick[aria-pressed=true]{border-color:currentColor}

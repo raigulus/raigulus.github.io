@@ -32,6 +32,53 @@
     output.replaceChildren();
     const days = Array.from({length: 30}, (_, i) => day(now - (29-i)*24*hour));
     const titles = {o:'Operational', m:'Maintenance', x:'Outage', p:'Problems', '?':'No data'};
+    const panel = node('div','');
+    panel.className = 'rh-trend';
+    const choose = (name, options) => {
+      const label = node('label',name+' ',panel);
+      const select = node('select','',label);
+      options.forEach(v => node('option',v,select));
+      return select;
+    };
+    const device = choose('Platform',['PC','PlayStation','Xbox']);
+    const range = choose('History',['7 days','14 days','30 days']);
+    const bars = node('div','',panel);
+    bars.className = 'rh-bars';
+    const caption = node('p','',panel);
+    const detail = node('p','',panel);
+    detail.setAttribute('aria-live','polite');
+    function draw(){
+      bars.replaceChildren();
+      let normal = 0, known = 0;
+      const windowDays = days.slice(-parseInt(range.value,10));
+      for(const date of windowDays){
+        const samples = rows.filter(([t,c])=>t.startsWith(date) && 'ompx'.includes(c[device.selectedIndex]));
+        const count = key => samples.filter(([,c])=>c[device.selectedIndex]===key).length;
+        const label = date+' UTC · '+(samples.length ?
+          Object.entries(titles).filter(([key])=>count(key)).map(([key,title])=>title+' '+count(key)).join(' · ') : 'No verified checks');
+        const bar = node('button','',bars);
+        bar.type='button';
+        bar.setAttribute('aria-label',label);
+        bar.title=label;
+        for(const code of ['x','p','m','o']){
+          if(!count(code)) continue;
+          const part=node('span','',bar);
+          part.dataset.state=code;
+          part.style.flexGrow=count(code);
+        }
+        bar.onclick=()=>{
+          for(const other of bars.children) other.setAttribute('aria-pressed',String(other===bar));
+          detail.textContent=label;
+        };
+        normal+=count('o');
+        known+=samples.length;
+      }
+      caption.textContent=windowDays[0]+' → '+windowDays.at(-1)+' · '+normal+'/'+known+' operational checks'+
+        (known?' ('+(normal/known*100).toFixed(1)+'%)':'')+'.';
+      bars.lastElementChild.click();
+    }
+    device.onchange=range.onchange=draw;
+    draw();
     node('p', 'Last archived check: ' + rows.at(-1)[0] + ' UTC');
     ['PC','PlayStation','Xbox'].forEach((name, i) => {
       const grid = node('div', '', output);
