@@ -222,6 +222,9 @@ def footer():
 
 
 def render_entry(entry, entries_by_id, sources_by_id):
+    tracker = ""
+    if entry.get("total_entries"):
+        tracker = f'<p><a href="/lore/collectibles/#{esc(entry["slug"])}">Track these recordings</a></p>'
     claim_map = {claim["id"]: claim for claim in entry["claims"]}
     used_source_ids = []
     for claim in entry["claims"]:
@@ -326,7 +329,7 @@ def render_entry(entry, entries_by_id, sources_by_id):
       <p class="eyebrow">{esc(entry['type'].replace('-', ' '))}</p>
       <h1>{esc(heading)}</h1>
       <p class="lede">{esc(entry['summary'])}</p>
-      {'<a href="/lore/corrections/">Submit a correction</a>' if entry.get("total_entries") == 0 else ''}{aliases}
+      {'<a href="/lore/corrections/">Submit a correction</a>' if entry.get("total_entries") == 0 else ''}{tracker}{aliases}
       <div class="evidence-strip">
         <span><strong>Connection</strong>{esc(entry['connection_status'].replace('-', ' '))}</span>
         <span><strong>Continuity</strong>{esc(entry['continuity'].replace('-', ' '))}</span>
@@ -449,7 +452,7 @@ def render_index(entries):
 
 
 SECTION_GUIDES = {
-    "collectibles": "Looking for a recording you missed? Start with the collection name in your in-game menu. Mark the recordings you have found or filter by game to see what is missing.",
+    "collectibles": "Track The Division phone recordings and The Division 2 comms. Search by name, mark what you found and filter your list to see what’s missing.",
     "people": "Two people can appear on the same radio call and be working for different sides. Check the speaker and the date of the recording before using their affiliation to place a scene.",
     "locations": "A place name can mean a district, a mission entrance or the setting of a recording. Match the location to the mission objective before using it to reconstruct where a character was last seen.",
     "factions": "Start with the group you fought. Then check who gave the order in the mission dialogue. The people holding a location and the organization behind an operation can be different.",
@@ -516,7 +519,7 @@ def directory(section, entries, records):
             for h in e['sections']:
                 cid = h['paragraphs'][0]['claim_ids'][0]
                 rows.append(f'<label><input type="checkbox" disabled data-record="{esc(cid)}"> {esc(h["heading"])}</label>')
-            blocks.append(f'<details class="log-set" data-game="{e["slug"][:3]}"><summary>{name} <small>({len(rows)})</small></summary><a href="{href}">Open collection notes</a>{"".join(rows)}</details>')
+            blocks.append(f'<details class="log-set" id="{esc(e["slug"])}" data-game="{e["slug"][:3]}"><summary>{name} <small>({len(rows)})</small></summary><a href="{href}">Open collection notes</a> · <a href="#{esc(e["slug"])}">Link to this list</a>{"".join(rows)}</details>')
             continue
         related = {}
         for r in e['relations']:

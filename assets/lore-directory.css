@@ -13,3 +13,5 @@
 .lore-card,.log-set,.log-controls label { min-width:0; overflow-wrap:anywhere }
 .record-log .lore-card { border-left:3px solid var(--accent) }
 @media(max-width:600px){.lore-shell .lore-grid{grid-template-columns:minmax(0,1fr)}.log-set summary small{float:none}}
+.log-set { scroll-margin-top:100px }
+.log-set:target { border-color:var(--accent) }
