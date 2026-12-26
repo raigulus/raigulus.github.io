@@ -1,0 +1,2 @@
+# iCalendar requires CRLF on the wire. Preserve the committed bytes.
+*.ics -text whitespace=cr-at-eol

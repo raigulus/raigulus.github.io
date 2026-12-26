@@ -49,7 +49,9 @@ class SitemapTests(unittest.TestCase):
             self.assertIn(f'href="/division-2/reset/{name}.ics"', page)
             data = (folder / (name + '.ics')).read_bytes()
             lines = data.decode('ascii').splitlines()
-            self.assertEqual(data.count(b'\r\n'), len(lines))
+            self.assertEqual(data.count(b'\r\n'), len(lines),
+                             f'{name}.ics must contain only CRLF line endings (see .gitattributes)')
+            self.assertTrue(data.endswith(b'\r\n'), f'{name}.ics must end with CRLF')
             self.assertEqual(lines[-1], 'END:VCALENDAR')
             self.assertIn('RRULE:FREQ=' + rule, lines)
             date = next(x.split(':')[1] for x in lines if x.startswith('DTSTART:'))

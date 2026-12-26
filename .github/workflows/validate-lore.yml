@@ -1,8 +1,21 @@
 name: Validate Lore Archive
 
 on:
+  # Check calendar changes on direct pushes instead of waiting for the daily run.
+  push:
+    branches: [main]
+    paths:
+      - "**/*.ics"
+      - ".gitattributes"
+      - ".editorconfig"
+      - "scripts/test_sitemaps.py"
+      - ".github/workflows/validate-lore.yml"
   pull_request:
     paths:
+      - ".gitattributes"
+      - ".editorconfig"
+      - "**/*.ics"
+      - ".github/workflows/validate-lore.yml"
       - "content/lore/**"
       - "schemas/**"
       - "scripts/build_lore.py"
