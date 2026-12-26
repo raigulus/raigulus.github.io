@@ -705,7 +705,8 @@
   "2026-12-26 04:05": "ooo",
   "2026-12-26 05:05": "ooo",
   "2026-12-26 06:05": "ooo",
-  "2026-12-26 07:05": "ooo"
+  "2026-12-26 07:05": "ooo",
+  "2026-12-26 08:05": "ooo"
  },
  "loot": {
   "2026-11-27": [
@@ -1344,6 +1345,28 @@
    [
     "Air & Space Museum",
     "Heartbreaker"
+   ]
+  ],
+  "2026-12-26": [
+   [
+    "Liberty Island",
+    "Airaldi Holdings"
+   ],
+   [
+    "Potomac Event Center",
+    "Badger Tuff"
+   ],
+   [
+    "American History Museum",
+    "Richter & Kaiser GmbH"
+   ],
+   [
+    "Jefferson Plaza",
+    "Gear Mods"
+   ],
+   [
+    "Air & Space Museum",
+    "Core Strength"
    ]
   ]
  }
