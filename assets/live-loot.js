@@ -74,9 +74,16 @@
           if (typeof url !== "string") return;
           const video = /^https:\/\/youtu\.be\/([\w-]{11})\?t=(\d{1,6})$/.exec(url);
           if (video) {
-            link.href = "https://youtu.be/" + video[1] + "?t=" + video[2];
+            const watch = new URL("https://youtu.be/");
+            watch.pathname = video[1];
+            watch.searchParams.set("t", video[2]);
+            link.href = watch.href;
           } else if (/^\/division-2\/(?:videos\/[a-z0-9-]+\/|build-maker\/#[\w=-]+)$/.test(url)) {
-            link.href = new URL(url, window.location.origin).href;
+            const local = new URL(window.location.origin);
+            const [path, hash] = url.split("#");
+            local.pathname = path;
+            if (hash) local.hash = hash;
+            link.href = local.href;
           } else {
             return;
           }

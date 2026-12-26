@@ -18,6 +18,11 @@ import json
 import re
 from pathlib import Path
 
+if __package__:
+    from .visible_blocks import split_blocks
+else:
+    from visible_blocks import split_blocks
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "data" / "search-index.json"
@@ -33,8 +38,6 @@ NOINDEX_RE = re.compile(
     r'<meta\s+name="robots"\s+content="[^"]*noindex', re.IGNORECASE
 )
 MAIN_RE = re.compile(r"<main>(.*?)</main>", re.DOTALL | re.IGNORECASE)
-SCRIPT_RE = re.compile(r"<script.*?</script\s*>", re.DOTALL | re.IGNORECASE)
-STYLE_RE = re.compile(r"<style.*?</style\s*>", re.DOTALL | re.IGNORECASE)
 TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 
@@ -45,8 +48,7 @@ SKIP_PREFIXES = (".git/", ".github/", ".omo/", "seo-reports/", "agents/")
 def body_text(content: str) -> str:
     m = MAIN_RE.search(content)
     text = m.group(1) if m else content
-    text = SCRIPT_RE.sub(" ", text)
-    text = STYLE_RE.sub(" ", text)
+    text = " ".join(split_blocks(text)[::2])
     text = TAG_RE.sub(" ", text)
     return WS_RE.sub(" ", html.unescape(text)).strip()
 

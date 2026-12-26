@@ -11,6 +11,11 @@ import hashlib
 import re
 from pathlib import Path
 
+if __package__:
+    from .visible_blocks import split_blocks
+else:
+    from visible_blocks import split_blocks
+
 ROOT = Path(__file__).resolve().parents[1]
 
 VARIANTS = {
@@ -87,7 +92,6 @@ VARIANTS = {
     "ensures that ": ["makes sure "],
 }
 
-TAG = re.compile(r"(<script\b[^>]*>.*?</script\s*>|<style\b[^>]*>.*?</style\s*>)", re.S | re.I)
 TEXT = re.compile(r"(>)([^<]+)(<)")
 
 
@@ -100,7 +104,7 @@ def variant_for(seed: str, key: str) -> str:
 
 
 def humanize(text: str, seed: str) -> tuple[str, int]:
-    parts = TAG.split(text)
+    parts = split_blocks(text)
     changed = 0
     for i, part in enumerate(parts):
         if i % 2 == 1:  # script/style block
