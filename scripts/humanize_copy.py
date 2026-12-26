@@ -87,7 +87,7 @@ VARIANTS = {
     "ensures that ": ["makes sure "],
 }
 
-TAG = re.compile(r"(<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>)", re.S | re.I)
+TAG = re.compile(r"(<script\b[^>]*>.*?</script\s*>|<style\b[^>]*>.*?</style\s*>)", re.S | re.I)
 TEXT = re.compile(r"(>)([^<]+)(<)")
 
 

@@ -19,6 +19,8 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
 import urllib.request
 import urllib.error
 import sys
@@ -145,6 +147,24 @@ def list_backlinks():
         print(f"  • {cat}: {count}")
 
 
+class SiteLinks(HTMLParser):
+    def __init__(self, base):
+        super().__init__()
+        self.base = base
+        self.found = False
+
+    def handle_starttag(self, tag, attrs):
+        href = dict(attrs).get("href")
+        if tag != "a" or not href:
+            return
+        try:
+            target = urlsplit(urljoin(self.base, href))
+        except ValueError:
+            return
+        if target.scheme in ("http", "https") and target.hostname == "raigulus.github.io":
+            self.found = True
+
+
 def verify_backlinks():
     """Verify backlinks are still active."""
     data = load_backlinks()
@@ -171,8 +191,10 @@ def verify_backlinks():
                 with urllib.request.urlopen(req2, timeout=15) as resp2:
                     content = resp2.read().decode("utf-8", errors="replace")
                     
-                    # Check for our domain
-                    if "raigulus.github.io" in content:
+                    links = SiteLinks(resp2.geturl())
+                    links.feed(content)
+                    links.close()
+                    if links.found:
                         bl["status"] = "active"
                         bl["last_seen"] = datetime.now().isoformat()
                         changes += 1

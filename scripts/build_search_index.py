@@ -33,8 +33,8 @@ NOINDEX_RE = re.compile(
     r'<meta\s+name="robots"\s+content="[^"]*noindex', re.IGNORECASE
 )
 MAIN_RE = re.compile(r"<main>(.*?)</main>", re.DOTALL | re.IGNORECASE)
-SCRIPT_RE = re.compile(r"<script.*?</script>", re.DOTALL | re.IGNORECASE)
-STYLE_RE = re.compile(r"<style.*?</style>", re.DOTALL | re.IGNORECASE)
+SCRIPT_RE = re.compile(r"<script.*?</script\s*>", re.DOTALL | re.IGNORECASE)
+STYLE_RE = re.compile(r"<style.*?</style\s*>", re.DOTALL | re.IGNORECASE)
 TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 

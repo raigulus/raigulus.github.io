@@ -71,7 +71,15 @@
         links.forEach(function ([url, label]) {
           const link = document.createElement("a");
           link.className = "loot-card-link";
-          link.href = url;
+          if (typeof url !== "string") return;
+          const video = /^https:\/\/youtu\.be\/([\w-]{11})\?t=(\d{1,6})$/.exec(url);
+          if (video) {
+            link.href = "https://youtu.be/" + video[1] + "?t=" + video[2];
+          } else if (/^\/division-2\/(?:videos\/[a-z0-9-]+\/|build-maker\/#[\w=-]+)$/.test(url)) {
+            link.href = new URL(url, window.location.origin).href;
+          } else {
+            return;
+          }
           link.setAttribute("aria-label", label + " for " + mission);
           const arrow = document.createElement("span");
           arrow.setAttribute("aria-hidden", "true");
