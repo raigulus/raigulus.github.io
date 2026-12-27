@@ -36,3 +36,13 @@
 .site-header nav[aria-label="Main navigation"]>*{flex-shrink:0}
 .field-compact .bm-slot{min-width:0;overflow-wrap:anywhere}
 }
+
+.field-weapon{display:block;object-fit:contain;max-width:100%;filter:drop-shadow(0 2px 3px #0005)}
+#field-personal{margin:1rem 0;padding:.8rem;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:12px}
+#field-personal summary{font-weight:600;cursor:pointer}
+#field-personal :is(input,select,button){box-sizing:border-box;max-width:100%;font:inherit;background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;padding:.6rem;margin:4px 3px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:9px}
+#field-personal option{color:CanvasText;background:Canvas}
+#field-personal input{width:7rem}
+#field-personal button{cursor:pointer}
+#field-personal button:disabled{opacity:.55;cursor:default}
+#field-personal li:first-child{font-weight:700}

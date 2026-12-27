@@ -44,6 +44,13 @@
    addEventListener('hashchange',()=>{if(library()){compact(false);$('#run-library').scrollIntoView()}});
    const slots=$('.bm-slots'),find=document.createElement('div');
    find.className='field-find';slots.after(find);
+   const icons={'Eagle Bearer':'eagle-bearer','Bluescreen':'bluescreen'};
+   for(const strong of document.querySelectorAll('.bm-preset strong')){
+     const key=Object.keys(icons).find(k=>strong.textContent.startsWith(k));
+     if(!key)continue;
+     const img=new Image(66,30);img.className='field-weapon';img.alt='';img.src='/assets/img/exotics/'+icons[key]+'.png';
+     strong.before(img);
+   }
    const load=()=>Array.from(slots.querySelectorAll('.bm-slot'),s=>[s.querySelector('.bm-slot-label')?.textContent||s.dataset.slot,s.querySelector('.bm-slot-name')?.textContent||'Empty']);
    $('#field-share').onclick=()=>card('My loadout',load(),'raigulus.github.io/division-2/build-maker/');
    let farm=[];
@@ -62,7 +69,12 @@
     }
     if(load().some(([,v])=>v.includes('Exodus')))targets.add('Gloves');
     find.replaceChildren();
-    if(targets.size) find.append('Find gear categories (specific drops aren’t guaranteed) · ');
+    find.append('Find gear & fill empty slots · Specific drops aren’t guaranteed. ');
+    for(const [slot,v] of load()){
+     if(v!=='Empty')continue;
+     const type={mask:'Mask',chest:'Body Armor',backpack:'Backpack',gloves:'Gloves',holster:'Holster',knees:'Kneepad',kneepads:'Kneepad'}[norm(slot||'')];
+     if(type)targets.add(type);
+    }
     for(const t of targets){
      const hits=farm.filter(m=>norm(m.loot)===norm(t));
      link(find,t+(hits.length?' · '+hits.map(m=>m.mission).join(', '):''),'/division-2/loot/?target='+encodeURIComponent(t)+'#rotation-history');
@@ -93,6 +105,57 @@
   reset.textContent='Reset in '+Math.floor(left/3600)+'h '+Math.floor(left%3600/60)+'m';
  }
  if(reset){clock();setInterval(clock,30000)}
+ function farmLog(live){
+   const old=$('#field-personal');
+   if(old?.dataset.day===live.date)return;
+   old?.remove();
+   const box=document.createElement('details');box.id='field-personal';box.dataset.day=live.date;
+   const add=(tag,text)=>{
+    const el=document.createElement(tag);el.textContent=text;box.append(el);return el;
+   };
+   add('summary','Which mission can I farm fastest?');
+   add('p','Log your own Tier 4 clears. Only today’s missions with a recorded time are ranked. Times stay in this browser. Compare runs with similar group sizes.');
+   const sel=add('select','');sel.setAttribute('aria-label','Mission to time');
+   for(const {mission,loot} of live.missions)sel.add(new Option(mission+' · '+loot,mission));
+   const input=add('input','');input.type='text';input.placeholder='mm:ss';input.maxLength=6;input.setAttribute('aria-label','Clear time in minutes and seconds');
+   const save=add('button','Save time'),undo=add('button','Undo last for mission');
+   save.type=undo.type='button';
+   const msg=add('p','');msg.setAttribute('role','status');
+   const list=add('ol','');
+   const storage='rg.t4clears.v1';
+   function display(action){
+     if(live.date!==date()){msg.textContent='The rotation changed. Refresh to log a time.';return}
+     try{
+       const data=JSON.parse(localStorage.getItem(storage)||'{}');
+       if(action){
+         const times=data[sel.value]||[];
+         if(action==='save'){
+           const parts=/^([0-9]{1,3}):([0-5][0-9])$/.exec(input.value.trim());
+           if(!parts||!(+parts[1]||+parts[2])){msg.textContent='Enter a time such as 13:50.';return}
+           times.push(60*Number(parts[1])+Number(parts[2]));
+         }else times.pop();
+         data[sel.value]=times.slice(-25);
+         localStorage.setItem(storage,JSON.stringify(data));input.value='';
+       }
+       const ranked=[];
+       for(const {mission,loot} of live.missions){
+         const arr=[...(data[mission]||[])].sort((a,b)=>a-b);
+         if(arr.length){
+           const i=Math.floor(arr.length/2);
+           ranked.push({mission,loot,n:arr.length,t:Math.round(arr.length%2?arr[i]:(arr[i]+arr[i-1])/2)});
+         }
+       }
+       undo.disabled=!data[sel.value]?.length;
+       list.replaceChildren();
+       msg.textContent=ranked.length?'Fastest median first · last 25 clears per mission':'No times yet for today’s missions.';
+       for(const r of ranked.sort((a,b)=>a.t-b.t)){
+         const el=document.createElement('li');el.textContent=Math.floor(r.t/60)+':'+String(r.t%60).padStart(2,'0')+' · '+r.mission+' · '+r.loot+' ('+r.n+')';list.append(el);
+       }
+     }catch{msg.textContent='Local history is unavailable.'}
+   }
+   save.onclick=()=>display('save');undo.onclick=()=>display('undo');sel.onchange=()=>display();
+   history.after(box);display();
+ }
  async function refresh(){
    if(field){field.textContent='Today’s targets';field.href='/division-2/loot/'}
    if(history)history.querySelector('div')?.remove();
@@ -110,6 +173,7 @@
     if(hits.length)field.href='/division-2/loot/?target='+encodeURIComponent(hits[0].loot)+'#rotation-history';
    }
    if(!history)return;
+   if(valid)farmLog(live);else $('#field-personal')?.remove();
    const {loot}=await get('rotation-history'),last=new Map(),panel=document.createElement('div');
    for(const d of Object.keys(loot).sort())if(d<date())for(const [,item] of loot[d])last.set(item,d);
    if(valid)for(const m of live.missions)last.set(m.loot,live.date);
