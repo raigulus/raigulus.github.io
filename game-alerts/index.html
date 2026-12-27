@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discord Game Alerts for Division 2, Diablo 4 &amp; PoE 2 | Raigulus</title>
+<link rel="canonical" href="https://raigulus.github.io/game-alerts/">
+<meta name="description" content="Get a private Discord message when your Division 2 loot rotates in, a Diablo 4 World Boss is due or PoE 2 Twitch Drops are announced. Learn how to test EDI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Get game reminders in your Discord inbox">
+<meta property="og:description" content="Choose Division 2 loot, Diablo 4 events or PoE 2 news. EDI sends you a private message. No bot installation needed.">
+<meta property="og:url" content="https://raigulus.github.io/game-alerts/">
+<meta property="og:image" content="https://raigulus.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/styles-critical.css"><link rel="stylesheet" href="/assets/styles-deferred.css">
+<script defer src="/assets/site.js"></script><script defer src="/assets/search.js"></script>
+
+<style>
+.guide{width:min(1080px,92%);margin:2rem auto 5rem;line-height:1.55}
+.guide h1,.guide h2{line-height:1.1;margin:.65em 0 .4em}
+.guide h1{font-size:clamp(2.1rem,5vw,4rem)}
+.guide h2{font-size:1.65rem}
+.guide a{text-decoration:underline;text-underline-offset:3px}
+.guide .cta{display:inline-block;background:#ff9948;color:#191919;padding:.75rem 1rem;border-radius:9px;text-decoration:none;font-weight:700}
+.intro-grid,.alert-games{display:grid;gap:1rem;margin:2rem 0;align-items:center;grid-template-columns:1.4fr 1fr}
+.alert-games{grid-template-columns:repeat(3,1fr);align-items:stretch}
+.alert-games article,.dm-preview{padding:1.2rem;border:1px solid var(--border2,#777);border-radius:16px;background:var(--surface)}
+.alert-games article{display:flex;flex-direction:column;align-items:flex-start}
+.alert-games .cta{margin-top:auto}
+.alert-games p{margin:0 0 1rem}
+.dm-preview{background:radial-gradient(ellipse at top right,#453123,transparent 70%),#191d25;color:#fff;box-shadow:0 12px 25px #0002}
+.dm-preview strong{color:#ffaf69;letter-spacing:.08em;font-size:.85rem}
+.guide li{margin:.6em 0}
+@media(max-width:820px){.intro-grid,.alert-games{grid-template-columns:1fr}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/field27.css?v=2"><script defer src="/assets/field27.js?v=2"></script></head><body>
+  <header class="site-header">
+    <a class="brand" href="/">Raigulus</a>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/division-2/" aria-controls="site-submenu-division-2" aria-expanded="false">Division 2</a>
+      <div class="submenu" id="site-submenu-division-2" hidden>
+        <a href="/division-2/">Division 2 Hub</a>
+        <a href="/division-2/missions/">Mission List</a>
+        <a href="/division-2/loot/">Daily Loot</a>
+        <a href="/division-2/reset/">Reset Times</a>
+        <a href="/division-2/build-maker/">Build Maker</a>
+        <a href="/division-2/builds/">Builds</a>
+        <a href="/division-2/patches/">Patch Notes</a>
+        <a href="/division-2/server-status/">Server Status</a>
+        <a href="/division-2/escalation/">Escalation</a>
+        <a href="/division-2/legendary/">Legendary Missions</a>
+        <a href="/division-2/manhunts/">Manhunts</a>
+        <a href="/division-2/patches/#bosses">Boss Guides</a>
+        <a href="/division-2/incursions-raids/">Incursions &amp; Raids</a>
+        <a href="/division-2/exotics/">Exotics</a>
+        <a href="/division-2/dark-zone-surge/">Dark Zone</a>
+        <a href="/division-2/pvp/">PvP</a>
+      </div>
+      <a href="/path-of-exile-2/" aria-controls="site-submenu-path-of-exile-2" aria-expanded="false">PoE 2</a>
+      <div class="submenu" id="site-submenu-path-of-exile-2" hidden>
+        <a href="/path-of-exile-2/">Path of Exile 2 Hub</a>
+        <a href="/path-of-exile-2/server-status/">Server Status</a>
+        <a href="/path-of-exile-2/league/">League Countdown</a>
+        <a href="/path-of-exile-2/patch-notes/">Patch Notes</a>
+        <a href="/path-of-exile-2/twitch-drops/">Twitch Drops</a>
+        <a href="/path-of-exile-2/bosses/">Boss Guides</a>
+        <a href="/path-of-exile-2/builds/">Builds</a>
+        <a href="/path-of-exile-2/currency/">Currency</a>
+        <a href="/path-of-exile-2/journey/">Playthrough</a>
+      </div>
+      <a href="/grand-theft-auto/">GTA III</a>
+      <a href="/diablo-4/" aria-controls="site-submenu-diablo-4" aria-expanded="false">Diablo 4</a>
+      <div class="submenu" id="site-submenu-diablo-4" hidden>
+        <a href="/diablo-4/">Diablo 4 Hub</a>
+        <a href="/diablo-4/world-boss-timer/">World Boss Timer</a>
+        <a href="/diablo-4/helltide-schedule/">Helltide Schedule</a>
+        <a href="/diablo-4/event-timer/">Event Timer</a>
+      </div>
+      <a href="/destiny-2/" aria-controls="site-submenu-destiny-2" aria-expanded="false">Destiny 2</a>
+      <div class="submenu" id="site-submenu-destiny-2" hidden>
+        <a href="/destiny-2/">Destiny 2 Hub</a>
+        <a href="/destiny-2/lost-sector-tracker/">Lost Sector Tracker</a>
+        <a href="/destiny-2/lost-sector-exotics/">Lost Sector Exotics</a>
+      </div>
+      <a href="/lore/" aria-controls="site-submenu-lore" aria-expanded="false">Lore</a>
+      <div class="submenu" id="site-submenu-lore" hidden>
+        <a href="/lore/">Lore Hub</a>
+        <a href="/lore/collectibles/">Collectibles</a>
+      </div>
+      <a href="/about/" aria-controls="site-submenu-about" aria-expanded="false">About</a>
+      <div class="submenu" id="site-submenu-about" hidden>
+        <a href="/about/">About Raigulus</a>
+        <a href="/discord/">Discord</a>
+        <a href="https://www.youtube.com/@raigulus">YouTube</a>
+      </div>
+    </nav>
+    <button type="button" class="header-search-btn" data-search-open aria-label="Search the Raigulus archive" aria-haspopup="dialog">
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="6"></circle><path d="M13.5 13.5 18 18"></path></svg>
+      <span class="header-search-btn-text">Search</span>
+    </button>
+  </header>
+
+
+<main class="guide">
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/discord/">Discord</a> / Game alerts</nav>
+<div class="intro-grid">
+<div><h1>Get game alerts in your Discord inbox</h1>
+<p>Waiting for backpacks to come back into rotation? Pick what you want to track and EDI, the Raigulus Discord bot, will send you a private message when it matches. You can close the site.</p>
+<a class="cta" href="#setup">Try a test message</a></div>
+<aside class="dm-preview"><strong>EDI &nbsp; / &nbsp; EXAMPLE DM</strong>
+<h2>Backpacks at DCD Headquarters</h2>
+<p>The Division 2 &middot; Escalation</p>
+<p>Backpacks are on your list. Run DCD Headquarters before the next reset at 08:00 UTC.</p>
+<small>Sample only &middot; Check today's rotation below.</small></aside>
+</div>
+<h2>What do you want to track?</h2>
+<div class="alert-games">
+<article><h2>The Division 2</h2>
+<p>Choose gear or missions. EDI groups matches into one DM per rotation and includes a walkthrough when available. Targeted loot improves your chances but never guarantees a drop.</p>
+<p><a href="/division-2/loot/">Today's loot</a> from <a href="https://prototrack.gg/target-loot/target-loot.php">ProtoTrack</a></p>
+<a class="cta" href="/notifications/#division">Choose loot</a></article>
+<article><h2>Diablo IV</h2>
+<p>Get a heads-up 15 minutes before a World Boss, or pick a different lead time. For hourly Helltides, a daily preview keeps your inbox quieter. Confirm estimated times on the in-game map.</p>
+<p><a href="/diablo-4/world-boss-timer/">World Boss timer</a> &middot; <a href="/diablo-4/helltide-schedule/">Helltide schedule</a></p>
+<a class="cta" href="/notifications/#d4">Choose events</a></article>
+<article><h2>Path of Exile 2</h2>
+<p>Only interested in Twitch Drops? Select that box alone. You can also track maintenance, patches and hotfixes. News arrives when detected. Advance reminders need a scheduled start or end.</p>
+<p><a href="/path-of-exile-2/server-status/">Check PoE 2 server status</a></p>
+<a class="cta" href="/notifications/#poe">Choose PoE 2 alerts</a></article>
+</div>
+<section id="setup"><h2>Try EDI before subscribing</h2>
+<ol>
+<li><a href="https://discord.gg/MdxVHkNsJ8">Join Raigulus</a> and allow direct messages from server members. You don't need your own server or a bot installation.</li>
+<li>In <a href="https://discord.com/channels/1170714894509805680/1555749558925926460">#general</a>, type <code>/my-alerts</code> in the message box, select EDI's command and press Enter. Only you can see the response.</li>
+<li>Choose <strong>Test DM</strong> and check your Discord inbox. This leaves your subscriptions unchanged.</li>
+</ol></section>
+<h2>Set your schedule</h2>
+<p>Open <a href="/notifications/">alert settings</a>, pick a game and choose your time zone. For Division 2, also select The Division 2 in the server's Channels &amp; Roles. Click <strong>Save with Discord</strong> and authorize. Repeat for each game you want.</p>
+<p>For Diablo IV and PoE 2, the daily preview covers the next occurrence of each selected event within 24 hours and recent news. EDI skips timed reminders during quiet hours. No matches means no message.</p>
+<h2>Missing a DM?</h2>
+<p>Check message requests, server DM permissions and whether EDI is blocked. Run <code>/my-alerts</code> again to check your selections. If the test arrives, check the time zone, quiet hours and whether a matching event is due.</p>
+<p>To unsubscribe from one game, choose <strong>Stop alerts</strong> on its settings card and confirm with Discord. Your other games stay active.</p>
+</main><div class="site-search-overlay" id="site-search-overlay" role="dialog" aria-modal="true" aria-label="Search the Raigulus archive" hidden>
+  <div class="site-search-panel">
+    <div class="site-search-head">
+      <input id="site-search-overlay-input" type="search" placeholder="Search guides, timers, lore, videos..." aria-label="Search query" autocomplete="off">
+      <button type="button" class="site-search-close" data-search-close aria-label="Close search">&times;</button>
+    </div>
+    <p class="meta" id="site-search-overlay-status"></p>
+    <div id="site-search-overlay-results" class="site-search-results"></div>
+    <p class="meta site-search-footnote">Press <kbd>/</kbd> to open, <kbd>Esc</kbd> to close.</p>
+  </div>
+</div></body></html>
