@@ -693,31 +693,10 @@
   "2026-12-27 04:05": "ooo",
   "2026-12-27 05:05": "ooo",
   "2026-12-27 06:05": "ooo",
-  "2026-12-27 07:05": "ooo"
+  "2026-12-27 07:05": "ooo",
+  "2026-12-27 08:05": "ooo"
  },
  "loot": {
-  "2026-09-28": [
-   [
-    "The Art Museum",
-    "Hana-U Corporation"
-   ],
-   [
-    "Manning National Zoo",
-    "Future Initiative"
-   ],
-   [
-    "Camp White Oak",
-    "Core Strength"
-   ],
-   [
-    "The Pentagon",
-    "Brazos de Arcabuz"
-   ],
-   [
-    "DARPA Research Labs",
-    "Pistol"
-   ]
-  ],
   "2026-09-29": [
    [
     "The Art Museum",
@@ -2674,6 +2653,28 @@
    [
     "Air & Space Museum",
     "Core Strength"
+   ]
+  ],
+  "2026-12-27": [
+   [
+    "Liberty Island",
+    "Wyvern Wear"
+   ],
+   [
+    "Potomac Event Center",
+    "Pistol"
+   ],
+   [
+    "American History Museum",
+    "Breaking Point"
+   ],
+   [
+    "Jefferson Plaza",
+    "Lengmo"
+   ],
+   [
+    "Air & Space Museum",
+    "Legatus S.p.A."
    ]
   ]
  }
