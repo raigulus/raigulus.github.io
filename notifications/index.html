@@ -40,7 +40,8 @@
 #alerts .games section,#alerts .games form{display:flex;flex-direction:column}
 #alerts .games form .actions{margin-top:auto;padding-top:16px}
 #alerts .games form{flex:1}
-#alerts .games form>small{margin-bottom:auto;padding-bottom:16px}
+#alerts .games form .topics{margin-bottom:auto}
+#alerts .games form .actions button{align-self:start}
 #alerts .timing{display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--border2)}
 #alerts .timing [hidden]{display:none}
 #alerts .timing input[type=time]{font:inherit;background:var(--bg);color:inherit;width:155px;height:44px;border:1px solid var(--border2);border-radius:8px;padding:6px}
@@ -57,7 +58,9 @@
     #alerts .games{grid-template-rows:auto auto auto auto auto auto;row-gap:0}
     #alerts .games section{display:grid;grid-row:span 6;grid-template-rows:subgrid}
     #alerts .games form{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0}
-    #alerts .games .timing{align-content:start}
+    #alerts .games .timing{grid-row:2;align-content:start}
+    #alerts .games form .actions{grid-row:3;align-self:end;margin-top:0}
+    #alerts .games form output{grid-row:4}
   }
 }
 @media(max-width:900px){#alerts .games,#alerts #division form{grid-template-columns:1fr}}
@@ -156,21 +159,21 @@
 <output aria-live="polite"></output></form></section>
 <p>For Diablo IV and PoE 2, select every alert you want to keep when saving. Stop alerts removes only the selected game.</p>
 <div class="games">
-<section id="d4"><h2>Diablo IV</h2><p>Pick <strong>World Boss</strong> or another alert. Check your time zone, then click <strong>Save with Discord</strong> and authorize EDI.</p><form data-game="d4" method="post" action="https://raigulus-loot.barzhooo.workers.dev/start"><input type="hidden" name="action" value="save"><input type="hidden" name="targets"><label class="pick"><input type="checkbox" value="boss">World Boss</label><label class="pick"><input type="checkbox" value="hell">Helltide rotation</label><small>Based on the <a href="/diablo-4/world-boss-timer/">210-minute boss cycle</a> and <a href="/diablo-4/helltide-schedule/">hourly Helltide rotation</a>. Check estimates on the in-game map. Helltide can send 24 alerts a day.</small>
-<label>Reminder time zone<select class="zone"></select></label><span class="clock"></span><label>Delivery<select class="mode"><option value="now">Per event</option><option value="daily">Daily at 09:00</option></select></label>
+<section id="d4"><h2>Diablo IV</h2><p>Pick <strong>World Boss</strong> or another alert. Check your time zone, then click <strong>Save with Discord</strong> and authorize EDI.</p><form data-game="d4" method="post" action="https://raigulus-loot.barzhooo.workers.dev/start"><input type="hidden" name="action" value="save"><input type="hidden" name="targets"><div class="topics"><label class="pick"><input type="checkbox" value="boss">World Boss</label><label class="pick"><input type="checkbox" value="hell">Helltide rotation</label><small>Based on the <a href="/diablo-4/world-boss-timer/">210-minute boss cycle</a> and <a href="/diablo-4/helltide-schedule/">hourly Helltide rotation</a>. Check estimates on the in-game map. Helltide can send 24 alerts a day.</small></div>
+<div class="timing"><label>Reminder time zone<select class="zone"></select></label><span class="clock"></span><label>Delivery<select class="mode"><option value="now">Per event</option><option value="daily">Daily at…</option></select></label>
 <label>Remind me<select class="lead"><option value="0">At event time</option><option value="5">5 min before</option><option value="10">10 min before</option><option value="15" selected>15 min before</option><option value="30">30 min before</option></select></label>
-<label>Quiet hours<select class="quiet"><option value="none">Off</option><option value="22-8">22:00 – 08:00</option><option value="0-8">00:00 – 08:00</option></select></label>
+</div>
 <div class="actions"><button disabled class="cta">Save with Discord</button><button disabled value="off">Stop alerts</button></div>
-<output aria-live="polite"></output></form></section><section id="poe"><h2>Path of Exile 2</h2><p>Pick <strong>Twitch Drops</strong> or another alert. Check your time zone, then click <strong>Save with Discord</strong> and authorize EDI.</p><form data-game="poe" method="post" action="https://raigulus-loot.barzhooo.workers.dev/start"><input type="hidden" name="action" value="save"><input type="hidden" name="targets"><label class="pick"><input type="checkbox" value="patch">Patches &amp; hotfixes</label><label class="pick"><input type="checkbox" value="maintenance">Maintenance</label><label class="pick"><input type="checkbox" value="drops">Twitch Drops</label><small>From GGG, Steam and our <a href="/path-of-exile-2/server-status/">calendar</a>. News arrives after detection. Advance reminders apply to scheduled starts and ends only.</small>
-<label>Reminder time zone<select class="zone"></select></label><span class="clock"></span><label>Delivery<select class="mode"><option value="now">Per event</option><option value="daily">Daily at 09:00</option></select></label>
+<output aria-live="polite"></output></form></section><section id="poe"><h2>Path of Exile 2</h2><p>Pick <strong>Twitch Drops</strong> or another alert. Check your time zone, then click <strong>Save with Discord</strong> and authorize EDI.</p><form data-game="poe" method="post" action="https://raigulus-loot.barzhooo.workers.dev/start"><input type="hidden" name="action" value="save"><input type="hidden" name="targets"><div class="topics"><label class="pick"><input type="checkbox" value="patch">Patches &amp; hotfixes</label><label class="pick"><input type="checkbox" value="maintenance">Maintenance</label><label class="pick"><input type="checkbox" value="drops">Twitch Drops</label><small>From GGG, Steam and our <a href="/path-of-exile-2/server-status/">calendar</a>. News arrives after detection. Advance reminders apply to scheduled starts and ends only.</small></div>
+<div class="timing"><label>Reminder time zone<select class="zone"></select></label><span class="clock"></span><label>Delivery<select class="mode"><option value="now">Per event</option><option value="daily">Daily at…</option></select></label>
 <label>Remind me<select class="lead"><option value="0">At event time</option><option value="5">5 min before</option><option value="10">10 min before</option><option value="15" selected>15 min before</option><option value="30">30 min before</option></select></label>
-<label>Quiet hours<select class="quiet"><option value="none">Off</option><option value="22-8">22:00 – 08:00</option><option value="0-8">00:00 – 08:00</option></select></label>
+</div>
 <div class="actions"><button disabled class="cta">Save with Discord</button><button disabled value="off">Stop alerts</button></div>
 <output aria-live="polite"></output></form></section></div>
 <noscript>Enable JavaScript for game reminders.</noscript>
 <small>Daily previews cover the next 24 hours and recent news. Quiet hours can run overnight. Timed events during quiet hours are skipped. No matches, no message.</small>
 <small>EDI stores your Discord ID, preferences and recent delivery IDs to avoid duplicates. Stop alerts to remove those records for the selected game. Blocked DMs can disable reminders.</small>
-<script src="/notifications/settings.js?v=28"></script>
+<script src="/notifications/settings.js?v=29"></script>
 </main><div class="site-search-overlay" id="site-search-overlay" role="dialog" aria-modal="true" aria-label="Search the Raigulus archive" hidden>
   <div class="site-search-panel">
     <div class="site-search-head">

@@ -40,18 +40,7 @@ for (const form of document.querySelectorAll('#alerts form[data-game]')) {
   } catch {}
   const mode = form.querySelector('.mode');
   const lead = form.querySelector('.lead');
-  let timing = form.querySelector('.timing');
-  if (!timing) {
-    timing=document.createElement('div');
-    const options=document.createElement('div');
-    options.className='topics';
-    options.append(...form.querySelectorAll('.pick,small'));
-    form.prepend(options);
-    timing.className='timing';
-    form.querySelector('.actions').before(timing);
-    timing.append(zone.parentElement,clock,mode.parentElement,lead.parentElement);
-    form.querySelector('.quiet').parentElement.remove();
-  }
+  const timing = form.querySelector('.timing');
   timing.insertAdjacentHTML('beforeend',`
     <label>Daily time<input type="time" class="daily" value="09:00"></label>
     <label>Quiet hours<select class="quiet"><option value="none">Off</option><option value="custom">Custom</option></select></label>
