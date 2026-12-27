@@ -259,6 +259,7 @@
     add.onclick=()=>save([...savedItems,input.value.trim().slice(0,80)]);
     function search() {
       output.replaceChildren();
+      try { localStorage.setItem('rg.watch.resolved',JSON.stringify({original:savedItems,keys:savedItems.map(v=>resolve(v,false).query)})); } catch {}
       const start=day(Date.parse(today)-(+period.value-1)*24*hour);
       sample=rows.filter(r=>r.d>=start&&(r.d<today||current));
       const days=a=>new Set(a.map(r=>r.d)).size;

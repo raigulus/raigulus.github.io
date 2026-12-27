@@ -2,6 +2,7 @@
   const get = id => document.getElementById('rg-'+id);
   const filter=get('filter'), sheet=get('sheet'), result=get('result');
   const tags = {
+    'Eagle Bearer + Exodus':['No Prototype'],
     'Bluescreen':['Solo'], 'Whiplash':['Solo'],
     'Negotiator’s Dilemma':['Group','No Prototype'],
     'Bluescreen support':['Group','No Prototype'],
@@ -103,6 +104,7 @@
     function row(name,values){
       const tr=make(table,'tr','');
       make(tr,'th',name).scope='row';
+      if(values[0]!==values[1])tr.className='field-change';
       for(const value of values) make(tr,'td',value);
     }
     row('Run',pair.map(e=>e.saved?'My library':e.card.querySelector('small').textContent));

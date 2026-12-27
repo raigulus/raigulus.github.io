@@ -48,6 +48,10 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       
+      - name: Check live HTTPS and sitemap responses
+        continue-on-error: true
+        run: python scripts/edge_probe.py
+
       - name: Install dependencies
         run: |
           pip install --upgrade pip
