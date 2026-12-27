@@ -7,6 +7,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from html.parser import HTMLParser
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -159,27 +160,57 @@ def sync_video_section(content: str) -> tuple[str, int]:
     return content[:start] + block + content[end:].lstrip("\n"), len(wanted)
 
 
-def pages_missing_icons() -> list[str]:
-    """Published pages whose <head> lost the icon links.
+ICON_LINKS = {
+    "icon": '<link rel="icon" href="/favicon.ico" sizes="any">',
+    "apple-touch-icon": '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+}
+HEAD_RE = re.compile(r"<head\b[^>]*>(.*?)</head\s*>", re.IGNORECASE | re.DOTALL)
 
-    Guards the three page generators: if a template change drops the links,
-    this reports every page that regressed instead of letting it ship.
-    """
-    missing = []
-    for page in sorted(ROOT.rglob("*.html")):
-        if any(
-            part in {"_note_backups", ".git", ".omo", "node_modules", "seo-reports"}
-            for part in page.relative_to(ROOT).parts
-        ):
-            continue
-        content = page.read_text(encoding="utf-8")
-        if '/assets/styles-critical.css' not in content and '/assets/styles.css' not in content:
-            continue
-        if 'content="noindex"' in content:
-            continue
-        if 'rel="icon"' not in content or 'rel="apple-touch-icon"' not in content:
-            missing.append(page.relative_to(ROOT).as_posix())
-    return missing
+
+class HeadIcons(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.rels: set[str] = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "link":
+            return
+        values = dict(attrs)
+        if (values.get("href") or "").strip():
+            self.rels.update((values.get("rel") or "").lower().split())
+
+
+def missing_icon_links(content: str) -> list[str]:
+    """Only branded pages need the common site icons; retain redirect exclusions."""
+    if '/assets/styles-critical.css' not in content and '/assets/styles.css' not in content:
+        return []
+    if 'content="noindex"' in content:
+        return []
+    head = HEAD_RE.search(content)
+    parser = HeadIcons()
+    if head:
+        parser.feed(head.group(1))
+    return [rel for rel in ICON_LINKS if rel not in parser.rels]
+
+
+def sync_icons(content: str) -> tuple[str, int]:
+    """Fill missing icons without changing existing icon links or page metadata."""
+    missing = missing_icon_links(content)
+    head = HEAD_RE.search(content)
+    if not missing or not head:
+        return content, 0
+    addition = "\n" + "\n".join(ICON_LINKS[rel] for rel in missing) + "\n"
+    return content[:head.end(1)] + addition + content[head.end(1):], len(missing)
+
+
+def pages_missing_icons() -> list[str]:
+    """Guard against unresolved icon regressions, including malformed heads."""
+    return [
+        page.relative_to(ROOT).as_posix()
+        for page in sorted(ROOT.rglob("*.html"))
+        if not {"_note_backups", ".git", ".omo", "node_modules", "seo-reports"}.intersection(page.relative_to(ROOT).parts)
+        and missing_icon_links(page.read_text(encoding="utf-8"))
+    ]
 
 
 def main() -> int:
@@ -194,14 +225,17 @@ def main() -> int:
     titles = video_titles()
     stale_files = []
     item_changes = 0
+    icon_changes = 0
     for path in sorted(ROOT.rglob("*.html")):
         if {"seo-reports", "_note_backups", ".git", ".omo", "node_modules"}.intersection(path.relative_to(ROOT).parts):
             continue
         content, changes = sync_html(path, titles)
-        if not changes:
+        content, icons = sync_icons(content)
+        if not changes and not icons:
             continue
         stale_files.append(path.relative_to(ROOT).as_posix())
         item_changes += changes
+        icon_changes += icons
         if not args.check:
             path.write_text(content, encoding="utf-8")
 
@@ -226,7 +260,8 @@ def main() -> int:
         print("Stale site metadata: " + ", ".join(stale_files))
         print(
             f"Required updates: {item_changes} ItemList name(s), "
-            f"{social_changes} SameAs link(s), {video_changes} video guide line(s)"
+            f"{social_changes} SameAs link(s), {video_changes} video guide line(s), "
+            f"{icon_changes} icon link(s)"
         )
         return 1
 
@@ -240,7 +275,7 @@ def main() -> int:
     print(
         f"{action} site metadata: {item_changes} ItemList name update(s), "
         f"{social_changes} SameAs update(s), {video_changes} video guide line(s), "
-        f"icon links present on every page"
+        f"{icon_changes} icon link update(s); icon links present on every page"
     )
     return 0
 
