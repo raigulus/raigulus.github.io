@@ -9,6 +9,8 @@ on:
       - ".gitattributes"
       - ".editorconfig"
       - "scripts/test_sitemaps.py"
+      - "scripts/test_sync_site_metadata.py"
+      - "scripts/sync_site_metadata.py"
       - ".github/workflows/validate-lore.yml"
   pull_request:
     paths:
@@ -36,6 +38,7 @@ on:
       - "scripts/url-inventory.xml"
       - "scripts/build_sitemap_all.py"
       - "scripts/test_sitemaps.py"
+      - "scripts/test_sync_site_metadata.py"
       - "sitemap-*.xml"
       - "sitemap.txt"
   workflow_dispatch:
@@ -59,7 +62,7 @@ jobs:
         run: python3 scripts/validate_lore.py --strict-site-inventory
 
       - name: Run lore guardrail tests
-        run: python3 -m unittest scripts/test_validate_lore.py scripts/test_sitemaps.py
+        run: python3 -m unittest scripts/test_validate_lore.py scripts/test_sitemaps.py scripts/test_sync_site_metadata.py
 
       - name: Rebuild lore pages
         run: |
