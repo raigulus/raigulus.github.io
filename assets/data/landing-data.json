@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-27T15:05:19Z",
+  "generated_at": "2026-12-27T15:36:51Z",
   "stats": {
-    "total_guides": 578,
+    "total_guides": 579,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "The Division 2",
+      "url": "https://raigulus.github.io/division-2/videos/the-division-2-eagle-bearer-exodus-no-proto-negoti/",
+      "youtube_url": "https://www.youtube.com/watch?v=XBlqievcyCU",
+      "thumbnail": "/assets/img/yt/XBlqievcyCU-hqdefault.jpg",
+      "published_date": "2026-12-27",
+      "cluster": "escalation run",
+      "summary": "I took Eagle Bearer and Exodus into American History Museum with four pieces of Negotiator’s Dilemma and no prototype gear. Pause at 0:07 for the setup."
+    },
     {
       "title": "GTA 3 Bomb Da Base: Act II Walkthrough | 4K60 No Commentary",
       "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-bomb-da-base-act-ii-walkthrough-4k60-no-comm/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-22",
       "cluster": "Grand Theft Auto",
       "summary": "GTA 3 Bomb Da Base: Act I mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
-    },
-    {
-      "title": "GTA 3 Cutting the Grass Walkthrough | 4K60 No Commentary",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-cutting-the-grass-walkthrough-4k60-no-commen/",
-      "youtube_url": "https://www.youtube.com/watch?v=FsZBp_fi3ac",
-      "thumbnail": "/assets/img/yt/FsZBp_fi3ac-hqdefault.jpg",
-      "published_date": "2026-12-21",
-      "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 Cutting the Grass mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
     }
   ],
   "loot": {
