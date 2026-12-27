@@ -8,6 +8,6 @@
   "message": "Servers appear operational based on the checked official source.",
   "source_label": "Official Ubisoft service status",
   "source_url": "https://ubistatic-a.akamaihd.net/0115/tctd2/status.html",
-  "fetched_at": "2026-12-26T18:05:21.920291+00:00",
-  "last_checked": "2026-12-26 18:05 UTC"
+  "fetched_at": "2026-12-27T01:05:27.079318+00:00",
+  "last_checked": "2026-12-27 01:05 UTC"
 }
