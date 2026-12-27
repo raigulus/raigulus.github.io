@@ -35,6 +35,32 @@
 #alerts .zone{width:100%}
 #alerts .clock{display:block;font-weight:600;margin:6px 0 12px}
 #alerts summary{cursor:pointer;font-weight:700;padding:12px 0}
+#alerts .start p:first-of-type{font-size:clamp(18px,2vw,22px);line-height:1.45}
+#alerts .start a:not(.actions a){font-weight:bold;text-decoration:underline;color:inherit}
+#alerts .games section,#alerts .games form{display:flex;flex-direction:column}
+#alerts .games form .actions{margin-top:auto;padding-top:16px}
+#alerts .games form{flex:1}
+#alerts .games form>small{margin-bottom:auto;padding-bottom:16px}
+#alerts .timing{display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--border2)}
+#alerts .timing [hidden]{display:none}
+#alerts .timing input[type=time]{font:inherit;background:var(--bg);color:inherit;width:155px;height:44px;border:1px solid var(--border2);border-radius:8px;padding:6px}
+#alerts .timing select:not(.zone){width:155px}
+#alerts form output{display:block;min-height:26px}
+#alerts #division form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#alerts #division .actions,#alerts #division output{grid-column:1/-1;margin:0}
+#alerts #division details{min-width:0}
+#alerts .targets{max-height:240px;overflow:auto}
+#alerts .targets label{flex-wrap:nowrap}
+#alerts .targets input{flex-shrink:0}
+@media(min-width:901px){
+  @supports(grid-template-rows:subgrid){
+    #alerts .games{grid-template-rows:auto auto auto auto auto auto;row-gap:0}
+    #alerts .games section{display:grid;grid-row:span 6;grid-template-rows:subgrid}
+    #alerts .games form{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0}
+    #alerts .games .timing{align-content:start}
+  }
+}
+@media(max-width:900px){#alerts .games,#alerts #division form{grid-template-columns:1fr}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -114,10 +140,21 @@
 <p style="margin:16px 0 0"><strong>Try it now</strong> · Open <a href="https://discord.com/channels/1170714894509805680/1529329596376416419">Discord</a>, type <code>/my-alerts</code> and choose <strong>Test DM</strong>. This checks delivery without changing your alerts.</p></div>
 <details id="field-history-help"><summary>Already connected? View alerts or test a DM</summary>
 <p>In <a href="https://discord.com/channels/1170714894509805680/1529329596376416419">Discord</a>, type <code>/my-alerts</code>. Only you can see the response. Pick Test DM to check delivery without changing your subscriptions.</p>
-<p>For Division 2, set quiet hours and a time zone such as America/New_York. Toggle weekly loot to receive a Monday recap of matching targets after 09:00 in your selected time zone (UTC by default). Use the same button to stop it. Diablo IV and PoE 2 have separate settings below.</p></details>
-<section id="division"><h2>The Division 2</h2><p>Pick your gear on Loot Today. EDI sends one message on matching days with missions and video links. Choose The Division 2 in Channels &amp; Roles first.</p>
-<a class="cta" href="/division-2/loot/#edi-alerts">Manage targeted loot →</a></section>
-<p>Each form starts blank. Select all alerts you want to keep for that game. To unsubscribe, choose Stop alerts and confirm with Discord.</p>
+<p>Use the forms below to change delivery times. For Division 2, you can also toggle the Monday recap in Discord.</p></details>
+<section id="division"><h2>The Division 2</h2>
+<form data-game="division" method="post" action="https://raigulus-loot.barzhooo.workers.dev/start">
+<input type="hidden" name="action" value="save"><input type="hidden" name="targets">
+<div><p>Choose The Division 2 in Discord’s Channels &amp; Roles. EDI sends one DM per matching rotation with missions and video links.</p>
+<details><summary>Choose loot or missions</summary><div class="targets">Loading targets…</div></details>
+<small class="count">Already subscribed? Leave targets blank to keep your list. Selecting targets replaces it.</small>
+<label>Monday recap<select class="weekly"><option value="keep">Keep setting</option><option value="1">On (after 09:00)</option><option value="0">Off</option></select></label>
+<a href="/division-2/loot/#edi-alerts">View today’s loot →</a></div>
+<div class="timing"><label>Reminder time zone<select class="zone"></select></label><span class="clock"></span>
+<label>Delivery<select class="mode"><option value="now">After reset</option><option value="daily">Daily at…</option></select></label>
+<small>Loot resets at 08:00 UTC. At your chosen time, EDI checks the current rotation.</small></div>
+<div class="actions"><button disabled class="cta">Save with Discord</button><button disabled value="off">Stop alerts</button></div>
+<output aria-live="polite"></output></form></section>
+<p>For Diablo IV and PoE 2, select every alert you want to keep when saving. Stop alerts removes only the selected game.</p>
 <div class="games">
 <section id="d4"><h2>Diablo IV</h2><p>Pick <strong>World Boss</strong> or another alert. Check your time zone, then click <strong>Save with Discord</strong> and authorize EDI.</p><form data-game="d4" method="post" action="https://raigulus-loot.barzhooo.workers.dev/start"><input type="hidden" name="action" value="save"><input type="hidden" name="targets"><label class="pick"><input type="checkbox" value="boss">World Boss</label><label class="pick"><input type="checkbox" value="hell">Helltide rotation</label><small>Based on the <a href="/diablo-4/world-boss-timer/">210-minute boss cycle</a> and <a href="/diablo-4/helltide-schedule/">hourly Helltide rotation</a>. Check estimates on the in-game map. Helltide can send 24 alerts a day.</small>
 <label>Reminder time zone<select class="zone"></select></label><span class="clock"></span><label>Delivery<select class="mode"><option value="now">Per event</option><option value="daily">Daily at 09:00</option></select></label>
@@ -131,9 +168,9 @@
 <div class="actions"><button disabled class="cta">Save with Discord</button><button disabled value="off">Stop alerts</button></div>
 <output aria-live="polite"></output></form></section></div>
 <noscript>Enable JavaScript for game reminders.</noscript>
-<small>Daily previews include the next occurrence of each event within 24 hours and recent news. Quiet hours skip timed reminders. No message if nothing matches.</small>
+<small>Daily previews cover the next 24 hours and recent news. Quiet hours can run overnight. Timed events during quiet hours are skipped. No matches, no message.</small>
 <small>EDI stores your Discord ID, preferences and recent delivery IDs to avoid duplicates. Stop alerts to remove those records for the selected game. Blocked DMs can disable reminders.</small>
-<script src="/notifications/settings.js?v=27"></script>
+<script src="/notifications/settings.js?v=28"></script>
 </main><div class="site-search-overlay" id="site-search-overlay" role="dialog" aria-modal="true" aria-label="Search the Raigulus archive" hidden>
   <div class="site-search-panel">
     <div class="site-search-head">
