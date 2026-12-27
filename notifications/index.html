@@ -1,8 +1,12 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Private Discord DMs for Game Alerts | Raigulus</title>
-<meta name="description" content="EDI, the Raigulus Discord bot, sends you private messages about PoE 2 updates, Diablo 4 events and Division 2 loot. No bot installation needed.">
+<title>Discord Alerts for PoE 2, Diablo 4 and The Division 2 | Raigulus</title>
+<meta name="description" content="Choose what to track and when to get a Discord DM from EDI. Get PoE 2 Twitch Drops news, Diablo 4 boss reminders or Division 2 loot matches.">
+<meta property="og:title" content="Get a Discord DM when your loot, boss or Twitch Drop is up">
+<meta property="og:description" content="Pick PoE 2, Diablo 4 or The Division 2. The Raigulus bot sends private alerts on your schedule. No bot to install.">
+<meta property="og:url" content="https://raigulus.github.io/notifications/">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://raigulus.github.io/notifications/">
 <meta name="robots" content="noindex,follow">
 <script src="/assets/theme.js"></script>
@@ -28,8 +32,13 @@
 #alerts .start{padding:clamp(16px,3vw,28px);border-radius:16px;background:linear-gradient(120deg,#ff903320,transparent 85%),var(--surface);border:1px solid #fa873c88;margin-bottom:18px}
 #alerts .start h1{line-height:1.08}
 #alerts .start p{font-size:1.06rem;max-width:68ch}
-#alerts .start .actions a{display:inline-flex;align-items:center;border-radius:9px;padding:10px 15px;font-weight:700;text-decoration:none;background:#ff973f;color:#191919;min-height:44px}
-#alerts .start .actions a:hover{background:#ffb874}
+#alerts .start .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
+#alerts .start .actions a{display:flex;flex-direction:column;align-items:flex-start;gap:9px;border-radius:12px;padding:16px;text-decoration:none;background:var(--bg);color:inherit;border:1px solid var(--border2)}
+#alerts .start .actions a:is(:hover,:focus-visible){border-color:#ff973f}
+#alerts .start .actions strong{font-size:1.15rem}
+#alerts .start .actions span{line-height:1.45}
+#alerts .start .actions b{margin-top:auto;padding:7px 11px;border-radius:7px;background:#ff973f;color:#181818}
+@media(max-width:760px){#alerts .start .actions{grid-template-columns:1fr}#alerts .start .actions a{padding:12px;gap:5px}}
 #alerts section{scroll-margin-top:110px}
 #alerts section:target{outline:2px solid #ff9033;outline-offset:3px}
 #alerts .zone{width:100%}
@@ -137,10 +146,15 @@
 
 <main id="alerts">
 <strong>RAIGULUS / EDI</strong>
-<div class="start"><h1>Get game alerts by DM</h1><p><strong>EDI is the Raigulus Discord bot.</strong> It sends you a private message when something you choose happens, like a new PoE 2 Twitch Drop. You don’t need your own server or a bot installation.</p>
-<p><strong>First time?</strong> <a href="https://discord.gg/MdxVHkNsJ8">Join Raigulus</a> and allow direct messages from server members. Pick a game to get started.</p>
-<nav class="actions" aria-label="Choose a game"><a href="#poe">Path of Exile 2 ↓</a><a href="#d4">Diablo IV ↓</a><a href="#division">The Division 2 ↓</a></nav>
-<p style="margin:16px 0 0"><strong>Try a test message</strong> · Open <a href="https://discord.com/channels/1170714894509805680/1555749558925926460">#general in the Raigulus Discord server</a>. In the channel’s message box, type <code>/my-alerts</code>, select EDI’s command and press Enter. Choose <strong>Test DM</strong> in the private reply.</p></div>
+<div class="start"><h1>What should we remind you about?</h1>
+<p>Skip the daily checks. <strong>EDI, our Discord bot, sends you a private message</strong> when something you follow comes up. You choose the time. No bot to install.</p>
+<nav class="actions" aria-label="Choose a game to set up alerts">
+<a href="#poe"><strong>Path of Exile 2</strong><span>“Tell me when Twitch Drops start so I don’t miss the rewards.”</span><b>Choose PoE 2 alerts ↓</b></a>
+<a href="#d4"><strong>Diablo IV</strong><span>“Give me 15 minutes to get ready for the next World Boss.”</span><b>Choose Diablo IV alerts ↓</b></a>
+<a href="#division"><strong>The Division 2</strong><span>“When backpacks are targeted loot, tell me which mission to run.”</span><b>Choose loot alerts ↓</b></a>
+</nav>
+<p><strong>How to start</strong> · <a href="https://discord.gg/MdxVHkNsJ8">Join Raigulus on Discord</a> and allow direct messages from server members. Pick a game, choose your alerts and select <strong>Save with Discord</strong>. Nothing is enabled until you confirm.</p>
+<p><strong>Just testing?</strong> Type <code>/my-alerts</code> in <a href="https://discord.com/channels/1170714894509805680/1555749558925926460">#general on Raigulus</a>, select EDI’s command and press Enter. Choose <strong>Test DM</strong> to try it without subscribing.</p></div>
 <details id="field-history-help"><summary>Already connected? View alerts or test a DM</summary>
 <ol>
 <li>In the Raigulus Discord server, open <a href="https://discord.com/channels/1170714894509805680/1555749558925926460">#general</a> or another text channel where you can use app commands.</li>
