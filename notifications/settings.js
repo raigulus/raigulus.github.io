@@ -2,7 +2,7 @@
 const eventZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 const zones = new Set([eventZone, 'UTC', ...(Intl.supportedValuesOf?.('timeZone') || [
   'America/Los_Angeles','America/New_York','America/Sao_Paulo','Europe/London',
-  'Europe/Berlin','Europe/Istanbul','Asia/Kolkata','Asia/Tokyo','Australia/Sydney'
+  'Europe/Berlin','Asia/Kolkata','Asia/Tokyo','Australia/Sydney'
 ])]);
 for (const form of document.querySelectorAll('#alerts form[data-game]')) {
   const zone = form.querySelector('.zone');
