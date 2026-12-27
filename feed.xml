@@ -6,7 +6,15 @@
     <atom:link href="https://raigulus.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <description>The latest Raigulus Division 2 walkthroughs, Incursion and raid clears, PvP clips, build tests, manhunts, boss guides, and gameplay.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>The Division 2</title>
+      <link>https://raigulus.github.io/division-2/videos/the-division-2-eagle-bearer-exodus-no-proto-negoti/</link>
+      <guid isPermaLink="true">https://raigulus.github.io/division-2/videos/the-division-2-eagle-bearer-exodus-no-proto-negoti/</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>I took Eagle Bearer and Exodus into American History Museum with four pieces of Negotiator’s Dilemma and no prototype gear. Pause at 0:07 for the setup.</description>
+      <category>escalation run</category>
+    </item>
     <item>
       <title>Division 2 Negotiator’s Dilemma Build | Tier 4, 0 Prototypes</title>
       <link>https://raigulus.github.io/division-2/videos/division-2-negotiator-s-dilemma-build-tier-4-escal/</link>
