@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T20:10:14Z",
+  "generated_at": "2026-12-28T21:05:21Z",
   "stats": {
-    "total_guides": 579,
+    "total_guides": 580,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "GTA 3 PC Gameplay Part 4",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-pc-gameplay-part-4-bomb-da-base-portland-mis/",
+      "youtube_url": "https://www.youtube.com/watch?v=X3gEFpJlqV8",
+      "thumbnail": "/assets/img/yt/X3gEFpJlqV8-hqdefault.jpg",
+      "published_date": "2026-12-28",
+      "cluster": "Grand Theft Auto",
+      "summary": "GTA 3 Part 4 follows Claude through seven Portland missions in the original 2001 PC game. This no-commentary session starts with El Burro’s Trial by Fire and…"
+    },
     {
       "title": "The Division 2",
       "url": "https://raigulus.github.io/division-2/videos/the-division-2-eagle-bearer-exodus-no-proto-negoti/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-23",
       "cluster": "Grand Theft Auto",
       "summary": "GTA 3 Bomb Da Base: Act II mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
-    },
-    {
-      "title": "GTA 3 Bomb Da Base: Act I Walkthrough | 4K60 No Commentary",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-bomb-da-base-act-i-walkthrough-4k60-no-comme/",
-      "youtube_url": "https://www.youtube.com/watch?v=6EmRUGc2cbc",
-      "thumbnail": "/assets/img/yt/6EmRUGc2cbc-hqdefault.jpg",
-      "published_date": "2026-12-22",
-      "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 Bomb Da Base: Act I mission walkthrough in Grand Theft Auto III: The Definitive Edition, recorded on PC in 4K at 60 FPS with no commentary."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-28 20:05 UTC"
+    "last_checked": "2026-12-28 21:05 UTC"
   },
   "discord_members": 83,
   "next_reset_utc": "2026-12-29T08:00:00Z"
