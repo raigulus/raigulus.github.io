@@ -3,7 +3,7 @@
 
   const storageKey = "raigulus-theme";
   const themes = ["", "ice", "toxic", "void", "light"];
-  const names = { "": "Raigulus", ice: "Ice", toxic: "Toxin", void: "Void", light: "Light" };
+  const names = { "": "Division", ice: "Ice", toxic: "Toxin", void: "Void", light: "Light" };
   const root = document.documentElement;
   let activeTheme = "";
   let control;
@@ -91,7 +91,8 @@
 /* Shared across generated guide pages. */
 (() => {
   const root = document.documentElement;
-  const slug = location.pathname.split('/')[1];
+  if (!document.head || !root.dataset || !window.location.pathname) return;
+  const slug = window.location.pathname.split('/')[1];
   root.dataset.hub = slug;
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
