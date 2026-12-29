@@ -44,6 +44,39 @@
   }
   filter.onchange=refresh;
   const presets=entries.filter(e=>e.link.hash.startsWith('#ey'));
+  function codeFor(build){
+    return btoa(JSON.stringify(build)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  }
+  function template(name,code,source){
+    const link=new URL('/division-2/build-maker/',location.origin);
+    link.hash=code;
+    presets.push({name,link,source});
+  }
+  for(const gun of ['Eagle Bearer','Big Alejandro']){
+    for(const set of ["Negotiator's Dilemma","Striker's Battlegear"]){
+      template(set.split("'")[0]+' / '+gun,codeFor({
+        m:set+' Mask',g:set+' Gloves',h:set+' Holster',k:set+' Kneepads',w1:gun
+      }),'Museum template');
+    }
+  }
+  function valid(code){
+    if(!/^[A-Za-z0-9_-]{2,6000}$/.test(code))return false;
+    try{
+      const gear=JSON.parse(atob(code.replaceAll('-','+').replaceAll('_','/')));
+      return gear && Object.keys(gear).length>0 && Object.entries(gear).every(([k,v])=>{
+        if(k==='cf')return v && typeof v==='object' && Object.entries(v).every(([id,x])=>
+          /^[a-z]+:[a-z0-9_]+$/.test(id) && typeof x==='string' && x.length<180);
+        if(['pv','shd','w'].includes(k))return Number.isInteger(v)&&v>=0&&v<=1000000;
+        return ['m','c','b','g','h','k','w1','w2','s1','s2','sp'].includes(k)
+          && (v===null || typeof v==='string' && v.length<180);
+      });
+    }catch{return false;}
+  }
+  const initial=location.hash;
+  const codes=initial.slice(9).split('.');
+  const shared=initial.startsWith('#compare=') && codes.length===2 && codes.every(valid);
+  const museum=presets.length-4;
+  if(shared)codes.forEach((c,i)=>template('Shared build '+(i?'B':'A'),c,'Shared'));
   const sides=['Left','Right'].map((side,i)=>{
     const select=make(sheet,'select','');
     select.setAttribute('aria-label',side+' preset');
@@ -86,6 +119,20 @@
       sides.forEach((s,i)=>{if(indexes[i]<presets.length)s.selectedIndex=indexes[i];});
     }catch{}
   }
+  const share=make(sheet,'button','Copy comparison link');
+  share.type='button';
+  const fallback=make(sheet,'input','');
+  fallback.hidden=true;
+  fallback.readOnly=true;
+  fallback.setAttribute('aria-label','Comparison link');
+  share.onclick=async()=>{
+    const pair=sides.map(s=>presets[s.selectedIndex].link.hash.slice(1));
+    if(!pair.every(valid)){share.textContent='Check build format';return;}
+    const link=location.origin+'/division-2/build-maker/#compare='+pair.join('.');
+    try{await navigator.clipboard.writeText(link);share.textContent='Link copied';}
+    catch{fallback.hidden=false;fallback.value=link;fallback.select();}
+  };
+  make(sheet,'small','Links include loadouts only. Ratings, checklist and saved names stay here.');
   const hint=make(sheet,'small','Check pieces you own. Open slots are excluded. Ratings and gear stay in this browser.');
   const table=make(sheet,'table','');
   const owned=new Set();
@@ -98,6 +145,8 @@
     catch { hint.textContent='Storage unavailable. Changes last for this visit.'; }
   }
   function render(){
+    share.textContent='Copy comparison link';
+    fallback.hidden=true;
     const pair=sides.map(s=>presets[s.selectedIndex]);
     const gear=pair.map(e=>JSON.parse(atob(e.link.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/'))));
     table.replaceChildren();
@@ -106,14 +155,31 @@
       make(tr,'th',name).scope='row';
       if(values[0]!==values[1])tr.className='field-change';
       for(const value of values) make(tr,'td',value);
+      if(diff.getAttribute('aria-pressed')==='true' && values[0]===values[1] && name!=='Run')tr.hidden=true;
+      return tr;
     }
-    row('Run',pair.map(e=>e.saved?'My library':e.card.querySelector('small').textContent));
+    row('Run',pair.map(e=>e.saved?'My library':e.source||e.card.querySelector('small').textContent));
     row('Mode',gear.map(g=>g.pv?'PvP':'PvE'));
     row('SHD',gear.map(g=>String(g.shd||(g.w?1000:0))));
     row('Spec',gear.map(g=>g.sp||'None'));
     const fields={m:'Mask',c:'Chest',b:'Pack',g:'Gloves',h:'Holster',k:'Knees',w1:'Primary',w2:'Secondary',s1:'Skill 1',s2:'Skill 2'};
     const changed=Object.keys(fields).filter(k=>gear[0][k]!==gear[1][k] && (gear[0][k]||gear[1][k]));
-    hint.textContent=changed.length+' different equipment slots. Check items you own. For rolled stats use Set A and Set B in Library.';
+    hint.textContent=changed.length+' different slots. Check items you own. Green marks the larger modeled bonus. Open rolls and combat stacks are excluded. These are not measured DPS values.';
+    const data=gear.map(g=>window.rgLoadoutSummary?.(g));
+    if(data.every(Boolean)){
+      row('Talents',data.map(x=>x.talents.join(' / ')||'-'));
+      const keys=new Set(data.flatMap(x=>x.stats.map(t=>t.stat)));
+      for(const key of keys){
+        const stats=data.map(x=>x.stats.find(t=>t.stat===key));
+        const tr=row(stats.find(Boolean).label,stats.map(t=>t?.display||'-'));
+        const [a,b]=stats.map(t=>t?.v||0);
+        if(Math.abs(a-b)>0.001){
+          const cell=tr.cells[a>b?1:2];
+          cell.classList.add('rg-higher');
+          cell.append(' ↑');
+        }
+      }
+    }else row('Stats',['Loading data','Loading data']);
     const rating=make(table,'tr','');
     make(rating,'th','My rating');
     for(const e of pair) {
@@ -178,5 +244,25 @@
     if(!sheet.hidden){includeSaved();render();}
   };
   filter.closest('.rg-tools').hidden=false;
+  function restorePair(hash){
+    if(!hash.startsWith('#compare='))return;
+    let start;
+    if(hash==='#compare=eb')start=museum;
+    else if(hash==='#compare=ba')start=museum+2;
+    else if(hash===initial && shared)start=baseCount-2;
+    else {result.textContent='Invalid comparison link. Choose two builds.';return;}
+    includeSaved();
+    sides.forEach((s,i)=>s.selectedIndex=start+i);
+    sheet.hidden=false;
+    toggle.setAttribute('aria-expanded','true');
+    render();
+    sheet.scrollIntoView({block:'start'});
+  }
+  document.addEventListener('rg-data-ready',()=>{if(!sheet.hidden)render();});
+  window.addEventListener('hashchange',()=>restorePair(location.hash));
   refresh();
+  for(const a of document.querySelectorAll('a[href^="#compare="]')){
+    a.addEventListener('click',()=>{if(location.hash===a.hash)restorePair(a.hash);});
+  }
+  restorePair(initial);
 })();

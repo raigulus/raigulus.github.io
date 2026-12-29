@@ -28,12 +28,12 @@
   <link rel="stylesheet" href="/assets/styles-critical.css">
   <link rel="stylesheet" href="/assets/styles-deferred.css" media="print" data-defer-css>
   <noscript><link rel="stylesheet" href="/assets/styles-deferred.css"></noscript>
-  <link rel="stylesheet" href="/assets/build-maker-tokens.css?v=6">
+  <link rel="stylesheet" href="/assets/build-maker-tokens.css?v=7">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/assets/search.js" defer></script>
   <script defer src="/assets/weapon-calc.js"></script>
-  <script src="/assets/build-maker.js?v=5" defer></script>
+  <script src="/assets/build-maker.js?v=6" defer></script>
     <script src="/assets/analytics-consent.js" defer></script>
   <script src="/assets/click-tracker.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","SoftwareApplication"],"name":"Division 2 Build Maker and Planner","description":"Make the perfect Division 2 build: pick gear, brands and talents, see stats live, share with one link.","url":"https://raigulus.github.io/division-2/build-maker/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Raigulus","url":"https://raigulus.github.io","sameAs":["https://www.youtube.com/@raigulus","https://www.instagram.com/raigulus/","https://www.facebook.com/raigulus/"]}}</script>
@@ -117,8 +117,10 @@
         <h1>Division 2 Build Maker &amp; Loadout Planner</h1>
         <a href="#calculator">Compare DPS and armor</a>
         <p class="bm-lede">Pick a gear slot or load a preset. Set your SHD Watch level and PvP toggle before comparing stats. Need a starting point? Browse the <a href="/division-2/builds/">builds I’ve tested</a>.</p>
-        <div class="field-bar"><a href="/division-2/build-lab/">Build Lab</a><a href="#bm-loadout-heading">Edit gear ↓</a><button id="field-mode" type="button" aria-pressed="false">Compact</button></div><div class="bm-starters">
-          <h2 id="run-library">Run presets</h2>
+        <div class="field-bar"><a href="/division-2/build-lab/">Build Lab</a><a href="#bm-loadout-heading">Edit gear ↓</a><button id="field-mode" type="button" aria-pressed="false">Compact</button></div>
+          <p>Try the same weapon on two sets. <a href="#compare=eb">Eagle Bearer</a> &middot; <a href="#compare=ba">Big Alejandro</a> &middot; <a href="/division-2/build-lab/striker-vs-negotiator/">Watch the four Museum runs</a></p>
+        <div class="bm-starters">
+          <h2 id="run-library">Compare builds &amp; run presets</h2>
           <div class="rg-tools" hidden>
             <label>Show <select id="rg-filter"><option value="">All runs</option><option>PvE</option><option>Solo</option><option>Group</option><option>No Prototype</option><option>PvP</option><option>Favorites</option></select></label>
             <button type="button" id="rg-compare">Compare two</button>
@@ -326,6 +328,6 @@
     <p class="meta site-search-footnote">Press <kbd>/</kbd> to open, <kbd>Esc</kbd> to close.</p>
   </div>
 </div>
-<script defer src="/assets/run-library.js?v=27"></script>
+<script defer src="/assets/run-library.js?v=30"></script>
 </body>
 </html>

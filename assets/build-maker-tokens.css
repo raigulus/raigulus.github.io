@@ -833,3 +833,11 @@
 #rg-sheet th{width:21%}
 
 #rg-sheet button{padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:transparent;color:inherit;cursor:pointer}#rg-sheet button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}#rg-sheet tr[hidden]{display:none}#rg-sheet select{max-width:100%;min-width:0}
+
+#rg-sheet{scroll-margin-top:110px}
+#rg-sheet tr td.rg-higher{color:var(--text);font-weight:750;background:color-mix(in srgb,#15bf83 22%,transparent)}
+#rg-sheet small,#rg-sheet>input{width:100%;min-width:0}
+#rg-sheet>select{font-size:14px}
+#rg-sheet tr[hidden],#rg-sheet[hidden]{display:none}
+@media(max-width:600px){#rg-sheet>select{width:100%}#rg-sheet th{width:28%}}
+.field-compact .bm-starters:has(#rg-sheet:not([hidden])){display:block}
