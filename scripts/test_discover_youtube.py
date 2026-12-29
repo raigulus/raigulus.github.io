@@ -24,6 +24,27 @@ class VideoMetadataTest(unittest.TestCase):
         for intro in ("Welcome back, Agents! 🧡", "Today's Loot: https://example.org/", "PvP [build / loadout]"):
             self.assertEqual(clean_summary(intro + "\n\nFull run here."), "Full run here.")
 
+    def test_complete_title_sections_and_verified_mission(self):
+        from discover_youtube import site_title, clean_mission
+        cases = {
+            "The Division 2 | Eagle Bearer + Exodus, No Proto Negotiator Build":
+                "Eagle Bearer + Exodus, No Proto Negotiator Build",
+            "GTA 3 Cipriani's Chauffeur Walkthrough | 4K PC, No Commentary":
+                "GTA 3 Cipriani's Chauffeur Walkthrough",
+            "DCD Headquarters Tier 4 Escalation with Bluescreen | The Division 2":
+                "DCD Headquarters Tier 4 Escalation with Bluescreen",
+            "Is This The Best Way To Use Chameleon? (Division 2 Tier 10 Duo Gameplay)":
+                "Is This The Best Way To Use Chameleon?…",
+            "Roosevelt Island Tier 4: 123 Kills, 0 Prototype Drops":
+                "Roosevelt Island Tier 4: 123 Kills, 0 Prototype Drops",
+        }
+        for source, expected in cases.items():
+            with self.subTest(source=source):
+                self.assertEqual(site_title(source), expected)
+                self.assertLessEqual(len(expected), 60)
+        self.assertEqual(clean_mission("The Division 2 | Eagle Bearer + Exodus, No Proto Negotiator Build", "XBlqievcyCU"),
+                         "American History Museum")
+
     def test_poe_replay_identity(self):
         from discover_youtube import site_title, detect_game, is_live_stream
         title = "Path of Exile 2 LIVE | Can My Deadeye Hit 50 Without Dying? (Day 6)"

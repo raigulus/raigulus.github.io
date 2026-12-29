@@ -23,6 +23,8 @@ on:
       - "scripts/build_lore.py"
       - "scripts/validate_lore.py"
       - "scripts/test_validate_lore.py"
+      - "scripts/discover_youtube.py"
+      - "scripts/test_discover_youtube.py"
       - "assets/lore.css"
       - "assets/lore-timeline.css"
       - "assets/lore-directory.css"
@@ -63,6 +65,9 @@ jobs:
 
       - name: Run lore guardrail tests
         run: python3 -m unittest scripts/test_validate_lore.py scripts/test_sitemaps.py scripts/test_sync_site_metadata.py
+
+      - name: Run video importer tests
+        run: python3 -m unittest discover -s scripts -p test_discover_youtube.py
 
       - name: Rebuild lore pages
         run: |
