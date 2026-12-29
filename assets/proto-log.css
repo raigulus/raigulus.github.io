@@ -1,0 +1,38 @@
+#proto{max-width:1080px;margin:40px auto;padding:0 18px 64px;line-height:1.55}
+#proto h1{font-size:clamp(36px,6vw,70px);line-height:1.1;margin:14px 0}
+#proto h2{margin:20px 0 8px;font-size:26px}
+#proto p{max-width:78ch;margin:10px 0 18px}
+#proto .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#proto :is(button,select,input){background:var(--surface);color:var(--text);border:1px solid var(--border2,#777);border-radius:8px;font:inherit;min-height:44px;padding:8px 12px}
+#proto button{cursor:pointer;font-weight:700}
+#proto button:hover{border-color:#ff9945}
+#proto [aria-pressed=true],#record button{background:#ff9d50;color:#201409}
+#proto .grid,#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:20px 0}
+#proto label,#stats span{font-size:14px;font-weight:600}
+#proto :is(input,select){display:block;width:100%;margin-top:4px;box-sizing:border-box}
+#proto .panel,#stats div,#chart{border-radius:14px;background:var(--surface);padding:18px;border:1px solid var(--border2,#777)}
+#proto .panel{margin-top:22px}
+#proto .panel h2{margin-top:0}
+#stats strong{display:block;font-size:32px;line-height:1.25}
+#chart{font-size:14px}
+#chart div{display:grid;grid-template-columns: minmax(110px,1fr) 2fr 70px;gap:10px;align-items:center;margin-top:10px}
+#chart progress{width:100%;accent-color:#e77c28}
+#proto .scroll{overflow:auto}
+#proto table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+#proto :is(th,td){padding:12px 10px;border-bottom:1px solid var(--border2,#777)}
+@media(max-width:720px){#proto .grid,#stats{grid-template-columns:repeat(2,minmax(0,1fr))}#proto label:last-child{grid-column:1/-1}#stats div{padding:12px}#proto .tools{font-size:14px}#proto{margin-top:20px}}
+@media(max-width:760px){
+ #proto table,#proto tbody{display:block}
+ #proto thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #proto tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;background:var(--surface);border-radius:12px;margin-bottom:10px}
+ #proto td{white-space:normal;padding:6px;border:0;font-size:14px;overflow-wrap:anywhere}
+ #proto td:first-child{grid-column:1/-1;font-size:17px;font-weight:700}
+ #proto td:last-child{grid-column:2/-1}
+ #proto td:before{display:block;font-size:12px;opacity:.8}
+ #proto td:nth-child(2):before{content:"Tier"}
+ #proto td:nth-child(3):before{content:"Players"}
+ #proto td:nth-child(4):before{content:"Time"}
+ #proto td:nth-child(5):before{content:"Prototype"}
+ #proto td:nth-child(6):before{content:"Exotic"}
+ #proto td:nth-child(7):before{content:"Evidence / actions"}
+}

@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Division 2 Prototype Drop Tracker | Escalation Runs</title>
+<meta name="description" content="Compare recorded Prototype loot in The Division 2 Escalation, see the evidence and log your own drops per run and per hour.">
+<link rel="canonical" href="https://raigulus.github.io/division-2/prototype-drop-tracker/">
+<meta property="og:image" content="https://raigulus.github.io/assets/img/yt/a3GPprVwoqQ-hqdefault.jpg">
+<link rel="stylesheet" href="/assets/styles-critical.css"><link rel="stylesheet" href="/assets/styles-deferred.css"><script src="/assets/theme.js"></script><script defer src="/assets/site.js"></script><script defer src="/assets/search.js"></script><link rel="stylesheet" href="/assets/proto-log.css?v=2"><script defer src="/assets/proto-log.js?v=2"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Raigulus</a>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/division-2/" aria-controls="site-submenu-division-2" aria-expanded="false">Division 2</a>
+      <div class="submenu" id="site-submenu-division-2" hidden>
+        <a href="/division-2/">Division 2 Hub</a>
+        <a href="/division-2/missions/">Mission List</a>
+        <a href="/division-2/loot/">Daily Loot</a>
+        <a href="/division-2/reset/">Reset Times</a>
+        <a href="/division-2/build-maker/">Build Maker</a>
+        <a href="/division-2/builds/">Builds</a>
+        <a href="/division-2/patches/">Patch Notes</a>
+        <a href="/division-2/server-status/">Server Status</a>
+        <a href="/division-2/escalation/">Escalation</a>
+        <a href="/division-2/legendary/">Legendary Missions</a>
+        <a href="/division-2/manhunts/">Manhunts</a>
+        <a href="/division-2/patches/#bosses">Boss Guides</a>
+        <a href="/division-2/incursions-raids/">Incursions &amp; Raids</a>
+        <a href="/division-2/exotics/">Exotics</a>
+        <a href="/division-2/dark-zone-surge/">Dark Zone</a>
+        <a href="/division-2/pvp/">PvP</a>
+      </div>
+      <a href="/path-of-exile-2/" aria-controls="site-submenu-path-of-exile-2" aria-expanded="false">PoE 2</a>
+      <div class="submenu" id="site-submenu-path-of-exile-2" hidden>
+        <a href="/path-of-exile-2/">Path of Exile 2 Hub</a>
+        <a href="/path-of-exile-2/server-status/">Server Status</a>
+        <a href="/path-of-exile-2/league/">League Countdown</a>
+        <a href="/path-of-exile-2/patch-notes/">Patch Notes</a>
+        <a href="/path-of-exile-2/twitch-drops/">Twitch Drops</a>
+        <a href="/path-of-exile-2/bosses/">Boss Guides</a>
+        <a href="/path-of-exile-2/builds/">Builds</a>
+        <a href="/path-of-exile-2/currency/">Currency</a>
+        <a href="/path-of-exile-2/journey/">Playthrough</a>
+      </div>
+      <a href="/grand-theft-auto/">GTA III</a>
+      <a href="/diablo-4/" aria-controls="site-submenu-diablo-4" aria-expanded="false">Diablo 4</a>
+      <div class="submenu" id="site-submenu-diablo-4" hidden>
+        <a href="/diablo-4/">Diablo 4 Hub</a>
+        <a href="/diablo-4/world-boss-timer/">World Boss Timer</a>
+        <a href="/diablo-4/helltide-schedule/">Helltide Schedule</a>
+        <a href="/diablo-4/event-timer/">Event Timer</a>
+      </div>
+      <a href="/destiny-2/" aria-controls="site-submenu-destiny-2" aria-expanded="false">Destiny 2</a>
+      <div class="submenu" id="site-submenu-destiny-2" hidden>
+        <a href="/destiny-2/">Destiny 2 Hub</a>
+        <a href="/destiny-2/lost-sector-tracker/">Lost Sector Tracker</a>
+        <a href="/destiny-2/lost-sector-exotics/">Lost Sector Exotics</a>
+      </div>
+      <a href="/lore/" aria-controls="site-submenu-lore" aria-expanded="false">Lore</a>
+      <div class="submenu" id="site-submenu-lore" hidden>
+        <a href="/lore/">Lore Hub</a>
+        <a href="/lore/collectibles/">Collectibles</a>
+      </div>
+      <a href="/about/" aria-controls="site-submenu-about" aria-expanded="false">About</a>
+      <div class="submenu" id="site-submenu-about" hidden>
+        <a href="/about/">About Raigulus</a>
+        <a href="/discord/">Discord</a>
+        <a href="https://www.youtube.com/@raigulus">YouTube</a>
+      </div>
+    </nav>
+    <button type="button" class="header-search-btn" data-search-open aria-label="Search the Raigulus archive" aria-haspopup="dialog">
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="6"></circle><path d="M13.5 13.5 18 18"></path></svg>
+      <span class="header-search-btn-text">Search</span>
+    </button>
+  </header>
+<main id="proto">
+<a href="/division-2/">The Division 2</a> / Escalation
+<h1>Prototype drop tracker</h1>
+<p>How much Prototype gear did we actually see? Compare recorded runs or track your own farming sessions.</p>
+<div class="tools"><button id="publicRuns" aria-pressed="true">Field reports</button><button id="mine" aria-pressed="false">My runs</button><a href="#log">+ Log a run</a></div>
+<form id="filters" class="grid"></form>
+<p>+ = minimum observed. Hourly figures use timed runs only.</p><section id="stats" aria-live="polite"></section>
+<div id="chart"></div>
+<h2 id="sourceName">Field reports</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Run results"><table><thead><tr><th>Mission</th><th>Tier</th><th>Players</th><th>Time</th><th>Prototype</th><th>Exotic</th><th>Evidence / actions</th></tr></thead>
+<tbody id="runs"><tr><td>Camp White Oak #1</td><td>4</td><td>4</td><td>16:29</td><td>5+</td><td>Unknown</td><td><a href="https://youtu.be/a3GPprVwoqQ?t=835">Loot recap</a></td></tr>
+<tr><td>Camp White Oak #2</td><td>4</td><td>4</td><td>13:50</td><td>6+</td><td>Unknown</td><td><a href="https://youtu.be/a3GPprVwoqQ?t=835">Loot recap</a></td></tr>
+<tr><td>Camp White Oak #3</td><td>4</td><td>4</td><td>15:07</td><td>8+</td><td>Unknown</td><td><a href="https://youtu.be/a3GPprVwoqQ?t=835">Loot recap</a></td></tr>
+<tr><td>Camp White Oak #4</td><td>4</td><td>4</td><td>15:04</td><td>5+</td><td>Unknown</td><td><a href="https://youtu.be/a3GPprVwoqQ?t=835">Loot recap</a></td></tr>
+<tr><td>Roosevelt Island</td><td>4</td><td>1</td><td>Unknown</td><td>0</td><td>Unknown</td><td><a href="https://youtu.be/T-Vo7tP92-s">Reported zero</a></td></tr>
+</tbody></table></div>
+<p id="empty" hidden>No runs match. Try a different filter or log your first run below.</p>
+<section class="panel">
+<h2>What counts as a drop?</h2>
+<p><b>+ means a minimum.</b> Four Camp White Oak runs with Negotiator's Dilemma and Big Alejandro showed at least 24 Prototype loot beams in 60:30 of mission time. We counted visible beams, excluding the 20 Prototype Credits per clear. No Prototype armor equipped describes the build, not the loot.</p>
+<p><a href="https://youtu.be/a3GPprVwoqQ?t=823">Scoreboards</a> &middot; <a href="https://youtu.be/a3GPprVwoqQ?t=31">Watch run 2</a> &middot; <a href="/division-2/build-lab/">Build Lab</a></p>
+<p>The solo Roosevelt Island video reports zero. Its mission time is unconfirmed. Unknowns are excluded from the relevant calculation. These observations are not official drop probabilities. Different squads, modifiers and patches can change results.</p>
+</section>
+<section class="panel" id="log"><h2>Log a run</h2>
+<p>Saved only in this browser. Include zero-drop runs. Count gear you found, not credits or teammates' loot. Leave unconfirmed fields blank.</p>
+<form id="record"><div class="grid">
+<label>Mission<select name="mission" required><option value="">Choose mission</option><option>Air and Space Museum</option><option>American History Museum</option><option>Bank Headquarters</option><option>Camp White Oak</option><option>Capitol Building</option><option>Coney Island Amusement Park</option><option>Coney Island Ballpark</option><option>DARPA Research Labs</option><option>DCD Headquarters</option><option>District Union Arena</option><option>Federal Emergency Bunker</option><option>Grand Washington Hotel</option><option>Jefferson Plaza</option><option>Jefferson Trade Center</option><option>Liberty Island</option><option>Lincoln Memorial</option><option>Manning National Zoo</option><option>Pathway Park</option><option>Potomac Event Center</option><option>Roosevelt Island</option><option>Space Administration HQ</option><option>Stranded Tanker</option><option>The Pentagon</option><option>The Tombs</option><option>Viewpoint Museum</option><option>Wall Street</option></select></label>
+<label>Tier<input name="tier" type="number" min="1" max="10" required></label>
+<label>Players<input name="players" type="number" min="1" max="4" required></label>
+<label>Prototype items<input name="proto" type="number" min="0" max="999" required></label>
+<label>Time (mm:ss)<input name="time" placeholder="16:29" pattern="[0-9]{1,3}:[0-5][0-9]"></label>
+<label>Exotic items<input name="exotic" type="number" min="0" max="999"></label>
+<label>Modifiers<select name="mods"><option>Unknown</option><option>On</option><option>Off</option></select></label>
+<label>Season / patch<input name="patch" maxlength="32" placeholder="Optional"></label>
+<label>Run date and time<input type="datetime-local" name="date" required></label>
+</div><button>Save on this device</button><span role="status" id="status"></span></form>
+<h3>Contribute a run</h3><p>Use Copy report in My runs, then paste into <a href="/feedback/">site feedback</a> with a public video link and timestamps for the loot and result screen. We review evidence and check for duplicate runs before listing anything. Remove personal details first.</p>
+<a href="/division-2/loot/">Today's targeted loot</a> &middot; <a href="/notifications/">EDI loot alerts on Discord</a>
+</section></main>
+<div class="site-search-overlay" id="site-search-overlay" role="dialog" aria-modal="true" aria-label="Search the Raigulus archive" hidden>
+  <div class="site-search-panel">
+    <div class="site-search-head">
+      <input id="site-search-overlay-input" type="search" placeholder="Search guides, timers, lore, videos..." aria-label="Search query" autocomplete="off">
+      <button type="button" class="site-search-close" data-search-close aria-label="Close search">&times;</button>
+    </div>
+    <p class="meta" id="site-search-overlay-status"></p>
+    <div id="site-search-overlay-results" class="site-search-results"></div>
+    <p class="meta site-search-footnote">Press <kbd>/</kbd> to open, <kbd>Esc</kbd> to close.</p>
+  </div>
+</div>
+</body></html>
