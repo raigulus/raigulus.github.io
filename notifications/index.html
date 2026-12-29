@@ -73,6 +73,10 @@
   }
 }
 @media(max-width:900px){#alerts .games,#alerts #division form{grid-template-columns:1fr}}
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:16px 0}
+#alerts #week-time{width:130px;height:44px;font:inherit;border:1px solid var(--border2);border-radius:8px;padding:6px;background:var(--bg);color:inherit}
+#briefing .week-grid>*{min-width:0}
+#briefing h3{font-size:21px;margin:6px 0}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -153,6 +157,7 @@
 <a href="#d4"><strong>Diablo IV</strong><span>“Give me 15 minutes to get ready for the next World Boss.”</span><b>Choose Diablo IV alerts ↓</b></a>
 <a href="#division"><strong>The Division 2</strong><span>“When backpacks are targeted loot, tell me which mission to run.”</span><b>Choose loot alerts ↓</b></a>
 </nav>
+<p><a href="#briefing">Prefer one weekly Discord summary? Choose your day and topics →</a></p>
 <p><strong>How to start</strong> · <a href="https://discord.gg/MdxVHkNsJ8">Join Raigulus on Discord</a> and allow direct messages from server members. Pick a game, choose your alerts and select <strong>Save with Discord</strong>. Nothing is enabled until you confirm.</p>
 <p><strong>Just testing?</strong> Type <code>/my-alerts</code> in <a href="https://discord.com/channels/1170714894509805680/1555749558925926460">#general on Raigulus</a>, select EDI’s command and press Enter. Choose <strong>Test DM</strong> to try it without subscribing.</p></div>
 <details id="field-history-help"><summary>Already connected? View alerts or test a DM</summary>
@@ -189,10 +194,20 @@
 </div>
 <div class="actions"><button disabled class="cta">Save with Discord</button><button disabled value="off">Stop alerts</button></div>
 <output aria-live="polite"></output></form></section></div>
+<section id="briefing"><h2>Weekly gaming briefing</h2>
+<p>EDI sends one private Discord message on your chosen day when there is something new. Pick topics across games. <a href="/weekly-briefing/">See the public editions</a></p>
+<form id="week-form" action="https://raigulus-loot.barzhooo.workers.dev/start" method="post">
+<input type="hidden" name="action" value="save"><input type="hidden" name="targets">
+<div class="week-grid"><div><h3>The Division 2</h3><label class="pick"><input type="checkbox" value="d2.reset">Weekly reset & vendor caches</label><label class="pick"><input type="checkbox" value="d2.loot">Recent matches for my saved loot</label><label class="pick"><input type="checkbox" value="d2.scout">Manhunt announcements & guides</label><label class="pick"><input type="checkbox" value="d2.build">Community build of the week</label><label class="pick"><input type="checkbox" value="d2.news">Publisher news</label><label class="pick"><input type="checkbox" value="d2.video">Raigulus videos</label></div><div><h3>Diablo IV</h3><label class="pick"><input type="checkbox" value="d4.boss">Next estimated World Boss</label><label class="pick"><input type="checkbox" value="d4.hell">Next Helltide rotation</label><label class="pick"><input type="checkbox" value="d4.news">Season, event & publisher news</label><label class="pick"><input type="checkbox" value="d4.video">Raigulus videos</label></div><div><h3>Path of Exile 2</h3><label class="pick"><input type="checkbox" value="poe.patch">Patches & hotfixes</label><label class="pick"><input type="checkbox" value="poe.drops">Twitch Drops</label><label class="pick"><input type="checkbox" value="poe.maintenance">Scheduled maintenance</label><label class="pick"><input type="checkbox" value="poe.news">League & publisher news</label><label class="pick"><input type="checkbox" value="poe.video">Raigulus videos</label></div></div><div class="week-grid"><label>Day<select id="week-day"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></label>
+<label>Local time<input type="time" id="week-time" value="09:00"></label>
+<label>Time zone<select id="week-zone"></select></label></div>
+<small>Save replaces your weekly selections. This is separate from individual alerts and the Monday loot recap. Loot matches require saved Division 2 targets. New stories cover the past seven days. Scheduled PoE 2 events look ahead seven days. Delivery follows the time you choose here.</small>
+<div class="actions"><button disabled class="cta">Save weekly briefing</button><button disabled value="off" formnovalidate>Stop weekly briefing</button></div>
+<output aria-live="polite"></output></form></section>
 <noscript>Enable JavaScript for game reminders.</noscript>
 <small>Daily previews cover the next 24 hours and recent news. Quiet hours can run overnight. Timed events during quiet hours are skipped. No matches, no message.</small>
 <small>EDI stores your Discord ID, preferences and recent delivery IDs to avoid duplicates. Stop alerts to remove those records for the selected game. Blocked DMs can disable reminders.</small>
-<script src="/notifications/settings.js?v=29"></script>
+<script src="/notifications/settings.js?v=30"></script>
 </main><div class="site-search-overlay" id="site-search-overlay" role="dialog" aria-modal="true" aria-label="Search the Raigulus archive" hidden>
   <div class="site-search-panel">
     <div class="site-search-head">

@@ -88,3 +88,23 @@ for (const form of document.querySelectorAll('#alerts form[data-game]')) {
   });
   for (const button of form.querySelectorAll('button')) button.disabled = false;
 }
+const weeklyForm=document.getElementById('week-form');
+if(weeklyForm){
+  weeklyForm.addEventListener('change',()=>{weeklyForm.querySelector('output').textContent='';});
+  const zone=document.getElementById('week-zone');
+  for(const name of zones)zone.add(new Option(name.replaceAll('_',' '),name));
+  zone.value=eventZone;
+  weeklyForm.addEventListener('submit',e=>{
+    const off=e.submitter?.value==='off';
+    const choices=Array.from(weeklyForm.querySelectorAll('input:checked'),x=>x.value);
+    const clock=document.getElementById('week-time').value.replace(':','');
+    const day=document.getElementById('week-day').value;
+    if(!off&&(!choices.length||clock.length!==4||!zone.value)){
+      e.preventDefault();
+      weeklyForm.querySelector('output').textContent='Choose a topic, delivery time and time zone.';
+      return;
+    }
+    weeklyForm.elements.targets.value=off?'brief:off':['brief',day,clock,zone.value,choices.join(',')].join(':');
+  });
+  weeklyForm.querySelectorAll('button').forEach(b=>b.disabled=false);
+}
