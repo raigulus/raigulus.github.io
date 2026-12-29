@@ -1,1 +1,73 @@
-!function(){"use strict";var LOG_KEY="raigulus-consent-log",CLARITY_PATHS=["/division-2/agent-briefing/","/division-2/build-maker/","/division-2/builds/","/division-2/server-status/","/division-2/loot/","/division-2/reset/","/division-2/exotics/","/diablo-4/event-timer/","/diablo-4/world-boss-timer/"],loaded=!1;function saveChoice(value){try{window.localStorage.setItem("raigulus-analytics-consent",value)}catch(error){}}function record(choice){try{var log=JSON.parse(window.localStorage.getItem(LOG_KEY)||"[]");Array.isArray(log)||(log=[]),log.push({choice:choice,policy:"2026-10-23",at:(new Date).toISOString()}),window.localStorage.setItem(LOG_KEY,JSON.stringify(log.slice(-20)))}catch(error){}}function globalPrivacyControl(){return!0===navigator.globalPrivacyControl}function consentSignal(state){return{analytics_storage:state,ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"}}function applyChoice(choice){if("granted"!==choice)return loaded&&(window.gtag("consent","update",consentSignal("denied")),"function"==typeof window.clarity&&window.clarity("consent",!1),loaded=!1),void document.documentElement.setAttribute("data-analytics","denied");var src,script,c,l,a,r,i,t,y,path;loaded||(loaded=!0,window.dataLayer=[],window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"}),window.gtag("js",new Date),window.gtag("consent","update",consentSignal("granted")),window.gtag("config","G-C8XHNXWMVQ",{allow_google_signals:!1}),src="https://www.googletagmanager.com/gtag/js?id=G-C8XHNXWMVQ",(script=document.createElement("script")).src=src,script.async=!0,document.head.appendChild(script),path=window.location.pathname,CLARITY_PATHS.some(function(prefix){return 0===path.indexOf(prefix)})&&(c=window,l=document,r="script",i="x5tl7t5cqi",c[a="clarity"]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)},(t=l.createElement(r)).async=1,t.src="https://www.clarity.ms/tag/"+i,(y=l.getElementsByTagName(r)[0]).parentNode.insertBefore(t,y),"function"==typeof window.clarity&&window.clarity("consent",!0)),document.documentElement.setAttribute("data-analytics","granted"))}function button(label,primary){var el=document.createElement("button");return el.type="button",el.className=primary?"rg-consent-btn rg-consent-btn-primary":"rg-consent-btn",el.textContent=label,el}function openDialog(){var previous=document.querySelector(".rg-consent");previous&&previous.remove();var bar=document.createElement("div");bar.className="rg-consent",bar.setAttribute("role","dialog"),bar.setAttribute("aria-label","Analytics consent"),bar.setAttribute("tabindex","-1");var text=document.createElement("p");text.className="rg-consent-text",text.textContent=globalPrivacyControl()?"Your browser sent a Global Privacy Control signal. That is treated as a refusal, so no analytics are loaded.":"Allow Google Analytics and Microsoft Clarity to measure site use? Change your choice in Cookie settings.";var privacy=document.createElement("a");privacy.href="/privacy/",privacy.textContent="Privacy notice",text.append(" ",privacy),bar.appendChild(text);var actions=document.createElement("div");actions.className="rg-consent-actions";var decline=button("Decline",!1);decline.addEventListener("click",function(){saveChoice("denied"),record("denied"),bar.remove(),applyChoice("denied")});var accept=button("Accept",!1);accept.addEventListener("click",function(){saveChoice("granted"),record("granted"),bar.remove(),applyChoice("granted")}),actions.appendChild(decline),actions.appendChild(accept),bar.appendChild(actions),document.body.appendChild(bar),document.documentElement.setAttribute("data-consent-dialog","open"),bar.focus()}function init(){if(globalPrivacyControl())return record("denied-gpc"),void applyChoice("denied");var choice=function(){try{return window.localStorage.getItem("raigulus-analytics-consent")}catch(error){return null}}(),recordedPolicy=function(){try{var log=JSON.parse(window.localStorage.getItem(LOG_KEY)||"[]");return Array.isArray(log)&&0!==log.length&&log[log.length-1].policy||null}catch(error){return null}}();"granted"!==choice&&"denied"!==choice||"2026-10-23"!==recordedPolicy?(choice&&applyChoice("denied"),openDialog()):applyChoice(choice)}window.dataLayer=window.dataLayer||[],window.gtag=window.gtag||function(){window.dataLayer.push(arguments)},window.gtag("js",new Date),window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"}),window.raigulusConsent={open:openDialog,version:"2026-10-23"},document.addEventListener("click",function(event){(event.target.closest?event.target.closest("[data-consent-open]"):null)&&(event.preventDefault(),openDialog())}),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",init):init()}();
+(() => {
+  'use strict';
+  const key = 'raigulus-analytics-consent', logKey='raigulus-consent-log', version='2026-12-29';
+  const ga='G-C8XHNXWMVQ';
+  const gpc=()=>navigator.globalPrivacyControl===true;
+  function log(){
+    try{const entries=JSON.parse(localStorage.getItem(logKey));return Array.isArray(entries)?entries:[]}catch{return []}
+  }
+  function current(){
+    const last=log().at(-1);
+    if(last?.policy===version && Date.now()-Date.parse(last.at)<180*86400000 &&
+      ['granted','denied'].includes(last.choice)) return last.choice;
+    return null;
+  }
+  const load=src=>{
+    const s=document.createElement('script');s.src=src;s.async=true;document.head.append(s);
+  };
+  let analytics=false;
+  function apply(value){
+    const a=!gpc() && value==='granted';
+    document.documentElement.dataset.analytics=a?'granted':'denied';
+    window['ga-disable-'+ga]=!a;
+    for(const part of document.cookie.split(';')){
+      const name=part.trim().split('=')[0];
+      if((!a && /^_ga($|_)/.test(name))||(/^_cl(ck|sk)$/.test(name)))
+        for(const domain of ['', '; Domain='+location.hostname])
+          document.cookie=name+'=; Max-Age=0; Path=/'+domain;
+    }
+    if(analytics&&!a){location.reload();return}
+    if(a&&!analytics){
+      analytics=true;
+      window.dataLayer=[];
+      window.gtag=function(){window.dataLayer.push(arguments)};
+      window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      window.gtag('js',new Date());
+      window.gtag('config',ga,{cookie_expires:15552000,cookie_update:false,allow_google_signals:false,page_location:location.origin+location.pathname});
+      load('https://www.googletagmanager.com/gtag/js?id='+ga);
+    }
+  }
+  function openDialog(){
+    document.querySelector('.rg-consent')?.remove();
+    const before=document.activeElement;
+    const bar=document.createElement('section');
+    bar.className='rg-consent';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Cookie settings');bar.tabIndex=-1;
+    bar.innerHTML='<p class="rg-consent-text">Allow Google Analytics cookies to count visits and link clicks? You can change this in Cookie settings. <a href="/privacy/">Privacy notice</a> · <a href="/cookies/">Cookies</a></p><div class="rg-consent-actions"></div>';
+    const actions=bar.querySelector('.rg-consent-actions');
+    function close(){bar.remove();document.documentElement.removeAttribute('data-consent-dialog');before?.focus({preventScroll:true})}
+    function choose(v){
+      try{
+        localStorage.setItem(key,v);
+        localStorage.setItem(logKey,JSON.stringify([...log(),{choice:v,policy:version,at:new Date().toISOString()}].slice(-20)));
+      }catch{try{localStorage.removeItem(logKey)}catch{}}
+      close();apply(v);
+    }
+    function button(container,label,fn){
+      const b=document.createElement('button');b.type='button';b.className='rg-consent-btn';b.textContent=label;b.onclick=fn;container.append(b);return b;
+    }
+    if(gpc()){
+      bar.querySelector('p').textContent='Global Privacy Control is on. Analytics is off.';
+      button(actions,'Close',close);
+    }else{
+      button(actions,'Decline',()=>choose('denied'));
+      button(actions,'Accept',()=>choose('granted'));
+    }
+    bar.onkeydown=e=>{if(e.key==='Escape')close()};
+    document.body.append(bar);document.documentElement.dataset.consentDialog='open';bar.focus({preventScroll:true});
+  }
+  window.raigulusConsent={open:openDialog,version};
+  document.addEventListener('click',e=>{if(e.target.closest('[data-consent-open]')){e.preventDefault();openDialog()}});
+  window.addEventListener('storage',e=>{if(!e.key||e.key===logKey){document.querySelector('.rg-consent')?.remove();document.documentElement.removeAttribute('data-consent-dialog');apply(current())}});
+  const start=()=>{const choice=current();apply(choice);if(!choice&&!gpc())openDialog()};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();

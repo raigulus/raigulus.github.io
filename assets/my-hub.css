@@ -1,0 +1,67 @@
+:root{--hub:#ffc175;--hub-ink:#ffc175}
+[data-hub="division-2"]{--hub:#ff984f;--hub-ink:#ffac72}
+[data-hub="path-of-exile-2"]{--hub:#d7b46a;--hub-ink:#e4c57d}
+[data-hub="grand-theft-auto"]{--hub:#b59afa;--hub-ink:#c5abff}
+[data-hub="diablo-4"]{--hub:#ec646e;--hub-ink:#ff939a}
+[data-hub="destiny-2"]{--hub:#9bcfff;--hub-ink:#afd9ff}
+[data-hub="aion-2"]{--hub:#54dfd4;--hub-ink:#71e8de}
+html[data-theme=light],html[data-theme=light] [data-hub]{--hub-ink:#232833}
+html .site-header nav>a:is([aria-current=page],[data-here]){color:var(--hub-ink);box-shadow:inset 0 -2px var(--hub)}
+html .site-header nav>a{border-radius:6px;white-space:nowrap}
+html .site-header .brand{letter-spacing:.12em}
+html body :is(.tool-card,.video-card,.home-feature,.btn-primary,.btn-secondary){border-radius:12px}
+html body :is(.tool-card,.video-card){border-color:var(--border2)}
+html body :is(.btn-primary,.btn-secondary){font:600 14px/1.35 var(--font-body);min-height:44px}
+html body :is(.home-hero-desc,.rg-consent-text){color:var(--text);line-height:1.6}
+html body .home-hero h1{font-size:clamp(42px,5vw,72px);line-height:1.02}
+html body .home-hero h1 span{color:var(--hub-ink)}
+html body .home-hero-actions{gap:10px}
+html body .home-hero-actions .btn-primary{color:#21190f;background:var(--hub);border-color:transparent}
+html body :is(.section-title,main h1){text-wrap:balance}
+body :is(a,button,input,summary,select):focus-visible{outline:2px solid var(--hub-ink);outline-offset:3px}
+#my-hub{max-width:var(--home-max,1200px);margin:32px auto 22px;padding:0 var(--home-gutter,24px);color:var(--text);font:14px/1.55 var(--font-body)}
+#my-hub :is(.hub-top,#hub-games,#hub-prefs,#hub-recent:not([hidden])){display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#my-hub .hub-top{justify-content:space-between}
+#my-hub h2{font:700 clamp(28px,3vw,36px)/1.2 var(--display);margin:0}
+#my-hub a{color:var(--text);text-decoration:none}
+#my-hub :is(.hub-top,details) a{color:var(--hub-ink);text-decoration:underline;text-underline-offset:4px}
+#hub-games,#hub-recent{margin:14px 0}
+#hub-games a,#hub-recent a,#hub-clear,#my-hub label{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 13px;background:var(--surface);border:1px solid var(--border2);border-radius:30px;font:inherit;color:inherit;cursor:pointer}
+#hub-games a:before,.hub-grid small:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hub)}
+#hub-recent:before{content:"Recent guides";font-weight:600}
+#hub-recent a{text-transform:capitalize;overflow-wrap:anywhere}
+.hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#my-hub .hub-grid a{display:grid;gap:8px;align-content:start;padding:18px;border:1px solid var(--border2);border-radius:14px;background:var(--surface);background:linear-gradient(130deg,color-mix(in srgb,var(--hub) 8%,var(--surface)),var(--surface) 80%)}
+.hub-grid small{display:flex;gap:8px;align-items:center;font-size:13px}
+.hub-grid strong{font-size:16px;line-height:1.4;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#my-hub summary{padding:12px 0;cursor:pointer}
+#my-hub label{margin:6px 0;border-radius:10px}
+#my-hub input{accent-color:var(--hub);width:18px;height:18px}
+#my-hub :is(a,button):hover{border-color:var(--hub)}
+html body .rg-consent{box-sizing:border-box;max-height:75dvh;overflow:auto;gap:10px;padding:14px max(16px,calc((100% - 1152px)/2));box-shadow:0 -8px 36px #0002}
+html body .rg-consent-actions{flex-wrap:wrap;align-items:center;gap:8px}
+html body .rg-consent-btn{min-height:44px;font-size:14px;padding:8px 12px}
+
+
+#live-screen button{width:100%;padding:30px 14px;color:var(--text);background:var(--surface);border:1px solid var(--border2);cursor:pointer}
+@media(max-width:850px){
+ .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site-header nav>a{min-height:42px;align-content:center}
+ html body .site-header nav{scroll-padding-inline:12px;overscroll-behavior-inline:contain}
+ #my-hub .hub-grid a{padding:13px}
+ #my-hub{padding-inline:16px}
+ .hub-grid strong{font-size:14px}
+ html body .rg-consent-actions button{flex:1;padding-inline:6px}
+}
+@media(max-width:360px){.hub-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+ #my-hub a,body :is(.tool-card,.video-card,.btn-secondary,.btn-primary){transition:transform .18s ease,border-color .18s ease}
+ @media(hover:hover){#my-hub .hub-grid a:hover,body :is(.tool-card,.video-card):hover{transform:translateY(-2px)}}
+}
+
+#my-hub .hub-grid a[hidden]{display:none}
+#my-hub .hub-grid small:before{flex-shrink:0}
+#my-hub .hub-grid small{font-size:12px}
+#my-hub .hub-grid strong{align-self:end}
+#my-hub .hub-grid a{grid-template-rows:1fr auto;align-items:start}
+#my-hub .hub-grid a:only-child{grid-column:1/-1}

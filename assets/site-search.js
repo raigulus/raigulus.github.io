@@ -45,7 +45,7 @@
                   "</div></article>";
               }).join("") || "<p>No matches. Try fewer words.</p>";
               if (typeof gtag === "function" && q.length >= 3) {
-                try { gtag("event", "site_search", { search_term: q.toLowerCase() }); } catch (e) {}
+                try { gtag("event", "site_search", {}); } catch (e) {}
               }
             }
             // The index is ~1.6 MB. Fetching it on page load charged every visit,

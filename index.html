@@ -356,17 +356,40 @@
         </div>
         <div id="live-screen"></div>
         <div class="live-bar">
-          <button type="button" id="live-switch">Watch here on Twitch</button>
+          <button type="button" id="live-switch">Load Twitch player (external cookies)</button>
           <a id="live-follow" href="https://www.youtube.com/channel/UCaerb1JjASS-QwHO9E48fCA?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
         </div>
       </aside>
-      <script defer src="/assets/live-stream-status.js?v=day4"></script>
+      <script defer src="/assets/live-stream-status.js?v=29"></script>
       <div class="home-feature game-shelf">
         <a href="/division-2/"><img src="/assets/img/yt/XBlqievcyCU-hqdefault.jpg" alt=""><span>The Division 2<small>Builds, loot &amp; missions</small></span></a>
         <a href="/path-of-exile-2/"><img src="/assets/img/yt/x6wWvmPn3cY-hqdefault.jpg" alt=""><span>Path of Exile 2<small>First playthrough &amp; boss fights</small></span></a>
         <a href="/grand-theft-auto/"><img src="/assets/img/yt/IYb-IFtqVDA-hqdefault.jpg" alt=""><span>GTA III<small>Mission by mission</small></span></a>
         <div><a href="/diablo-4/">Diablo IV</a><a href="/destiny-2/">Destiny 2</a></div>
       </div>
+    </section>
+
+    <section id="my-hub" aria-labelledby="hub-title" class="clarity-mask" data-clarity-mask="true">
+      <div class="hub-top"><h2 id="hub-title">My Raigulus</h2><a href="/notifications/">Manage Discord alerts ↗</a></div>
+      <div id="hub-games" aria-label="Game shortcuts"></div>
+      <div class="hub-grid">
+        <a href="/division-2/loot/"><small>Favorite loot</small><strong id="hub-loot">Daily loot</strong></a>
+        <a href="/division-2/build-maker/?library=1"><small>Division 2 builds</small><strong id="hub-builds">Open Build Maker</strong></a>
+        <a href="/division-2/reset/"><small>Division 2</small><strong id="hub-reset">Reset times</strong></a>
+        <a href="/diablo-4/world-boss-timer/" data-hub="diablo-4"><small>D4 · World Boss</small><strong id="hub-boss">Spawn estimates</strong></a>
+        <a hidden href="/path-of-exile-2/league/" data-hub="path-of-exile-2"><small>Path of Exile 2</small><strong>League countdown</strong></a>
+        <a hidden href="/grand-theft-auto/" data-hub="grand-theft-auto"><small>GTA III</small><strong>Mission walkthroughs</strong></a>
+        <a hidden href="/destiny-2/lost-sector-tracker/" data-hub="destiny-2"><small>Destiny 2</small><strong>Today’s Lost Sector</strong></a>
+      </div>
+      <div id="hub-recent" aria-label="Recently visited guides" hidden></div>
+      <details><summary>Personalize this device</summary>
+        <p>Choose games for your dashboard. Leave all unchecked for the default tools.</p>
+        <div id="hub-prefs"></div>
+        <label><input type="checkbox" id="hub-history"> Remember my last five guides on this device</label>
+        <p>Off by default. Turning this off clears your recent guides. <a href="/privacy/">Privacy notice</a></p>
+        <button type="button" id="hub-clear">Clear game picks and history</button>
+        <span role="status" id="hub-status"></span>
+      </details>
     </section>
 
     <section class="home-tools" aria-labelledby="home-tools-title">

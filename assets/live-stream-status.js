@@ -26,7 +26,7 @@
       hide();
     };
     document.getElementById("live-switch").onclick = function () {
-      play(!screen.querySelector(".twitch") && screen.clientWidth >= 400);
+      if (screen.clientWidth >= 400) play(!screen.querySelector(".twitch"));
     };
     new ResizeObserver(function () {
       if (screen.clientWidth < 400 && screen.querySelector(".twitch")) play(false);
@@ -61,7 +61,11 @@
         panel.hidden = false;
         if (screen && current !== data.video_id) {
           current = data.video_id;
-          play(false);
+          const consent = document.createElement("button");
+          consent.type = "button";
+          consent.textContent = "Play live on YouTube · This loads an external player and may set cookies.";
+          consent.onclick = () => play(false);
+          screen.replaceChildren(consent);
         }
       })
       .catch(function () {
