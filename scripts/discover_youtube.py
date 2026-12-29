@@ -117,10 +117,25 @@ def classify(title, description="", metadata=None):
     return ("side activity", "side")
 
 
-def clean_mission(title):
-    m = re.sub(r"(?i)^the division 2\s*", "", title).strip()
+def clean_mission(title, video_id=""):
+    # An independently verified mission, not a guess from a loadout title.
+    if video_id == "XBlqievcyCU":
+        return "American History Museum"
+    m = re.sub(r"(?i)^the division 2\s*", "", title).strip(" |–—:-")
     m = m.split("|")[0].strip()
-    return m[:60] or "Division 2 Gameplay"
+    return shorten_title(m) if m else "Division 2 Gameplay"
+
+
+def shorten_title(text):
+    """Keep a complete clause when available; otherwise signal shortening."""
+    if len(text) <= 60:
+        return text
+    # Do not keep a partial parenthetical qualifier.
+    candidate = text[:59].rsplit(" ", 1)[0].rstrip(" |–—:,-")
+    for left, right in (("(", ")"), ("[", "]")):
+        if candidate.count(left) > candidate.count(right):
+            candidate = candidate[:candidate.rfind(left)].rstrip(" |–—:,-")
+    return candidate + "…" if candidate else text[:59] + "…"
 
 
 def site_title(title):
@@ -134,13 +149,20 @@ def site_title(title):
             detail = (detail[:day.start()] + detail[day.end():]).strip(" ()|–—•:-")
         if detail:
             t = f"{prefix} | {detail}"
-            return t if len(t) <= 60 else t[:61].rsplit(" ", 1)[0].rstrip("|–—:,- ")
+            return shorten_title(t)
     if len(t) <= 60:
         return t
-    main = re.split(r"\s+[|–—]\s+", t, maxsplit=1)[0].strip()
+    parts = re.split(r"\s+[|–—]\s+", t)
+    # A franchise-only prefix is not a meaningful video title.
+    generic = re.compile(r"(?:the\s+)?division\s*2|td2|gta\s*(?:3|iii)|path of exile 2|poe\s*2", re.I)
+    if len(parts) > 1 and generic.fullmatch(parts[0]):
+        parts = parts[1:]
+    main = " | ".join(parts)
     if len(main) <= 60:
         return main
-    return t[:60].rsplit(" ", 1)[0].rstrip("|–—:,- ")
+    if len(parts) > 1 and len(parts[0]) <= 60:
+        return parts[0]
+    return shorten_title(main)
 
 
 def tags_for(title, cluster):
@@ -467,7 +489,7 @@ def main():
             "slug": slugify(title, item["video_id"]),
             "title": site_title(title),
             "youtube_url": f"https://www.youtube.com/watch?v={item['video_id']}",
-            "mission": site_title(title) if game == "path-of-exile-2" else clean_mission(title),
+            "mission": site_title(title) if game == "path-of-exile-2" else clean_mission(title, video_id),
             "cluster": cluster,
             "game": game,
             "difficulty": "PvP" if cluster == "pvp/archive clip" else "",
