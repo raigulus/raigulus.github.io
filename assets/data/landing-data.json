@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-30T17:09:11Z",
+  "generated_at": "2026-12-30T18:05:23Z",
   "stats": {
-    "total_guides": 587,
+    "total_guides": 589,
     "exotics": 79,
     "patches": 33
   },
@@ -12,6 +12,24 @@
   },
   "latest_videos": [
     {
+      "title": "Striker vs Negotiator’s Dilemma | Division 2 Tier 4 #Shorts",
+      "url": "https://raigulus.github.io/division-2/videos/striker-vs-negotiator-s-dilemma-division-2-tier-4/",
+      "youtube_url": "https://www.youtube.com/watch?v=nfuiNDmtiGg",
+      "thumbnail": "/assets/img/yt/nfuiNDmtiGg-hqdefault.jpg",
+      "published_date": "2026-12-30",
+      "cluster": "escalation run",
+      "summary": "Which set would you take into American History Museum? I tested Eagle Bearer and Big Alejandro with no prototype gear."
+    },
+    {
+      "title": "GTA III Definitive Edition Part 5",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-iii-definitive-edition-part-5-portland-to-stau/",
+      "youtube_url": "https://www.youtube.com/watch?v=goOlxaQHr3I",
+      "thumbnail": "/assets/img/yt/goOlxaQHr3I-hqdefault.jpg",
+      "published_date": "2026-12-30",
+      "cluster": "Grand Theft Auto",
+      "summary": "Claude leaves Portland with Maria and Asuka, then starts running jobs for the Yakuza on Staunton Island. This edit keeps the story cutscenes and the successful…"
+    },
+    {
       "title": "Striker vs Negotiator’s Dilemma | Which Is Better?",
       "url": "https://raigulus.github.io/division-2/videos/the-division-2-striker-vs-negotiator-s-dilemma-whi/",
       "youtube_url": "https://www.youtube.com/watch?v=telwXVOCj-I",
@@ -19,24 +37,6 @@
       "published_date": "2026-12-29",
       "cluster": "escalation run",
       "summary": "Is Striker really the better choice in The Division 2?"
-    },
-    {
-      "title": "GTA 3 PC Gameplay Part 4",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-3-pc-gameplay-part-4-bomb-da-base-portland-mis/",
-      "youtube_url": "https://www.youtube.com/watch?v=X3gEFpJlqV8",
-      "thumbnail": "/assets/img/yt/X3gEFpJlqV8-hqdefault.jpg",
-      "published_date": "2026-12-28",
-      "cluster": "Grand Theft Auto",
-      "summary": "GTA 3 Part 4 follows Claude through seven Portland missions in the original 2001 PC game. This no-commentary session starts with El Burro’s Trial by Fire and…"
-    },
-    {
-      "title": "Eagle Bearer + Exodus, No Proto Negotiator Build",
-      "url": "https://raigulus.github.io/division-2/videos/the-division-2-eagle-bearer-exodus-no-proto-negoti/",
-      "youtube_url": "https://www.youtube.com/watch?v=XBlqievcyCU",
-      "thumbnail": "/assets/img/yt/XBlqievcyCU-hqdefault.jpg",
-      "published_date": "2026-12-27",
-      "cluster": "escalation run",
-      "summary": "I took Eagle Bearer and Exodus into American History Museum with four pieces of Negotiator’s Dilemma and no prototype gear. Pause at 0:07 for the setup."
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2026-12-30 17:05 UTC"
+    "last_checked": "2026-12-30 18:05 UTC"
   },
   "discord_members": 83,
   "next_reset_utc": "2026-12-31T08:00:00Z"
