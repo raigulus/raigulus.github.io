@@ -1,26 +1,26 @@
 [
   {
     "kind": "hotfix",
+    "post": "36526",
+    "title": "1.0.1 Hotfix 9",
+    "stamp": 1798728517
+  },
+  {
+    "kind": "hotfix",
+    "post": "26966",
+    "title": "1.0.1 Hotfix 5",
+    "stamp": 1798686768
+  },
+  {
+    "kind": "hotfix",
+    "post": "15409",
+    "title": "1.0.0c Hotfix 5",
+    "stamp": 1798677684
+  },
+  {
+    "kind": "hotfix",
     "post": "6360",
     "title": "1.0.0 Hotfix 8",
     "stamp": 1798640258
-  },
-  {
-    "kind": "hotfix",
-    "post": "9380",
-    "title": "1.0.0b Hotfix 2",
-    "stamp": 1798550524
-  },
-  {
-    "kind": "hotfix",
-    "post": "4505",
-    "title": "1.0.0 Hotfix 7",
-    "stamp": 1798538956
-  },
-  {
-    "kind": "hotfix",
-    "post": "10735",
-    "title": "1.0.0b Hotfix 3",
-    "stamp": 1798531421
   }
 ]
