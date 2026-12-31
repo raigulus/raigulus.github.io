@@ -676,31 +676,10 @@
   "2026-12-31 04:05": "ooo",
   "2026-12-31 05:05": "ooo",
   "2026-12-31 06:05": "ooo",
-  "2026-12-31 07:05": "ooo"
+  "2026-12-31 07:05": "ooo",
+  "2026-12-31 08:05": "ooo"
  },
  "loot": {
-  "2026-10-02": [
-   [
-    "The Art Museum",
-    "Unit Alloys"
-   ],
-   [
-    "Capitol Building",
-    "Tipping Scales"
-   ],
-   [
-    "Jefferson Plaza",
-    "Concentrated Company"
-   ],
-   [
-    "Lincoln Memorial",
-    "Skill Mods"
-   ],
-   [
-    "Federal Emergency Bunker",
-    "Core Strength"
-   ]
-  ],
   "2026-10-03": [
    [
     "The Art Museum",
@@ -2657,6 +2636,28 @@
    [
     "Space Administration HQ",
     "Palisade Steelworks"
+   ]
+  ],
+  "2026-12-31": [
+   [
+    "The Pentagon",
+    "Gila Guard"
+   ],
+   [
+    "DARPA Research Labs",
+    "Electrique"
+   ],
+   [
+    "District Union Arena",
+    "China Light Industries"
+   ],
+   [
+    "Roosevelt Island",
+    "Marksman Rifle"
+   ],
+   [
+    "Space Administration HQ",
+    "Walker, Harris & Co"
    ]
   ]
  }

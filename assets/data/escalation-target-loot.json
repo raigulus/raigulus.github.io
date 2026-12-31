@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "rotation": "Weekly Escalation Rotation",
   "missions": [
     {
       "mission": "The Pentagon",
-      "loot": "Douglas & Harding"
+      "loot": "Gila Guard"
     },
     {
       "mission": "DARPA Research Labs",
-      "loot": "Royal Works"
+      "loot": "Electrique"
     },
     {
       "mission": "District Union Arena",
-      "loot": "Hotshot"
+      "loot": "China Light Industries"
     },
     {
       "mission": "Roosevelt Island",
-      "loot": "Brazos de Arcabuz"
+      "loot": "Marksman Rifle"
     },
     {
       "mission": "Space Administration HQ",
-      "loot": "Palisade Steelworks"
+      "loot": "Walker, Harris & Co"
     }
   ],
   "vendor_caches": [
@@ -33,16 +33,16 @@
       "item": "Masks"
     }
   ],
-  "last_updated": "2026-12-30 09:01",
-  "last_checked": "2026-12-31 07:05 UTC",
-  "parsed_at": "2026-12-31T07:05:12.854709+00:00",
+  "last_updated": "2026-12-31 09:00",
+  "last_checked": "2026-12-31 08:05 UTC",
+  "parsed_at": "2026-12-31T08:05:13.499898+00:00",
   "status": "ok",
-  "fetched_at": "2026-12-31T07:05:12.854709+00:00",
+  "fetched_at": "2026-12-31T08:05:13.499898+00:00",
   "next_expected_update": "After 08:00 UTC, when the source publishes",
   "snapshot_note": "This snapshot matches the current daily loot rotation.",
   "vendor_highlights": [],
   "vendor_highlights_status": "pending",
-  "vendor_highlights_checked": "2026-12-31 07:05 UTC",
+  "vendor_highlights_checked": "2026-12-31 08:05 UTC",
   "vendor_highlights_date": "",
   "vendor_highlights_note": "Waiting for the first dated vendor highlight snapshot."
 }
