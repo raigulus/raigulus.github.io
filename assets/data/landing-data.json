@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T11:05:34Z",
+  "generated_at": "2027-01-01T12:05:17Z",
   "stats": {
-    "total_guides": 589,
+    "total_guides": 590,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "Striker + Big Alejandro Solo Tier 4 Escalation",
+      "url": "https://raigulus.github.io/division-2/videos/the-division-2-striker-big-alejandro-solo-tier-4-e/",
+      "youtube_url": "https://www.youtube.com/watch?v=TYpP8GsZaFE",
+      "thumbnail": "/assets/img/yt/TYpP8GsZaFE-hqdefault.jpg",
+      "published_date": "2027-01-01",
+      "cluster": "escalation run",
+      "summary": "How does Striker handle American History Museum with the Big Alejandro LMG? Watch the full solo Tier 4 Escalation run with no Prototype gear and no commentary."
+    },
     {
       "title": "Striker vs Negotiator’s Dilemma | Division 2 Tier 4 #Shorts",
       "url": "https://raigulus.github.io/division-2/videos/striker-vs-negotiator-s-dilemma-division-2-tier-4/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-30",
       "cluster": "Grand Theft Auto",
       "summary": "Claude leaves Portland with Maria and Asuka, then starts running jobs for the Yakuza on Staunton Island. This edit keeps the story cutscenes and the successful…"
-    },
-    {
-      "title": "Striker vs Negotiator’s Dilemma | Which Is Better?",
-      "url": "https://raigulus.github.io/division-2/videos/the-division-2-striker-vs-negotiator-s-dilemma-whi/",
-      "youtube_url": "https://www.youtube.com/watch?v=telwXVOCj-I",
-      "thumbnail": "/assets/img/yt/telwXVOCj-I-hqdefault.jpg",
-      "published_date": "2026-12-29",
-      "cluster": "escalation run",
-      "summary": "Is Striker really the better choice in The Division 2?"
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2027-01-01 11:05 UTC"
+    "last_checked": "2027-01-01 12:05 UTC"
   },
   "discord_members": 83,
   "next_reset_utc": "2027-01-02T08:00:00Z"
