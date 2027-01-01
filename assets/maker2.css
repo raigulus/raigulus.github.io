@@ -1,0 +1,37 @@
+#inventory{background:linear-gradient(120deg,#202a32,#101519);padding:clamp(10px,2vw,24px);border:1px solid #42505b;border-radius:16px;margin:20px auto;color:#edf4fa;overflow-wrap:anywhere}
+#inventory:empty,#inventory [hidden]{display:none}
+#inventory :is(button,input){background:#222c34;color:inherit;border:1px solid #475866;border-radius:8px;padding:10px;font:600 15px/1.35 system-ui;min-height:44px;cursor:pointer}
+#inventory input{cursor:text;width:min(100%,480px)}
+#inventory button:hover,#inventory button:focus-visible{border-color:#ffac59}
+#inventory [aria-pressed=true],#inventory #m-save{background:#ff9e43;color:#181d20}
+#inventory .m-tabs,#m-grid,#m-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#inventory .m-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:18px 0}
+#inventory .m-bar strong{margin-right:auto}
+#inventory a,#m-status{color:#ffb96f}
+#inventory #m-grid button{display:flex;align-items:center;text-align:left;gap:12px;border-left:3px solid var(--tone);min-height:94px}
+#m-grid button:nth-child(n+7){grid-column:span 3}
+#m-grid button>span{display:grid;place-items:center;flex:none;width:56px;height:56px;background:#151c22;border-radius:8px;color:var(--tone);font-size:22px}
+#m-grid img{width:100%;height:56px;object-fit:contain}
+#m-grid small{color:var(--tone);letter-spacing:1px;text-transform:uppercase}
+#m-grid strong{display:block;font-size:16px}
+#m-grid div span{font-weight:400;font-size:13px;color:#c0cfda}
+#inventory canvas{display:block;width:100%;margin-top:16px;border-radius:10px}
+#m-stats{grid-template-columns:2fr repeat(3,1fr);gap:0;font:14px/1.5 system-ui;font-variant-numeric:tabular-nums}
+#m-stats span{padding:9px 2px;border-bottom:1px solid #43505a}
+#m-stats span:nth-child(4n){color:#ffbc74}
+@media(min-width:761px){
+#m-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#m-grid button{grid-column:span 2}
+}
+@media(max-width:760px){
+#m-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#m-grid button:nth-child(n+7){grid-column:auto}
+#inventory #m-grid button{flex-direction:column;align-items:start;gap:5px;padding:8px}
+#inventory .m-tabs{gap:4px}
+#inventory .m-tabs button{font-size:clamp(11px,3vw,14px);padding:4px}
+#m-grid strong{font-size:14px}
+#m-grid small{font-size:11px}
+#m-stats{font-size:12px}
+}
+#m-grid img[src*="/empty-"]{filter:brightness(3)}
+#m-presets{max-width:100%;min-height:44px;background:#202930;color:white;border:1px solid #576774;border-radius:8px;padding:8px}
