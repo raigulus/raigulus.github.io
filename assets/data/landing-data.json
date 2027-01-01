@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T20:05:12Z",
+  "generated_at": "2027-01-01T21:05:16Z",
   "stats": {
-    "total_guides": 590,
+    "total_guides": 591,
     "exotics": 79,
     "patches": 33
   },
@@ -11,6 +11,15 @@
     "version": "Y8S4"
   },
   "latest_videos": [
+    {
+      "title": "GTA III Definitive Edition",
+      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-iii-definitive-edition-last-requests-walkthrou/",
+      "youtube_url": "https://www.youtube.com/watch?v=gQLNe5Gv_1Y",
+      "thumbnail": "/assets/img/yt/gQLNe5Gv_1Y-hqdefault.jpg",
+      "published_date": "2027-01-01",
+      "cluster": "Grand Theft Auto",
+      "summary": "Salvatore sends Claude on one last job. Follow Maria’s warning, meet her at Callahan Point and take the boat to Staunton Island."
+    },
     {
       "title": "Striker + Big Alejandro Solo Tier 4 Escalation",
       "url": "https://raigulus.github.io/division-2/videos/the-division-2-striker-big-alejandro-solo-tier-4-e/",
@@ -28,15 +37,6 @@
       "published_date": "2026-12-30",
       "cluster": "escalation run",
       "summary": "Which set would you take into American History Museum? I tested Eagle Bearer and Big Alejandro with no prototype gear."
-    },
-    {
-      "title": "GTA III Definitive Edition Part 5",
-      "url": "https://raigulus.github.io/grand-theft-auto/videos/gta-iii-definitive-edition-part-5-portland-to-stau/",
-      "youtube_url": "https://www.youtube.com/watch?v=goOlxaQHr3I",
-      "thumbnail": "/assets/img/yt/goOlxaQHr3I-hqdefault.jpg",
-      "published_date": "2026-12-30",
-      "cluster": "Grand Theft Auto",
-      "summary": "Claude leaves Portland with Maria and Asuka, then starts running jobs for the Yakuza on Staunton Island. This edit keeps the story cutscenes and the successful…"
     }
   ],
   "loot": {
@@ -49,7 +49,7 @@
   },
   "server": {
     "operational": true,
-    "last_checked": "2027-01-01 20:05 UTC"
+    "last_checked": "2027-01-01 21:05 UTC"
   },
   "discord_members": 83,
   "next_reset_utc": "2027-01-02T08:00:00Z"
