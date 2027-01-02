@@ -670,31 +670,10 @@
   "2027-01-02 04:05": "ooo",
   "2027-01-02 05:05": "ooo",
   "2027-01-02 06:05": "ooo",
-  "2027-01-02 07:05": "ooo"
+  "2027-01-02 07:05": "ooo",
+  "2027-01-02 08:05": "ooo"
  },
  "loot": {
-  "2026-10-04": [
-   [
-    "The Art Museum",
-    "Assault Rifle"
-   ],
-   [
-    "Capitol Building",
-    "Gear Mods"
-   ],
-   [
-    "Jefferson Plaza",
-    "Hunters Fury"
-   ],
-   [
-    "Lincoln Memorial",
-    "Gila Guard"
-   ],
-   [
-    "Federal Emergency Bunker",
-    "Backpack"
-   ]
-  ],
   "2026-10-05": [
    [
     "The Art Museum",
@@ -2651,6 +2630,28 @@
    [
     "Space Administration HQ",
     "Gear Mods"
+   ]
+  ],
+  "2027-01-02": [
+   [
+    "The Pentagon",
+    "Gear Mods"
+   ],
+   [
+    "DARPA Research Labs",
+    "Palisade Steelworks"
+   ],
+   [
+    "District Union Arena",
+    "Badger Tuff"
+   ],
+   [
+    "Roosevelt Island",
+    "Wyvern Wear"
+   ],
+   [
+    "Space Administration HQ",
+    "Rifle"
    ]
   ]
  }
