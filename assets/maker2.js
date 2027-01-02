@@ -275,4 +275,28 @@
   };
   document.addEventListener('rg-build',()=>requestAnimationFrame(refresh));
   select(mode);
+  const vs=new URLSearchParams(location.search).get('vs');
+  if(vs && /^[a-f0-9]{16}$/.test(vs)){
+    const info=document.createElement('p');
+    info.setAttribute('role','status');
+    root.prepend(info);
+    info.textContent='Loading community build…';
+    (async()=>{
+      try{
+        const response=await fetch('/division-2/community-builds/'+vs+'/');
+        if(!response.ok)throw Error();
+        const code=(await response.text()).match(/href="\/division-2\/build-maker\/#([a-zA-Z0-9_-]+)"/)?.[1];
+        if(!code)throw Error();
+        if(!window.rgInventory())await new Promise((resolve,reject)=>{
+          const timeout=setTimeout(reject,15000);
+          document.addEventListener('rg-build',()=>{clearTimeout(timeout);resolve();},{once:true});
+        });
+        baseline=window.rgCompareSnapshot(code);
+        if(!baseline)throw Error();
+        info.textContent='Community build pinned as A. Choose a preset or edit your inventory for B.';
+        select('Calculator');
+        root.scrollIntoView();
+      }catch{info.textContent='Could not load this community build. Open the build page and try again.';}
+    })();
+  }
 })();

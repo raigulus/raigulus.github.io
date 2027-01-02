@@ -51,6 +51,16 @@ window.rgInventory = () => !DATA ? null : ({
   }),
   stats: collectStats().map(t=>({...t,display:fmtVal(t)}))
 });
+window.rgCompareSnapshot = code => {
+  if(!DATA)return null;
+  const before={...state,skills:[...state.skills],cfg:{...state.cfg}};
+  try{
+    const snapshot=decodeState(code);
+    if(!snapshot)return null;
+    applyState(snapshot);
+    return window.rgInventory();
+  }finally{Object.assign(state,before);}
+};
 window.rgPreset = code => {
   if(!DATA) return false;
   const snapshot=decodeState(code);
