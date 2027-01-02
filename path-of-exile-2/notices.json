@@ -1,6 +1,12 @@
 [
   {
     "kind": "hotfix",
+    "post": "35082",
+    "title": "1.0.1 Hotfix 8",
+    "stamp": 1798755344
+  },
+  {
+    "kind": "hotfix",
     "post": "36526",
     "title": "1.0.1 Hotfix 9",
     "stamp": 1798728517
@@ -16,11 +22,5 @@
     "post": "15409",
     "title": "1.0.0c Hotfix 5",
     "stamp": 1798677684
-  },
-  {
-    "kind": "hotfix",
-    "post": "6360",
-    "title": "1.0.0 Hotfix 8",
-    "stamp": 1798640258
   }
 ]
