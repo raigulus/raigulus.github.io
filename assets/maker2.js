@@ -27,7 +27,7 @@
       <label>Build title <input maxlength="55" id="m-title" placeholder="My loadout"></label>
       <canvas width="1920" height="1080" aria-label="Build card preview"></canvas>
       <div class="m-bar"><button id="m-save">Download PNG</button><button id="m-copy">Copy image</button><button id="m-link">Copy build link</button><a href="https://discord.com/channels/1170714894509805680/1539617856101023795" target="_blank" rel="noopener">Open #d2-builds ↗</a><button id="m-submit">Submit to Community</button></div>
-      <p>Icons represent item types when photos are unavailable. Paste your image and link in Discord, or submit the build for review. The title appears on the image only.</p>
+      <p>Illustrations and symbols represent item types when photos are unavailable. Paste your image and link in Discord, or submit the build for review. The title appears on the image only.</p>
       <div role="status" id="m-status"></div>
     </section>`;
   const $=q=>root.querySelector(q);
@@ -40,6 +40,19 @@
     parent.append(el);
     return el;
   }
+  const order=[6,7,0,2,1,3,4,5,8,9];
+  const sections={0:'Weapons',2:'Gear',8:'Skills'};
+  const kit=['mask','chest','backpack','gloves','holster','knees'];
+  function tiles(){
+    return order.map(n=>{
+      const s=build.slots[n];
+      const sprite=s.symbol?kit.indexOf(s.key):-1;
+      const art=sprite<0?s.art:'/assets/img/loadout/kit.png';
+      const badge=kit.includes(s.key)&&s.kind!=='exotic'&&s.sub?s.sub.split(/[^A-Za-z0-9]+/).filter(w=>w.length>1).map(w=>w[0]).join('').slice(0,3).toUpperCase():'';
+      const rolls=s.details.filter(t=>t.value!=='Not set' && /^(core|minor|mod )/.test(t.label));
+      return {...s,art,sprite,badge,rolls};
+    });
+  }
   function inventory(){
     const grid=$('#m-grid');
     const opened=new Set([...grid.querySelectorAll('details[open]')].map(d=>d.dataset.slot));
@@ -48,13 +61,27 @@
     bonuses.replaceChildren();
     node(bonuses,'strong',build.context);
     for(const bonus of build.bonuses) node(bonuses,'div',bonus);
-    for(const s of build.slots){
+    for(const [i,s] of tiles().entries()){
+      if(sections[i])node(grid,'h3',sections[i]);
       const card=node(grid,'article');
       const b=node(card,'button');
       b.style.setProperty('--tone',colors[s.kind]);
       b.dataset.key=s.key;
+      b.dataset.rarity=s.kind;
+      b.setAttribute('aria-label',s.label+' · '+(s.name||'Choose item'));
+      if(s.badge)node(b,'em',s.badge);
+      const marks=node(b,'i');
+      for(const roll of s.rolls){
+        const m=node(marks,'i');
+        m.title=roll.value;
+        m.style.background=/armor|health|resist|protection/i.test(roll.value)?'#6baeff':/skill|haste|status/i.test(roll.value)?'#ffd15a':'#ff674d';
+      }
       const art=node(b,'span',s.name?s.label.slice(0,2).toUpperCase(): '＋');
-      if(s.art){
+      if(s.sprite>=0){
+        art.textContent='';
+        art.className='m-kit';
+        art.style.backgroundPosition=(s.sprite%3*50)+'% '+(s.sprite>2?100:0)+'%';
+      } else if(s.art){
         const img=new Image();
         img.onload=()=>art.replaceChildren(img);
         img.alt=s.symbol?'Category icon':''; img.src=s.art;
@@ -62,7 +89,7 @@
       const box=node(b,'div');
       node(box,'small',s.label);
       node(box,'strong',s.name||'Choose item');
-      if(s.sub) node(box,'span',s.sub);
+      if(s.sub && !s.badge) node(box,'span',s.sub);
       b.onclick=()=>window.rgPickItem(s.key);
       if(!s.name) continue;
       const panel=node(card,'details');
@@ -125,7 +152,7 @@
   }
   async function draw(){
     const rev=++revision;
-    const items=build.slots;
+    const items=tiles();
     const pictures=await Promise.all(items.map(async s=>{
       if(!s.art) return;
       const img=new Image(); img.src=s.art;
@@ -145,16 +172,22 @@
     label($('#m-title').value.trim()||'My loadout',72,158,68,'white',1770);
     items.forEach((s,i)=>{
       const x=72+(i%2)*900,y=202+Math.floor(i/2)*154,c=colors[s.kind];
-      rect(x,y,876,140,'#202930');rect(x,y,7,140,c);
+      const band=ctx.createLinearGradient(x,y,x+876,y);
+      band.addColorStop(0,c+'60');band.addColorStop(1,'#191a22');
+      rect(x,y,876,140,band);rect(x,y,12,140,c);
+      label(s.badge,x+35,y+79,37,'#e2e4ec',105);
+      s.rolls.forEach((v,n)=>rect(x+35+n*21,y+110,14,14,c));
       const img=pictures[i];
-      if(img){
-        const k=Math.min(120/img.width,120/img.height);
+      if(img && s.sprite>=0){
+        ctx.drawImage(img,s.sprite%3*512,Math.floor(s.sprite/3)*512,512,512,x+155,y+1,138,138);
+      } else if(img){
+        const k=Math.min(224/img.width,126/img.height);
         if(s.art.includes('/empty-')) ctx.filter='brightness(3)';
-        ctx.drawImage(img,x+79-img.width*k/2,y+70-img.height*k/2,img.width*k,img.height*k); ctx.filter="none";
+        ctx.drawImage(img,x+179-img.width*k/2,y+70-img.height*k/2,img.width*k,img.height*k); ctx.filter="none";
       } else label(String(i+1).padStart(2,'0'),46+x,y+88,48,'#81929e',90);
-      label(s.label.toUpperCase(),x+157,y+36,23,c,688);
-      label(s.name||'Empty',x+157,y+84,40,'#ffffff',688);
-      label(s.sub,x+157,y+119,25,'#bbcad5',688);
+      label(s.label.toUpperCase(),x+315,y+36,23,c,540);
+      label(s.name||'Empty',x+315,y+84,38,'#ffffff',540);
+      label(s.sub,x+315,y+119,25,'#bbcad5',540);
     });
     label('raigulus.github.io/division-2/build-maker/',72,1033,31,'#ccd6df',1740);
   }
