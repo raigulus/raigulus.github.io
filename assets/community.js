@@ -37,6 +37,8 @@
         if(text.length<min || /[^\x20-\x7e]|[<>{}@|\\]|https?:|www\.|discord\.|[a-z0-9]\.[a-z]{2,}|\d{9}/i.test(text))return fail('Check '+key+'. Use plain English without links or mentions. Minimum '+min+' characters.');
         fields[key]=text;
       }
+      const alias=data.get('alias')?.trim();
+      if(alias) fields.alias=alias;
       const payload='build:'+JSON.stringify({...fields,tags,prototype:data.get('prototype')==='Prototype',code});
       if(code.length>3200||payload.length>4500)return fail('This build exceeds the submission size limit.');
       authorize(payload);

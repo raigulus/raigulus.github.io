@@ -33,9 +33,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/assets/search.js" defer></script>
   <script defer src="/assets/weapon-calc.js"></script>
-  <script src="/assets/build-maker.js?v=9" defer></script>
-  <link rel="stylesheet" href="/assets/maker2.css?v=1">
-  <script src="/assets/maker2.js?v=2" defer></script>
+  <script src="/assets/build-maker.js?v=10" defer></script>
+  <link rel="stylesheet" href="/assets/maker2.css?v=3">
+  <script src="/assets/maker2.js?v=3" defer></script>
     <script src="/assets/analytics-consent.js" defer></script>
   <script src="/assets/click-tracker.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","SoftwareApplication"],"name":"Division 2 Build Maker and Planner","description":"Make the perfect Division 2 build: pick gear, brands and talents, see stats live, share with one link.","url":"https://raigulus.github.io/division-2/build-maker/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Raigulus","url":"https://raigulus.github.io","sameAs":["https://www.youtube.com/@raigulus","https://www.instagram.com/raigulus/","https://www.facebook.com/raigulus/"]}}</script>
@@ -43,7 +43,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://raigulus.github.io/"},{"@type":"ListItem","position":2,"name":"The Division 2","item":"https://raigulus.github.io/division-2/"},{"@type":"ListItem","position":3,"name":"Build Maker","item":"https://raigulus.github.io/division-2/build-maker/"}]}</script>
   <script src="/assets/site.js" defer></script>
   <link rel="stylesheet" href="/assets/rg-tools.css">
-<link rel="stylesheet" href="/assets/field27.css?v=2"><script defer src="/assets/field27.js?v=2"></script><link rel="stylesheet" href="/assets/community.css"><script defer src="/assets/community.js"></script></head>
+<link rel="stylesheet" href="/assets/field27.css?v=2"><script defer src="/assets/field27.js?v=2"></script><link rel="stylesheet" href="/assets/community.css"><script defer src="/assets/community.js?v=3"></script></head>
 <body>
   <header class="site-header">
     <a class="brand" href="/">Raigulus</a>
@@ -316,6 +316,8 @@
 <details id="community-form"><summary>Submit to Community</summary>
 <p>Equip six gear pieces and a primary weapon above. Describe the build in English. <a href="/division-2/community-builds/">Browse community builds</a></p>
 <form id="cb-submit">
+<label>Public player alias (optional)<input name="alias" maxlength="24" minlength="3" pattern="[A-Za-z0-9_]{3,24}" placeholder="Example_Agent" autocomplete="off"></label>
+<p>Leave blank to publish without a profile. Adding an alias groups your approved, opted-in builds on one public profile linked to your verified Discord account. Your latest approved alias names that profile. Use 3–24 letters, numbers or underscores. Never enter your real name.</p>
 <label>Build name<input name="name" required minlength="3" maxlength="55" placeholder="My solo setup"></label>
 <label>Best used for<input name="purpose" required minlength="6" maxlength="90" placeholder="Clearing crowded rooms in Tier 4"></label>
 <label>How to play<textarea name="description" required minlength="25" maxlength="450" rows="4" placeholder="Explain your rotation, strengths and trade-offs."></textarea></label>

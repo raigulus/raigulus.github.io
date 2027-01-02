@@ -2,13 +2,26 @@
   const root=document.getElementById('inventory');
   if (!root || !window.rgInventory) return;
   root.innerHTML=`
-    <div class="m-tabs"><button data-mode="Inventory">Inventory</button><button data-mode="Calculator">Calculator</button><button data-mode="Showcase">Showcase</button></div>
+    <div class="m-tabs"><button data-mode="Inventory">Inventory</button><button data-mode="Calculator">Compare</button><button data-mode="Showcase">Showcase</button><button data-mode="Profile">Profile</button></div>
     <div class="m-bar"><strong id="m-count"></strong><select id="m-presets" aria-label="Load a preset"><option value="">Load a preset</option></select><a href="#bm-loadout-heading">Edit rolls & mods</a></div>
-    <section data-page="Inventory"><div id="m-grid"></div></section>
+    <section data-page="Inventory"><div class="m-bar"><button id="m-compare">Pin & compare</button><label><input id="m-expand" type="checkbox"> Show all details</label></div>
+      <div id="m-grid"></div><div id="m-bonus"></div>
+      <p>Rolls show planner maximums. Select an item to replace it, or expand its details to edit rolls.</p></section>
     <section data-page="Calculator" hidden>
       <div class="m-bar"><button id="m-pin">Pin current stats</button><button id="m-clear">Clear comparison</button><a href="#calculator">Weapon DPS & armor calculator</a></div>
-      <p>Pin a baseline, then change gear in Inventory. Differences use the planner’s bonuses, not combat damage. The baseline lasts until reload.</p>
-      <div id="m-stats"></div>
+      <p>Pin A, then choose another preset above for B or change gear in Inventory. Differences use the planner’s bonuses, not combat damage. The baseline lasts until reload.</p>
+      <div id="m-pair"></div><label><input type="checkbox" id="m-diff"> Differences only</label>
+      <h3>Equipment</h3><div id="m-slots"></div>
+      <h3>Stat changes</h3><p>pp = percentage points. Both equipped weapons count toward planner totals.</p><div id="m-stats"></div>
+    </section>
+    <section data-page="Profile" hidden>
+      <h3>My loadouts</h3>
+      <p>Your library stays in this browser. Save a build, pin it as A, then open another as B.</p>
+      <div class="m-bar"><input id="m-local" maxlength="60" aria-label="Local build name" placeholder="Name this build"><button id="m-store">Save locally</button></div>
+      <div id="m-saved"></div><p role="status" id="m-feedback"></p>
+      <h3>Public player profile</h3>
+      <p>Add a player alias when submitting to Community. Once approved, those builds appear together under your alias. Your private library stays here.</p>
+      <div class="m-bar"><button id="m-profile-submit">Submit a build</button><a href="/division-2/community-builds/">Browse player builds</a></div>
     </section>
     <section data-page="Showcase" hidden>
       <label>Build title <input maxlength="55" id="m-title" placeholder="My loadout"></label>
@@ -29,9 +42,15 @@
   }
   function inventory(){
     const grid=$('#m-grid');
+    const opened=new Set([...grid.querySelectorAll('details[open]')].map(d=>d.dataset.slot));
     grid.replaceChildren();
+    const bonuses=$('#m-bonus');
+    bonuses.replaceChildren();
+    node(bonuses,'strong',build.context);
+    for(const bonus of build.bonuses) node(bonuses,'div',bonus);
     for(const s of build.slots){
-      const b=node(grid,'button');
+      const card=node(grid,'article');
+      const b=node(card,'button');
       b.style.setProperty('--tone',colors[s.kind]);
       b.dataset.key=s.key;
       const art=node(b,'span',s.name?s.label.slice(0,2).toUpperCase(): '＋');
@@ -45,18 +64,61 @@
       node(box,'strong',s.name||'Choose item');
       if(s.sub) node(box,'span',s.sub);
       b.onclick=()=>window.rgPickItem(s.key);
+      if(!s.name) continue;
+      const panel=node(card,'details');
+      panel.dataset.slot=s.key;
+      panel.open=opened.has(s.key)||$('#m-expand').checked;
+      node(panel,'summary','Item details');
+      for(const line of s.details){
+        const row=node(panel,'div');
+        node(row,'small',line.label);
+        node(row,'div',line.value);
+        if(line.tip)node(row,'span',line.tip);
+      }
+      const edit=document.querySelector('.bm-slot[data-slot="'+s.key+'"] .bm-slot-config');
+      if(edit)node(panel,'button','Edit rolls & mods').onclick=()=>{
+        edit.open=true;
+        edit.scrollIntoView({block:'center'});
+      };
+      if(!s.details.length)node(panel,'div',s.sub||s.label);
     }
   }
   function calculator(){
     const table=$('#m-stats');
+    const diff=$('#m-diff').checked && !!baseline;
+    const pair=$('#m-pair'),slots=$('#m-slots');
+    pair.replaceChildren();slots.replaceChildren();
+    for(const [letter,loadout] of [['A',baseline],['B',build]]){
+      const col=node(pair,'div');
+      node(col,'small',letter==='A'?'A   /   PINNED':'B   /   CURRENT');
+      const sets=loadout?.slots.filter(s=>s.kind==='set').map(s=>s.sub)||[];
+      const top=sets.find(x=>sets.filter(v=>v===x).length>=2);
+      node(col,'strong',top||loadout?.slots[6].name||(loadout?'Custom loadout':'Pin a build to begin'));
+      if(top)node(col,'div',loadout.slots[6].name||'No primary equipped');
+      node(col,'div',loadout?.context||'');
+      for(const bonus of loadout?.bonuses||[])node(col,'div',bonus);
+    }
+    build.slots.forEach((s,i)=>{
+      const a=baseline?.slots[i];
+      if(diff && JSON.stringify(a)===JSON.stringify(s))return;
+      const row=node(slots,'div');
+      node(row,'small',s.label);
+      for(const entry of [a,s]){
+        const col=node(row,'div');
+        node(col,'strong',entry?.name||'—');
+        for(const line of entry?.details||[])if(line.value!=='Not set')node(col,'div',line.label+' · '+line.value);
+      }
+    });
+    if(!slots.childElementCount)node(slots,'p','No equipment differences.');
     table.replaceChildren();
     const row=(...values)=>values.forEach(v=>node(table,'span',v));
     row('Bonus','Pinned','Current','Change');
-    const before=new Map((baseline||[]).map(t=>[t.stat,t]));
+    const before=new Map((baseline?.stats||[]).map(t=>[t.stat,t]));
     const now=new Map(build.stats.map(t=>[t.stat,t]));
     for(const id of new Set([...now.keys(),...before.keys()])){
       const a=before.get(id), b=now.get(id);
       const n=Math.round(((b?.v||0)-(a?.v||0))*10)/10;
+      if(diff && n===0)continue;
       row((b||a).label,a?.display||'—',b?.display||'—',baseline?(n>0?'+':'')+n+((b||a).u==='%'?' pp':''):'—');
     }
     $('#m-clear').disabled=!baseline;
@@ -102,6 +164,7 @@
     $('#m-count').textContent=build.slots.filter(s=>s.name).length+' / 10 equipped';
     if(mode==='Inventory') inventory();
     else if(mode==='Calculator') calculator();
+    else if(mode==='Profile') profile();
     else ready=draw();
   }
   function select(name){
@@ -111,7 +174,36 @@
     refresh();
   }
   root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>select(b.dataset.mode));
-  $('#m-pin').onclick=()=>{baseline=build.stats;calculator();};
+  function profile(){
+    const saved=$('#m-saved');
+    saved.replaceChildren();
+    for(const entry of window.rgSavedBuilds()){
+      const line=node(saved,'div');
+      line.className='m-bar';
+      node(line,'strong',entry.name);
+      node(line,'button','Open').onclick=()=>{if(window.rgPreset(entry.code))select('Inventory');};
+      node(line,'button','Compare with current').onclick=()=>{
+        baseline=build;
+        if(window.rgPreset(entry.code))select('Calculator');
+      };
+    }
+    if(!saved.childElementCount)node(saved,'p','No local builds yet.');
+  }
+  $('#m-store').onclick=()=>{
+    const title=$('#m-local').value.trim();
+    const feedback=$('#m-feedback');
+    if(!title){feedback.textContent='Enter a name first.';return;}
+    const input=document.getElementById('bm-library-name');
+    input.value=title;
+    document.getElementById('bm-library-add').click();
+    profile();
+    feedback.textContent=window.rgSavedBuilds().some(b=>b.name===title && b.code===build.code)?'Saved locally.':'Check your library name and storage.';
+  };
+  $('#m-profile-submit').onclick=()=>$('#m-submit').click();
+  $('#m-expand').onchange=e=>root.querySelectorAll('#m-grid details').forEach(d=>d.open=e.target.checked);
+  $('#m-compare').onclick=()=>{baseline=build;select('Calculator');};
+  $('#m-diff').onchange=calculator;
+  $('#m-pin').onclick=()=>{baseline=build;calculator();};
   $('#m-clear').onclick=()=>{baseline=null;calculator();};
   $('#m-title').oninput=()=>{ready=draw();};
   async function png(){
@@ -145,7 +237,7 @@
     presets.add(new Option([...link.querySelectorAll('strong,small')].map(n=>n.textContent.trim()).join(' / '),link.hash.slice(1)));
   });
   presets.onchange=()=>{
-    if(presets.value && window.rgPreset(presets.value)) select('Inventory');
+    if(presets.value && window.rgPreset(presets.value)) select(mode==='Calculator' && baseline ? 'Calculator':'Inventory');
     presets.selectedIndex=0;
   };
   document.addEventListener('rg-build',()=>requestAnimationFrame(refresh));
