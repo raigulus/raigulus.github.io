@@ -14,7 +14,7 @@
       <label>Build title <input maxlength="55" id="m-title" placeholder="My loadout"></label>
       <canvas width="1920" height="1080" aria-label="Build card preview"></canvas>
       <div class="m-bar"><button id="m-save">Download PNG</button><button id="m-copy">Copy image</button><button id="m-link">Copy build link</button><a href="https://discord.com/channels/1170714894509805680/1539617856101023795" target="_blank" rel="noopener">Open #d2-builds ↗</a><button id="m-submit">Submit to Community</button></div>
-      <p>Paste your image and link in Discord, or submit the build for review. The title appears on the image only.</p>
+      <p>Icons represent item types when photos are unavailable. Paste your image and link in Discord, or submit the build for review. The title appears on the image only.</p>
       <div role="status" id="m-status"></div>
     </section>`;
   const $=q=>root.querySelector(q);
@@ -38,7 +38,7 @@
       if(s.art){
         const img=new Image();
         img.onload=()=>art.replaceChildren(img);
-        img.alt=''; img.src=s.art;
+        img.alt=s.symbol?'Category icon':''; img.src=s.art;
       }
       const box=node(b,'div');
       node(box,'small',s.label);
